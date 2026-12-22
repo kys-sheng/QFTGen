@@ -45,7 +45,7 @@ def main():
     if sys.argv[1:2] and sys.argv[1] in ("generate","stats","extract"):
         from .dataset import main as dataset_main
         return dataset_main(sys.argv[1:])
-    parser = argparse.ArgumentParser(description="QFTGen v0.6. Use generate, stats or extract for datasets.")
+    parser = argparse.ArgumentParser(description=f"QFTGen v{__version__}. Use generate, stats or extract for datasets.")
     parser.add_argument("--ufo",type=Path,help="Fresh Python package directory for component UFO")
     parser.add_argument("--color",help="Pack this SU(3) gauge factor using native UFO color tensors")
     parser.add_argument("--diagonal",action="store_true",help="Allow zero tadpoles, off-diagonal masses and kinetic mixing in UFO")

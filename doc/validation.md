@@ -2,7 +2,68 @@
 
 [Documentation](README.md) · Run commands from the repository root.
 
-## Validation and timing
+## Independent checks in 0.7.0
+
+Run these commands from a source checkout after installing QFTGen.
+
+```bash
+python -m validation.physics --seed 700 --random 100 --report results.json
+python -m validation.physics --model examples/fermions.yaml
+python -m unittest discover -s tests -v
+```
+
+The [recorded run](../validation/physics/seed700.json) passed 10 fixed cases and
+100 seeded random cases. Of 3,531 candidate field combinations, 2,152 were
+forbidden. The other 1,379 combinations gave 1,436 independent operators,
+including 241 fermion masses and Yukawa interactions. Each operator counts
+once across the two tensor formats. A required Hermitian conjugate is included
+in the same operator. These counts precede field redefinitions.
+
+The [reference counter](../validation/physics/characters.py) reads field declarations
+directly. It builds characters from weight lists, takes symmetric powers for
+identical slots, and extracts the constant term after multiplication by the
+Weyl denominator in its product form. The two left Weyl fields have a symmetric
+internal contraction because the Lorentz epsilon and Grassmann interchange
+each contribute a minus sign. Discrete charges are reduced modulo the group
+order. The counter uses no QFTGen generators or invariant solver.
+
+The [tensor checks](../validation/physics/checks.py) expand each emitted operator,
+apply each continuous generator to every leg, and test the sum for zero.
+They check exchange symmetry, Hermiticity of self-conjugate scalar tensors,
+conjugation flags, dimensions, factorials, spinor labels and the chiral
+matrix identity relating the two conventions. For each field combination,
+each basis and the union of both bases must have the predicted rank.
+The generator action uses QFTGen's matrices. These checks do not establish
+all representation conventions or equivalence of complete amplitudes.
+
+The fixed suite includes repeated SU(2) factors and multiplets, higher SU(2)
+representations, an SU(3) adjoint, a G₂ fundamental, chiral Abelian charges,
+and gauge singlets. The random sampler uses two to four fields, optionally
+adding a U(1) factor or a cyclic group of order two or three. Repeated draws
+are possible. This is a bounded regression sample.
+
+Use small models that fit expanded mode. The counter covers U(1), cyclic
+charges, SU(N), SO(N) for N ≥ 3, USp(2n) for 2n ≥ 4, and G₂ with named
+singlet, defining, conjugate and adjoint representations. Dynkin input is
+limited to SU(2). Unsupported input, size limits and disagreements produce
+a nonzero exit status. The report includes the input specification for
+each failure. Save its `spec` object as JSON to rerun it with `--model`.
+
+### Optional Majorana UFO checks
+
+```bash
+python -m validation.physics.madgraph /path/to/MG5_aMC/bin/mg5_aMC
+```
+
+MadGraph 3.8.1 passed three Ward checks and one permutation check for an
+SO(3) Majorana triplet N and a real scalar singlet S. The script exports
+a fresh UFO with diagonal restrictions, including a zero singlet tadpole.
+It checks two gauge-boson fusion channels into Majorana pairs, associated
+scalar production from a gauge boson and N, and permutations of NN → SS.
+These are selected tree-level checks. MadGraph samples phase-space points,
+so numerical residuals can vary.
+
+## Earlier benchmarks
 
 MadGraph 3.8.1 passed six check brs tests, three per example. These are
 tree-level Ward tests. They do not check every vertex. The triplet model

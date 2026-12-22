@@ -1,0 +1,785 @@
+{
+  "summary": {
+    "version": "0.7.0",
+    "seed": 700,
+    "passed": 110,
+    "failed": 0,
+    "candidates": 3531,
+    "forbidden": 2152,
+    "operators": 1436,
+    "spinor_operators": 241
+  },
+  "results": [
+    {
+      "name": "portal",
+      "candidates": 14,
+      "forbidden": 6,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "fermions",
+      "candidates": 81,
+      "forbidden": 59,
+      "operators": 22,
+      "spinor_operators": 14
+    },
+    {
+      "name": "product",
+      "candidates": 21,
+      "forbidden": 12,
+      "operators": 11,
+      "spinor_operators": 0
+    },
+    {
+      "name": "quintet",
+      "candidates": 4,
+      "forbidden": 1,
+      "operators": 3,
+      "spinor_operators": 0
+    },
+    {
+      "name": "septet",
+      "candidates": 4,
+      "forbidden": 2,
+      "operators": 3,
+      "spinor_operators": 0
+    },
+    {
+      "name": "octet",
+      "candidates": 4,
+      "forbidden": 1,
+      "operators": 3,
+      "spinor_operators": 0
+    },
+    {
+      "name": "exceptional",
+      "candidates": 4,
+      "forbidden": 2,
+      "operators": 2,
+      "spinor_operators": 0
+    },
+    {
+      "name": "repeated",
+      "candidates": 52,
+      "forbidden": 23,
+      "operators": 42,
+      "spinor_operators": 4
+    },
+    {
+      "name": "chirality",
+      "candidates": 17,
+      "forbidden": 14,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "neutral",
+      "candidates": 16,
+      "forbidden": 0,
+      "operators": 16,
+      "spinor_operators": 12
+    },
+    {
+      "name": "random-0",
+      "candidates": 26,
+      "forbidden": 13,
+      "operators": 13,
+      "spinor_operators": 8
+    },
+    {
+      "name": "random-1",
+      "candidates": 26,
+      "forbidden": 23,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-2",
+      "candidates": 75,
+      "forbidden": 57,
+      "operators": 19,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-3",
+      "candidates": 21,
+      "forbidden": 16,
+      "operators": 5,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-4",
+      "candidates": 37,
+      "forbidden": 31,
+      "operators": 7,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-5",
+      "candidates": 14,
+      "forbidden": 6,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-6",
+      "candidates": 50,
+      "forbidden": 37,
+      "operators": 13,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-7",
+      "candidates": 11,
+      "forbidden": 8,
+      "operators": 4,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-8",
+      "candidates": 61,
+      "forbidden": 47,
+      "operators": 15,
+      "spinor_operators": 6
+    },
+    {
+      "name": "random-9",
+      "candidates": 75,
+      "forbidden": 63,
+      "operators": 13,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-10",
+      "candidates": 6,
+      "forbidden": 0,
+      "operators": 6,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-11",
+      "candidates": 53,
+      "forbidden": 45,
+      "operators": 9,
+      "spinor_operators": 3
+    },
+    {
+      "name": "random-12",
+      "candidates": 75,
+      "forbidden": 46,
+      "operators": 30,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-13",
+      "candidates": 25,
+      "forbidden": 10,
+      "operators": 15,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-14",
+      "candidates": 69,
+      "forbidden": 48,
+      "operators": 26,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-15",
+      "candidates": 25,
+      "forbidden": 15,
+      "operators": 10,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-16",
+      "candidates": 46,
+      "forbidden": 26,
+      "operators": 20,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-17",
+      "candidates": 50,
+      "forbidden": 26,
+      "operators": 24,
+      "spinor_operators": 3
+    },
+    {
+      "name": "random-18",
+      "candidates": 42,
+      "forbidden": 35,
+      "operators": 7,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-19",
+      "candidates": 87,
+      "forbidden": 0,
+      "operators": 87,
+      "spinor_operators": 18
+    },
+    {
+      "name": "random-20",
+      "candidates": 10,
+      "forbidden": 4,
+      "operators": 6,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-21",
+      "candidates": 17,
+      "forbidden": 14,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-22",
+      "candidates": 10,
+      "forbidden": 4,
+      "operators": 6,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-23",
+      "candidates": 38,
+      "forbidden": 34,
+      "operators": 5,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-24",
+      "candidates": 11,
+      "forbidden": 8,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-25",
+      "candidates": 33,
+      "forbidden": 27,
+      "operators": 6,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-26",
+      "candidates": 38,
+      "forbidden": 34,
+      "operators": 4,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-27",
+      "candidates": 24,
+      "forbidden": 8,
+      "operators": 16,
+      "spinor_operators": 12
+    },
+    {
+      "name": "random-28",
+      "candidates": 21,
+      "forbidden": 13,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-29",
+      "candidates": 45,
+      "forbidden": 16,
+      "operators": 29,
+      "spinor_operators": 8
+    },
+    {
+      "name": "random-30",
+      "candidates": 11,
+      "forbidden": 8,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-31",
+      "candidates": 53,
+      "forbidden": 41,
+      "operators": 12,
+      "spinor_operators": 7
+    },
+    {
+      "name": "random-32",
+      "candidates": 46,
+      "forbidden": 32,
+      "operators": 14,
+      "spinor_operators": 10
+    },
+    {
+      "name": "random-33",
+      "candidates": 23,
+      "forbidden": 13,
+      "operators": 10,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-34",
+      "candidates": 11,
+      "forbidden": 6,
+      "operators": 6,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-35",
+      "candidates": 50,
+      "forbidden": 26,
+      "operators": 24,
+      "spinor_operators": 3
+    },
+    {
+      "name": "random-36",
+      "candidates": 26,
+      "forbidden": 19,
+      "operators": 7,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-37",
+      "candidates": 67,
+      "forbidden": 57,
+      "operators": 10,
+      "spinor_operators": 4
+    },
+    {
+      "name": "random-38",
+      "candidates": 33,
+      "forbidden": 26,
+      "operators": 7,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-39",
+      "candidates": 32,
+      "forbidden": 17,
+      "operators": 15,
+      "spinor_operators": 7
+    },
+    {
+      "name": "random-40",
+      "candidates": 23,
+      "forbidden": 13,
+      "operators": 10,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-41",
+      "candidates": 45,
+      "forbidden": 20,
+      "operators": 26,
+      "spinor_operators": 12
+    },
+    {
+      "name": "random-42",
+      "candidates": 10,
+      "forbidden": 0,
+      "operators": 10,
+      "spinor_operators": 6
+    },
+    {
+      "name": "random-43",
+      "candidates": 21,
+      "forbidden": 13,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-44",
+      "candidates": 16,
+      "forbidden": 6,
+      "operators": 10,
+      "spinor_operators": 6
+    },
+    {
+      "name": "random-45",
+      "candidates": 67,
+      "forbidden": 40,
+      "operators": 27,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-46",
+      "candidates": 33,
+      "forbidden": 23,
+      "operators": 10,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-47",
+      "candidates": 14,
+      "forbidden": 0,
+      "operators": 14,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-48",
+      "candidates": 14,
+      "forbidden": 6,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-49",
+      "candidates": 33,
+      "forbidden": 22,
+      "operators": 11,
+      "spinor_operators": 3
+    },
+    {
+      "name": "random-50",
+      "candidates": 11,
+      "forbidden": 9,
+      "operators": 2,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-51",
+      "candidates": 23,
+      "forbidden": 12,
+      "operators": 12,
+      "spinor_operators": 3
+    },
+    {
+      "name": "random-52",
+      "candidates": 67,
+      "forbidden": 60,
+      "operators": 8,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-53",
+      "candidates": 52,
+      "forbidden": 43,
+      "operators": 10,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-54",
+      "candidates": 69,
+      "forbidden": 47,
+      "operators": 33,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-55",
+      "candidates": 34,
+      "forbidden": 0,
+      "operators": 34,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-56",
+      "candidates": 26,
+      "forbidden": 17,
+      "operators": 10,
+      "spinor_operators": 4
+    },
+    {
+      "name": "random-57",
+      "candidates": 17,
+      "forbidden": 14,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-58",
+      "candidates": 69,
+      "forbidden": 0,
+      "operators": 69,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-59",
+      "candidates": 45,
+      "forbidden": 31,
+      "operators": 14,
+      "spinor_operators": 6
+    },
+    {
+      "name": "random-60",
+      "candidates": 17,
+      "forbidden": 7,
+      "operators": 10,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-61",
+      "candidates": 17,
+      "forbidden": 9,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-62",
+      "candidates": 6,
+      "forbidden": 3,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-63",
+      "candidates": 32,
+      "forbidden": 20,
+      "operators": 13,
+      "spinor_operators": 4
+    },
+    {
+      "name": "random-64",
+      "candidates": 50,
+      "forbidden": 37,
+      "operators": 13,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-65",
+      "candidates": 38,
+      "forbidden": 32,
+      "operators": 6,
+      "spinor_operators": 4
+    },
+    {
+      "name": "random-66",
+      "candidates": 33,
+      "forbidden": 24,
+      "operators": 9,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-67",
+      "candidates": 69,
+      "forbidden": 57,
+      "operators": 12,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-68",
+      "candidates": 6,
+      "forbidden": 2,
+      "operators": 4,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-69",
+      "candidates": 38,
+      "forbidden": 15,
+      "operators": 29,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-70",
+      "candidates": 10,
+      "forbidden": 7,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-71",
+      "candidates": 37,
+      "forbidden": 24,
+      "operators": 13,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-72",
+      "candidates": 21,
+      "forbidden": 13,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-73",
+      "candidates": 69,
+      "forbidden": 22,
+      "operators": 47,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-74",
+      "candidates": 25,
+      "forbidden": 17,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-75",
+      "candidates": 17,
+      "forbidden": 3,
+      "operators": 14,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-76",
+      "candidates": 21,
+      "forbidden": 16,
+      "operators": 5,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-77",
+      "candidates": 32,
+      "forbidden": 20,
+      "operators": 12,
+      "spinor_operators": 7
+    },
+    {
+      "name": "random-78",
+      "candidates": 17,
+      "forbidden": 3,
+      "operators": 14,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-79",
+      "candidates": 21,
+      "forbidden": 16,
+      "operators": 5,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-80",
+      "candidates": 21,
+      "forbidden": 16,
+      "operators": 5,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-81",
+      "candidates": 45,
+      "forbidden": 24,
+      "operators": 21,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-82",
+      "candidates": 75,
+      "forbidden": 60,
+      "operators": 16,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-83",
+      "candidates": 16,
+      "forbidden": 9,
+      "operators": 7,
+      "spinor_operators": 5
+    },
+    {
+      "name": "random-84",
+      "candidates": 23,
+      "forbidden": 6,
+      "operators": 17,
+      "spinor_operators": 3
+    },
+    {
+      "name": "random-85",
+      "candidates": 26,
+      "forbidden": 22,
+      "operators": 5,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-86",
+      "candidates": 14,
+      "forbidden": 0,
+      "operators": 14,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-87",
+      "candidates": 25,
+      "forbidden": 19,
+      "operators": 6,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-88",
+      "candidates": 25,
+      "forbidden": 17,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-89",
+      "candidates": 6,
+      "forbidden": 0,
+      "operators": 6,
+      "spinor_operators": 2
+    },
+    {
+      "name": "random-90",
+      "candidates": 23,
+      "forbidden": 11,
+      "operators": 13,
+      "spinor_operators": 4
+    },
+    {
+      "name": "random-91",
+      "candidates": 25,
+      "forbidden": 20,
+      "operators": 5,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-92",
+      "candidates": 25,
+      "forbidden": 17,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-93",
+      "candidates": 37,
+      "forbidden": 28,
+      "operators": 10,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-94",
+      "candidates": 45,
+      "forbidden": 0,
+      "operators": 45,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-95",
+      "candidates": 33,
+      "forbidden": 19,
+      "operators": 14,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-96",
+      "candidates": 25,
+      "forbidden": 17,
+      "operators": 8,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-97",
+      "candidates": 45,
+      "forbidden": 32,
+      "operators": 13,
+      "spinor_operators": 0
+    },
+    {
+      "name": "random-98",
+      "candidates": 17,
+      "forbidden": 14,
+      "operators": 3,
+      "spinor_operators": 1
+    },
+    {
+      "name": "random-99",
+      "candidates": 25,
+      "forbidden": 19,
+      "operators": 6,
+      "spinor_operators": 1
+    }
+  ],
+  "failures": []
+}
