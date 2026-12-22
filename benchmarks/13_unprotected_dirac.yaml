@@ -1,0 +1,9 @@
+model: 13_unprotected_dirac
+gauge_groups: []
+fields:
+- name: D
+  type: dirac
+  generations: 2
+- name: S
+  type: real_scalar
+  generations: 2

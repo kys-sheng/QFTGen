@@ -1,0 +1,6 @@
+model: 06_majorana
+gauge_groups: []
+fields:
+- name: N
+  type: majorana
+  generations: 3

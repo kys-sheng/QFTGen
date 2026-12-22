@@ -1,0 +1,16 @@
+model: product
+gauge_groups:
+  - {name: W, group: SU, N: 2}
+  - {name: X, group: USp, N: 4}
+global_symmetries:
+  - {name: parity, group: Z, N: 2}
+fields:
+  - name: H
+    type: complex_scalar
+    representations: {W: fundamental, X: fundamental}
+    charges: {parity: 1}
+  - {name: S, type: real_scalar, charges: {parity: 1}}
+contractions:
+  - [H, H]
+  - [H*, H]
+  - [H, H, S]

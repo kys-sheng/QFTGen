@@ -1,0 +1,16 @@
+model: fermions
+gauge_groups:
+  - {name: X, group: U1}
+fields:
+  - {name: D, type: dirac, representations: {X: 1/3}}
+  - {name: l, type: weyl, representations: {X: 1/3}}
+  - {name: r, type: weyl, chirality: R, representations: {X: 1/3}}
+  - {name: N, type: majorana}
+  - {name: S, type: real_scalar}
+  - {name: H, type: complex_scalar, representations: {X: 1/3}}
+contractions:
+  - [D.Rc, D.L, S]
+  - [r.Rc, l, S]
+  - [N, N, S]
+  - [N, D.L, H*]
+  - [D.L, D.L, S]

@@ -1,0 +1,24 @@
+model: Omega4
+gauge_groups:
+- name: color
+  group: SU
+  N: 3
+- name: weak
+  group: SU
+  N: 2
+- name: hyper
+  group: U1
+fields:
+- name: Omega4
+  type: complex_scalar
+  representations:
+    color:
+      dynkin:
+      - 2
+      - 0
+    weak:
+      dynkin:
+      - 0
+    hyper: 4/3
+limits:
+  components: 110000

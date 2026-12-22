@@ -1,0 +1,8 @@
+- timestamp: '2023-09-21T00:00:00'
+  eft_name: all-left_sm-eft
+  dimension: 6
+  args:
+    model: all-left_sm.yml
+    dimension: 6
+    select: null
+    ignore: null

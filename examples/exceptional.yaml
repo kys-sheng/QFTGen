@@ -1,0 +1,11 @@
+model: octonions
+gauge_groups:
+  - {name: G, group: G2}
+fields:
+  - {name: A, type: real_scalar, representations: {G: vector}}
+  - {name: B, type: real_scalar, representations: {G: vector}}
+  - {name: C, type: real_scalar, representations: {G: vector}}
+contractions:
+  - [A, A]
+  - [A, B, C]
+  - [A, A, A]

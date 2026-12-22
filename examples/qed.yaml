@@ -1,0 +1,7 @@
+model: QEDportal
+gauge_groups:
+  - {name: X, group: U1}
+fields:
+  - {name: e, type: dirac, representations: {X: -1}}
+  - {name: H, type: complex_scalar, representations: {X: 1}}
+  - {name: S, type: real_scalar}

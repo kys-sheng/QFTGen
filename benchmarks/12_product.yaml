@@ -1,0 +1,48 @@
+model: 12_product
+gauge_groups:
+- name: G
+  group: SO
+  N: 10
+- name: L
+  group: SU
+  N: 2
+- name: X
+  group: U1
+- name: Y
+  group: U1
+- name: Z
+  group: U1
+fields:
+- name: V
+  type: real_scalar
+  representations:
+    G: vector
+- name: H
+  type: complex_scalar
+  representations:
+    L: fundamental
+    Y: 1
+    Z: -1
+- name: D
+  type: dirac
+  representations:
+    G: vector
+    L: fundamental
+    X: 1
+    Y: 2
+    Z: -1
+- name: E
+  type: dirac
+  representations:
+    G: vector
+    X: 1
+    Y: 1
+- name: F
+  type: dirac
+  representations:
+    X: 1
+    Y: 1
+- name: w
+  type: weyl
+  representations:
+    Z: 1

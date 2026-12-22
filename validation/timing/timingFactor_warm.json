@@ -1,0 +1,27 @@
+{
+  "tensor_format": "factorized",
+  "version": "0.6.1",
+  "python": "3.12.16",
+  "run": "warm",
+  "workers": 2,
+  "seconds": 17.822011684000017,
+  "models_per_second": 56.11038853137804,
+  "operators": 9418,
+  "db_bytes": 2334720,
+  "stats": {
+    "seed": 12345,
+    "capacity": 286485,
+    "processed": 1001,
+    "accepted": 1000,
+    "skipped": {
+      "duplicate": 1
+    },
+    "ufo": {
+      "deferred": 1000
+    },
+    "cache": {
+      "disk": 430,
+      "memory": 27202
+    }
+  }
+}

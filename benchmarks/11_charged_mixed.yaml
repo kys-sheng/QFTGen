@@ -1,0 +1,11 @@
+model: 11_charged_mixed
+gauge_groups:
+- name: X
+  group: U1
+fields:
+- name: N
+  type: majorana
+- name: D
+  type: dirac
+  representations:
+    X: 1

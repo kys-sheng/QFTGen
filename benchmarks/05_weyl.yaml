@@ -1,0 +1,6 @@
+model: 05_weyl
+gauge_groups: []
+fields:
+- name: n
+  type: weyl
+  generations: 4

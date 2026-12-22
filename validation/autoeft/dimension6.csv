@@ -1,0 +1,65 @@
+AutoEFT family,fields,AutoEFT,QFTGen plus adapter
+2FL_2phi,BL BL H H+,1,1
+2FL_2phi,BL H H+ WL,1,1
+1FL_2psi_1phi,BL H Q uC,9,9
+1FL_2psi_1phi,BL H+ L eC,9,9
+1FL_2psi_1phi,BL H+ Q dC,9,9
+2phi_2FR,BL+ BL+ H H+,1,1
+2phi_2FR,BL+ H H+ WL+,1,1
+1phi_2psi+_1FR,BL+ H L+ eC+,9,9
+1phi_2psi+_1FR,BL+ H Q+ dC+,9,9
+1phi_2psi+_1FR,BL+ H+ Q+ uC+,9,9
+3FL,GL GL GL,1,1
+2FL_2phi,GL GL H H+,1,1
+1FL_2psi_1phi,GL H Q uC,9,9
+1FL_2psi_1phi,GL H+ Q dC,9,9
+3FR,GL+ GL+ GL+,1,1
+2phi_2FR,GL+ GL+ H H+,1,1
+1phi_2psi+_1FR,GL+ H Q+ dC+,9,9
+1phi_2psi+_1FR,GL+ H+ Q+ uC+,9,9
+6phi,H H H H+ H+ H+,1,1
+3phi_2psi+,H H H+ L+ eC+,9,9
+2psi_3phi,H H H+ Q uC,9,9
+3phi_2psi+,H H H+ Q+ dC+,9,9
+2psi_3phi,H H+ H+ L eC,9,9
+2psi_3phi,H H+ H+ Q dC,9,9
+3phi_2psi+,H H+ H+ Q+ uC+,9,9
+2FL_2phi,H H+ WL WL,1,1
+2phi_2FR,H H+ WL+ WL+,1,1
+1phi_2psi+_1FR,H L+ WL+ eC+,9,9
+1FL_2psi_1phi,H Q WL uC,9,9
+1phi_2psi+_1FR,H Q+ WL+ dC+,9,9
+1FL_2psi_1phi,H+ L WL eC,9,9
+1FL_2psi_1phi,H+ Q WL dC,9,9
+1phi_2psi+_1FR,H+ Q+ WL+ uC+,9,9
+2psi_2psi+,L L L+ L+,45,45
+2psi_2psi+,L L+ Q Q+,162,162
+2psi_2psi+,L L+ dC dC+,81,81
+2psi_2psi+,L L+ eC eC+,81,81
+2psi_2psi+,L L+ uC uC+,81,81
+4psi,L Q Q Q,57,57
+2psi_2psi+,L Q dC+ uC+,81,81
+4psi,L Q eC uC,162,162
+2psi_2psi+,L Q+ dC+ eC,81,81
+2psi_2psi+,L+ Q dC eC+,81,81
+4psi+,L+ Q+ Q+ Q+,57,57
+2psi_2psi+,L+ Q+ dC uC,81,81
+4psi+,L+ Q+ eC+ uC+,162,162
+2psi_2psi+,Q Q Q+ Q+,90,90
+4psi,Q Q dC uC,162,162
+2psi_2psi+,Q Q eC+ uC+,54,54
+2psi_2psi+,Q Q+ dC dC+,162,162
+2psi_2psi+,Q Q+ eC eC+,81,81
+2psi_2psi+,Q Q+ uC uC+,162,162
+4psi+,Q+ Q+ dC+ uC+,162,162
+2psi_2psi+,Q+ Q+ eC uC,54,54
+3FL,WL WL WL,1,1
+3FR,WL+ WL+ WL+,1,1
+2psi_2psi+,dC dC dC+ dC+,45,45
+2psi_2psi+,dC dC+ eC eC+,81,81
+2psi_2psi+,dC dC+ uC uC+,162,162
+4psi,dC eC uC uC,81,81
+4psi+,dC+ eC+ uC+ uC+,81,81
+2psi_2psi+,eC eC eC+ eC+,36,36
+2psi_2psi+,eC eC+ uC uC+,81,81
+2psi_2psi+,uC uC uC+ uC+,45,45

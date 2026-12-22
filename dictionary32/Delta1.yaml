@@ -1,0 +1,24 @@
+model: Delta1
+gauge_groups:
+- name: color
+  group: SU
+  N: 3
+- name: weak
+  group: SU
+  N: 2
+- name: hyper
+  group: U1
+fields:
+- name: Delta1
+  type: dirac
+  representations:
+    color:
+      dynkin:
+      - 0
+      - 0
+    weak:
+      dynkin:
+      - 1
+    hyper: -1/2
+limits:
+  components: 110000

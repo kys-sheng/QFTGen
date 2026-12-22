@@ -1,0 +1,9 @@
+model: 07_neutral_yukawa
+gauge_groups: []
+fields:
+- name: N
+  type: majorana
+  generations: 2
+- name: S
+  type: real_scalar
+  generations: 2

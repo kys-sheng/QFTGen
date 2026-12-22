@@ -1,0 +1,30 @@
+model: RepeatedGauge
+
+gauge_groups:
+  - {name: A, group: U1}
+  - {name: B, group: U1}
+  - {name: C, group: U1}
+  - {name: W, group: SU, N: 2}
+  - {name: G, group: SO, N: 10}
+  - {name: S, group: SU, N: 3}
+
+fields:
+  - name: Psi
+    type: dirac
+    generations: 3
+    representations: {A: 1, B: 2, C: -1, W: fundamental}
+
+  - name: Phi
+    type: complex_scalar
+    generations: 3
+    representations: {G: vector, W: fundamental}
+
+  - name: Chi
+    type: majorana
+    generations: 4
+    representations: {G: vector, W: adjoint, S: adjoint}
+
+  - name: X
+    type: real_scalar
+    generations: 2
+    representations: {G: vector, S: adjoint}

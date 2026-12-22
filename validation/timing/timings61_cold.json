@@ -1,0 +1,27 @@
+{
+  "version": "0.6.1",
+  "python": "3.12.16",
+  "run": "cold",
+  "workers": 2,
+  "seconds": 8.655797731,
+  "models_per_second": 115.5295018526814,
+  "operators": 9418,
+  "db_bytes": 2236416,
+  "stats": {
+    "seed": 12345,
+    "capacity": 286485,
+    "processed": 1001,
+    "accepted": 1000,
+    "skipped": {
+      "duplicate": 1
+    },
+    "ufo": {
+      "deferred": 1000
+    },
+    "cache": {
+      "computed": 334,
+      "disk": 305,
+      "memory": 27243
+    }
+  }
+}

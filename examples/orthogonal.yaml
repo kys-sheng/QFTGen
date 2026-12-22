@@ -1,0 +1,9 @@
+model: quartic
+gauge_groups:
+  - {name: G, group: SO, N: 5}
+fields:
+  - {name: phi, type: real_scalar, representations: {G: vector}}
+  - {name: chi, type: real_scalar, representations: {G: vector}}
+contractions:
+  - [phi, phi, chi, chi]
+  - [phi, phi, phi, phi]

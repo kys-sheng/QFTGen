@@ -1,0 +1,7 @@
+model: 09_neutral_mixed
+gauge_groups: []
+fields:
+- name: N
+  type: majorana
+- name: D
+  type: dirac

@@ -1,0 +1,6 @@
+model: TwoDoublets
+gauge_groups:
+  - {name: W, group: SU, N: 2}
+  - {name: X, group: U1}
+fields:
+  - {name: H, type: complex_scalar, generations: 2, representations: {W: fundamental, X: 1/2}}

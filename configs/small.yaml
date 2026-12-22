@@ -1,0 +1,30 @@
+mode: exhaustive
+anomalies: report
+ufo: report
+diagonal: true
+families:
+  - gauge_groups:
+      - {name: X, group: U1}
+    global_symmetries:
+      - {name: parity, group: Z, N: 2}
+    fields:
+      - {type: real_scalar, charges: {parity: 1}}
+    pools:
+      - choose: [0, 2]
+        options:
+          - {type: weyl, representations: {X: 1}}
+          - {type: weyl, representations: {X: -1}}
+          - {type: dirac, representations: {X: 1}}
+          - {type: majorana}
+  - gauge_groups:
+      - {name: W, group: SU, N: 2}
+      - {name: V, group: SU, N: 2}
+    pools:
+      - choose: [1, 2]
+        options:
+          - {type: complex_scalar, representations: {W: fundamental}}
+          - {type: complex_scalar, representations: {V: fundamental}}
+  - gauge_groups:
+      - {name: G, group: G2}
+    fields:
+      - {type: real_scalar, representations: {G: vector}}

@@ -1,0 +1,24 @@
+model: Theta3
+gauge_groups:
+- name: color
+  group: SU
+  N: 3
+- name: weak
+  group: SU
+  N: 2
+- name: hyper
+  group: U1
+fields:
+- name: Theta3
+  type: complex_scalar
+  representations:
+    color:
+      dynkin:
+      - 0
+      - 0
+    weak:
+      dynkin:
+      - 3
+    hyper: 3/2
+limits:
+  components: 110000

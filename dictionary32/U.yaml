@@ -1,0 +1,24 @@
+model: U
+gauge_groups:
+- name: color
+  group: SU
+  N: 3
+- name: weak
+  group: SU
+  N: 2
+- name: hyper
+  group: U1
+fields:
+- name: U
+  type: dirac
+  representations:
+    color:
+      dynkin:
+      - 1
+      - 0
+    weak:
+      dynkin:
+      - 0
+    hyper: 2/3
+limits:
+  components: 110000

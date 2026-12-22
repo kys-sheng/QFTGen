@@ -1,0 +1,5 @@
+model: RealFive
+gauge_groups:
+  - {name: W, group: SU, N: 2}
+fields:
+  - {name: H, type: real_scalar, representations: {W: {dynkin: [4]}}}

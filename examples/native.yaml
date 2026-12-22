@@ -1,0 +1,8 @@
+model: Native
+gauge_groups:
+  - {name: C, group: SU, N: 3}
+  - {name: D, group: U1}
+fields:
+  - {name: Q, type: dirac, representations: {C: fundamental, D: 1}}
+  - {name: X, type: complex_scalar, representations: {C: fundamental, D: 2}}
+  - {name: S, type: real_scalar}

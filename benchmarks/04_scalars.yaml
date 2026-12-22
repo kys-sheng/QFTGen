@@ -1,0 +1,6 @@
+model: 04_scalars
+gauge_groups: []
+fields:
+- name: S
+  type: real_scalar
+  generations: 4

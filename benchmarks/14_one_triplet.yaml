@@ -1,0 +1,14 @@
+model: 14_one_triplet
+gauge_groups:
+- name: G
+  group: SO
+  N: 3
+fields:
+- name: N
+  type: majorana
+  representations:
+    G: vector
+- name: V
+  type: real_scalar
+  representations:
+    G: vector

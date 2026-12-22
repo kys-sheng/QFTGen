@@ -1,0 +1,6 @@
+model: Octet
+gauge_groups:
+  - {name: C, group: SU, N: 3}
+fields:
+  - {name: X, type: real_scalar, representations: {C: adjoint}}
+  - {name: Chi, type: majorana, representations: {C: adjoint}}

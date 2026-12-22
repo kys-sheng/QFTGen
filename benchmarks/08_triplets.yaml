@@ -1,0 +1,15 @@
+model: 08_triplets
+gauge_groups:
+- name: G
+  group: SO
+  N: 3
+fields:
+- name: N
+  type: majorana
+  generations: 2
+  representations:
+    G: vector
+- name: V
+  type: real_scalar
+  representations:
+    G: vector

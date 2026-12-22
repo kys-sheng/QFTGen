@@ -1,0 +1,9 @@
+model: 15_scale
+gauge_groups: []
+fields:
+- name: S
+  type: real_scalar
+  generations: 10
+- name: N
+  type: majorana
+  generations: 10

@@ -1,0 +1,17 @@
+model: 01_twins
+gauge_groups:
+- name: L
+  group: SU
+  N: 2
+- name: R
+  group: SU
+  N: 2
+fields:
+- name: A
+  type: complex_scalar
+  representations:
+    L: fundamental
+- name: B
+  type: complex_scalar
+  representations:
+    R: fundamental

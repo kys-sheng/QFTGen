@@ -1,0 +1,12 @@
+model: RadicalDoublet
+gauge_groups:
+  - {name: W, group: SU, N: 2}
+fields:
+  - name: H
+    type: complex_scalar
+    representations:
+      W:
+        matrices:
+          - [[0, "1/sqrt(2)"], ["-1/sqrt(2)", 0]]
+          - [[0, "I/sqrt(2)"], ["I/sqrt(2)", 0]]
+          - [["I/sqrt(2)", 0], [0, "-I/sqrt(2)"]]

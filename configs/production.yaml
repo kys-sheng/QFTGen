@@ -1,0 +1,1147 @@
+mode: random
+anomalies: 'off'
+ufo: 'off'
+families:
+- gauge_groups:
+  - name: A
+    group: SO
+    N: 3
+  - name: X
+    group: U1
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        X: 1
+    - type: real_scalar
+      representations:
+        A: vector
+  - choose:
+    - 2
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: singlet
+        X: -2
+    - type: weyl
+      representations:
+        A: singlet
+        X: -1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 0
+    - type: weyl
+      representations:
+        A: singlet
+        X: 1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 0
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 0
+    - type: dirac
+      representations:
+        A: singlet
+        X: 1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 0
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 2
+- gauge_groups:
+  - name: A
+    group: SO
+    N: 5
+  - name: X
+    group: U1
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        X: 1
+    - type: real_scalar
+      representations:
+        A: vector
+  - choose:
+    - 2
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: singlet
+        X: -2
+    - type: weyl
+      representations:
+        A: singlet
+        X: -1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 0
+    - type: weyl
+      representations:
+        A: singlet
+        X: 1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 0
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 0
+    - type: dirac
+      representations:
+        A: singlet
+        X: 1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 0
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 2
+- gauge_groups:
+  - name: A
+    group: SU
+    N: 2
+  - name: X
+    group: U1
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        X: 1
+    - type: complex_scalar
+      representations:
+        A: fundamental
+        X: 1
+  - choose:
+    - 2
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: singlet
+        X: -2
+    - type: weyl
+      representations:
+        A: singlet
+        X: -1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 0
+    - type: weyl
+      representations:
+        A: singlet
+        X: 1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 0
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 0
+    - type: dirac
+      representations:
+        A: singlet
+        X: 1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 0
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 2
+- gauge_groups:
+  - name: A
+    group: SU
+    N: 3
+  - name: X
+    group: U1
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        X: 1
+    - type: complex_scalar
+      representations:
+        A: fundamental
+        X: 1
+  - choose:
+    - 2
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: singlet
+        X: -2
+    - type: weyl
+      representations:
+        A: singlet
+        X: -1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 0
+    - type: weyl
+      representations:
+        A: singlet
+        X: 1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 0
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 0
+    - type: dirac
+      representations:
+        A: singlet
+        X: 1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 0
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 2
+- gauge_groups:
+  - name: A
+    group: USp
+    N: 4
+  - name: X
+    group: U1
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        X: 1
+    - type: complex_scalar
+      representations:
+        A: fundamental
+        X: 1
+  - choose:
+    - 2
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: singlet
+        X: -2
+    - type: weyl
+      representations:
+        A: singlet
+        X: -1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 0
+    - type: weyl
+      representations:
+        A: singlet
+        X: 1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 0
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 0
+    - type: dirac
+      representations:
+        A: singlet
+        X: 1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 0
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 2
+- gauge_groups:
+  - name: A
+    group: G2
+  - name: X
+    group: U1
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        X: 1
+    - type: real_scalar
+      representations:
+        A: vector
+  - choose:
+    - 2
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: singlet
+        X: -2
+    - type: weyl
+      representations:
+        A: singlet
+        X: -1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 0
+    - type: weyl
+      representations:
+        A: singlet
+        X: 1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 0
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 0
+    - type: dirac
+      representations:
+        A: singlet
+        X: 1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 0
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 2
+- gauge_groups:
+  - name: A
+    group: SU
+    N: 2
+  - name: B
+    group: SU
+    N: 2
+  - name: X
+    group: U1
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        X: 1
+    - type: complex_scalar
+      representations:
+        A: fundamental
+        X: 1
+    - type: complex_scalar
+      representations:
+        B: fundamental
+        X: 1
+  - choose:
+    - 2
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: singlet
+        X: -2
+    - type: weyl
+      representations:
+        A: singlet
+        X: -1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 0
+    - type: weyl
+      representations:
+        A: singlet
+        X: 1
+    - type: weyl
+      representations:
+        A: singlet
+        X: 2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -2
+    - type: weyl
+      representations:
+        A: fundamental
+        X: -1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 0
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 1
+    - type: weyl
+      representations:
+        A: fundamental
+        X: 2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -2
+    - type: dirac
+      representations:
+        A: singlet
+        X: -1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 0
+    - type: dirac
+      representations:
+        A: singlet
+        X: 1
+    - type: dirac
+      representations:
+        A: singlet
+        X: 2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -2
+    - type: dirac
+      representations:
+        A: fundamental
+        X: -1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 0
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 1
+    - type: dirac
+      representations:
+        A: fundamental
+        X: 2
+    - type: weyl
+      representations:
+        A: fundamental
+        B: fundamental
+        X: 0
+    - type: weyl
+      representations:
+        A: fundamental
+        B: fundamental
+        X: 1
+- gauge_groups:
+  - name: A
+    group: U1
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        A: 1
+  - choose:
+    - 2
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: -2
+    - type: weyl
+      representations:
+        A: -1
+    - type: weyl
+      representations:
+        A: 0
+    - type: weyl
+      representations:
+        A: 1
+    - type: weyl
+      representations:
+        A: 2
+    - type: weyl
+      representations:
+        A: -6
+    - type: weyl
+      representations:
+        A: -3
+    - type: weyl
+      representations:
+        A: 0
+    - type: weyl
+      representations:
+        A: 3
+    - type: weyl
+      representations:
+        A: 6
+    - type: dirac
+      representations:
+        A: -2
+    - type: dirac
+      representations:
+        A: -1
+    - type: dirac
+      representations:
+        A: 0
+    - type: dirac
+      representations:
+        A: 1
+    - type: dirac
+      representations:
+        A: 2
+    - type: dirac
+      representations:
+        A: -6
+    - type: dirac
+      representations:
+        A: -3
+    - type: dirac
+      representations:
+        A: 0
+    - type: dirac
+      representations:
+        A: 3
+    - type: dirac
+      representations:
+        A: 6
+- gauge_groups:
+  - name: A
+    group: SO
+    N: 5
+  global_symmetries:
+  - name: P
+    group: Z
+    N: 3
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: real_scalar
+      representations:
+        A: vector
+  - choose:
+    - 1
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 0
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 1
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 2
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 0
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 1
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 2
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 0
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 1
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 2
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 0
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 1
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 2
+- gauge_groups:
+  - name: A
+    group: USp
+    N: 4
+  global_symmetries:
+  - name: P
+    group: Z
+    N: 3
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        A: fundamental
+  - choose:
+    - 1
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 0
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 1
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 2
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 0
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 1
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 2
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 0
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 1
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 2
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 0
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 1
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 2
+- gauge_groups:
+  - name: A
+    group: G2
+  global_symmetries:
+  - name: P
+    group: Z
+    N: 3
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: real_scalar
+      representations:
+        A: vector
+  - choose:
+    - 1
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 0
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 1
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 2
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 0
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 1
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 2
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 0
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 1
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 2
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 0
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 1
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 2
+- gauge_groups:
+  - name: A
+    group: SU
+    N: 3
+  global_symmetries:
+  - name: P
+    group: Z
+    N: 3
+  pools:
+  - choose:
+    - 1
+    - 1
+    options:
+    - type: real_scalar
+    - type: complex_scalar
+      representations:
+        A: fundamental
+  - choose:
+    - 1
+    - 4
+    options:
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 0
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 1
+    - type: weyl
+      representations:
+        A: fundamental
+      charges:
+        P: 2
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 0
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 1
+    - type: weyl
+      representations:
+        A: singlet
+      charges:
+        P: 2
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 0
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 1
+    - type: dirac
+      representations:
+        A: fundamental
+      charges:
+        P: 2
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 0
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 1
+    - type: dirac
+      representations:
+        A: singlet
+      charges:
+        P: 2
+- gauge_groups: []
+  pools:
+  - choose:
+    - 1
+    - 5
+    options:
+    - type: real_scalar
+    - type: majorana
+    - type: weyl
+    - type: dirac

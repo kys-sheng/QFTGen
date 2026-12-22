@@ -1,0 +1,11 @@
+model: 02_flavors
+gauge_groups:
+- name: G
+  group: SO
+  N: 5
+fields:
+- name: V
+  type: real_scalar
+  generations: 3
+  representations:
+    G: vector

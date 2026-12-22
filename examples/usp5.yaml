@@ -1,0 +1,5 @@
+model: SymplecticFive
+gauge_groups:
+  - {name: G, group: USp, N: 4}
+fields:
+  - {name: X, type: real_scalar, representations: {G: {dynkin: [0,1]}}}

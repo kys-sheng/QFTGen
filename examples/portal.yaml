@@ -1,0 +1,8 @@
+model: OrthogonalPortal
+gauge_groups:
+  - {name: G, group: SO, N: 7}
+global_symmetries:
+  - {name: parity, group: Z, N: 2}
+fields:
+  - {name: phi, type: real_scalar, representations: {G: vector}, charges: {parity: 1}}
+  - {name: S, type: real_scalar}

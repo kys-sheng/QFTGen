@@ -1,0 +1,14 @@
+model: 10_dirac_scalar
+gauge_groups: []
+fields:
+- name: D
+  type: dirac
+  generations: 2
+  representations:
+    F: 1
+- name: S
+  type: real_scalar
+  generations: 2
+global_symmetries:
+- name: F
+  group: U1

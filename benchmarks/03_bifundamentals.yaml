@@ -1,0 +1,15 @@
+model: 03_bifundamentals
+gauge_groups:
+- name: L
+  group: SU
+  N: 2
+- name: R
+  group: SU
+  N: 2
+fields:
+- name: H
+  type: complex_scalar
+  generations: 2
+  representations:
+    L: fundamental
+    R: fundamental

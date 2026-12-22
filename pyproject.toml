@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qftgen"
+version = "0.6.1"
+requires-python = ">=3.10"
+dependencies = ["sympy>=1.14", "PyYAML>=6"]
+[project.scripts]
+qftgen = "qftgen.__main__:main"
+[tool.setuptools]
+packages = ["qftgen"]

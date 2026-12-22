@@ -1,0 +1,8 @@
+model: SpinYukawa
+gauge_groups:
+  - {name: G, group: Spin, N: 10}
+fields:
+  - {name: F, type: weyl, representations: {G: {dynkin: [0,0,0,0,1]}}}
+  - {name: H, type: real_scalar, representations: {G: vector}}
+contractions:
+  - [F, F, H]
