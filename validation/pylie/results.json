@@ -1,0 +1,1148 @@
+{
+  "summary": {
+    "qftgen": "0.7.2",
+    "pyrate": "04b219c2016f3fc4f2371d72607edc26a7e06364",
+    "sage": "10.10",
+    "channels": 71,
+    "comparisons": 142,
+    "mismatches": 0
+  },
+  "results": {
+    "singlet2 singlet2": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "doublet doublet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "triplet triplet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quartet quartet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "quintet quintet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "septet septet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quark quark": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "antiquark antiquark": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "sextet sextet": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "antisextet antisextet": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "octet octet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "fifteen fifteen": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "six six": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "five five": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "ten ten": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "vector5 vector5": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "traceless traceless": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "spin5 spin5": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "symplectic symplectic": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "primitive primitive": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "mixed mixed": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "spin8 spin8": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "cospin8 cospin8": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "vector8 vector8": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "spin10 spin10": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "cospin10 cospin10": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "vector10 vector10": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "seven seven": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "fourteen fourteen": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "doublet doublet doublet": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "doublet doublet doublet doublet": {
+      "ordered": {
+        "expected": 2,
+        "qftgen": 2,
+        "pylie": 2,
+        "union": 2,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "triplet triplet triplet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "triplet triplet triplet triplet": {
+      "ordered": {
+        "expected": 3,
+        "qftgen": 3,
+        "pylie": 3,
+        "union": 3,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quartet quartet quartet": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "quartet quartet quartet quartet": {
+      "ordered": {
+        "expected": 4,
+        "qftgen": 4,
+        "pylie": 4,
+        "union": 4,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quintet quintet quintet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quintet quintet quintet quintet": {
+      "ordered": {
+        "expected": 5,
+        "qftgen": 5,
+        "pylie": 5,
+        "union": 5,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "septet septet septet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "septet septet septet septet": {
+      "ordered": {
+        "expected": 7,
+        "qftgen": 7,
+        "pylie": 7,
+        "union": 7,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 2,
+        "qftgen": 2,
+        "pylie": 2,
+        "union": 2,
+        "ok": true
+      }
+    },
+    "quark quark quark": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "quark quark quark quark": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "sextet sextet sextet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "sextet sextet sextet sextet": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "octet octet octet": {
+      "ordered": {
+        "expected": 2,
+        "qftgen": 2,
+        "pylie": 2,
+        "union": 2,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "octet octet octet octet": {
+      "ordered": {
+        "expected": 8,
+        "qftgen": 8,
+        "pylie": 8,
+        "union": 8,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "six six six": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "six six six six": {
+      "ordered": {
+        "expected": 3,
+        "qftgen": 3,
+        "pylie": 3,
+        "union": 3,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "vector5 vector5 vector5": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "vector5 vector5 vector5 vector5": {
+      "ordered": {
+        "expected": 3,
+        "qftgen": 3,
+        "pylie": 3,
+        "union": 3,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "symplectic symplectic symplectic": {
+      "ordered": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "symplectic symplectic symplectic symplectic": {
+      "ordered": {
+        "expected": 3,
+        "qftgen": 3,
+        "pylie": 3,
+        "union": 3,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "seven seven seven": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "seven seven seven seven": {
+      "ordered": {
+        "expected": 4,
+        "qftgen": 4,
+        "pylie": 4,
+        "union": 4,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "doublet doublet triplet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quark antiquark": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quark quark antisextet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quark antiquark octet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "sextet antisextet octet": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "quark quark antiquark antiquark": {
+      "ordered": {
+        "expected": 2,
+        "qftgen": 2,
+        "pylie": 2,
+        "union": 2,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "five ten ten": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "vector5 vector5 traceless": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "symplectic symplectic primitive": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "spin8 cospin8 vector8": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "spin10 cospin10": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "spin10 spin10 vector10": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "seven seven fourteen": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "SU2xSU2": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "SU2xUSp4": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "SU2xSO5": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 0,
+        "qftgen": 0,
+        "pylie": 0,
+        "union": 0,
+        "ok": true
+      }
+    },
+    "SU2xSU3_antisymmetric": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    },
+    "SU2xSU3_symmetric": {
+      "ordered": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      },
+      "symmetric": {
+        "expected": 1,
+        "qftgen": 1,
+        "pylie": 1,
+        "union": 1,
+        "ok": true
+      }
+    }
+  }
+}

@@ -2,6 +2,69 @@
 
 [Documentation](README.md) · Run commands from the repository root.
 
+## PyLie contraction comparison in 0.7.2
+
+Run the following command from a source checkout after installing QFTGen.
+
+```bash
+python -m validation.pylie --report comparison.json
+```
+
+The [validator](../validation/pylie/__main__.py) uses the [archived PyLie matrices
+and contractions](../validation/pylie/reference.json) and the [SageMath counts](../validation/sagemath/reference.json).
+This takes several minutes and requires neither external package. It reports
+ordered and symmetrized ranks for each of the 71 channels. A nonzero exit
+status indicates a failed comparison or an input or alignment error.
+
+The 0.7.2 run passed all 142 comparisons. Across these cases, 89 ordered
+singlets yielded 42 independent contractions after projection. For example,
+the SU(3) adjoint fourth power has eight ordered singlets and one symmetric
+singlet. The SU(2) septet fourth power has seven and two respectively.
+See the [per-channel rank report](../validation/pylie/results.json).
+
+### How the comparison works
+
+1. Use the same [representations and field combinations](../validation/sagemath/cases.py)
+   as the SageMath suite. PyLie uses reversed G₂ labels. Spinor representations
+   use PyLie's orthogonal Lie algebra with the spinorial Dynkin labels.
+2. [Align the generators](../validation/pylie/alignment.py) using a fixed defining
+   representation basis for each family. Express QFTGen's anti-Hermitian
+   generators in the PyLie basis. Solve the linear intertwining equations in
+   each higher representation and verify every generator equation exactly.
+   No contraction coefficients enter this step.
+3. Pull each PyLie multilinear form back to QFTGen coordinates. For the five
+   product cases, take outer products of single-factor tensors, then exchange
+   all indices of each repeated field together.
+4. Compute the exact ranks of the QFTGen basis, the PyLie basis and their union.
+   Each must equal the SageMath singlet multiplicity. Repeat after averaging
+   over identical scalar slots. Projected PyLie vectors may become dependent
+   or vanish. The QFTGen result must already be an independent basis.
+
+This comparison allows arbitrary nonzero rescalings and changes of basis
+inside each invariant space. It does not fix a preferred normalization,
+validate a particular coupling convention or check Lorentz or UFO vertices.
+The checks use the invariant solver with explicit scalar slots.
+
+### Regenerating the PyLie archive
+
+The source is [PyLie in PyR@TE](https://github.com/LSartore/pyrate/tree/04b219c2016f3fc4f2371d72607edc26a7e06364/src/PyLie).
+The [generator](../validation/pylie/generate.py) checks the source hashes for
+`PyLie.py` and `Math.py`. The archive was generated using Python 3.12,
+NumPy 2.3.5 and SymPy 1.14.0. Use a separate environment for regeneration
+if your installed versions differ.
+
+```bash
+git clone https://github.com/LSartore/pyrate.git ../pyrate
+git -C ../pyrate checkout 04b219c2016f3fc4f2371d72607edc26a7e06364
+python -m pip install numpy==2.3.5 sympy==1.14.0
+python -m validation.pylie.generate ../pyrate fresh.json
+python -m validation.pylie --reference fresh.json --report comparison.json
+```
+
+PyLie supplies ordered invariants with its optional symmetrization disabled.
+The generator divides each vector by its first nonzero coefficient to remove
+a common normalization factor. The archived sparse indices are zero-based.
+
 ## SageMath cross-check in 0.7.1
 
 SageMath 10.10 and QFTGen 0.7.1 agreed on all 29 representation dimensions
