@@ -2,6 +2,64 @@
 
 [Documentation](README.md) · Run commands from the repository root.
 
+## SageMath cross-check in 0.7.1
+
+SageMath 10.10 and QFTGen 0.7.1 agreed on all 29 representation dimensions
+and reality classifications. They also agreed on all 71 channels, including
+five product-group cases, before and after projection. The validator tried
+each representation as a single real scalar and as a single Majorana field.
+All 58 declarations were accepted or rejected consistently with the indicator.
+For accepted fields it also checked the dimension and reality of the generators.
+
+| Scalar slots | Ordered singlets | Identical-slot projection |
+|---|---:|---:|
+| SU(2) septet, fourth power | 7 | 2 |
+| SU(3) adjoint, fourth power | 8 | 1 |
+| Spin(10) 16 × 16 × 10 | 1 | 1 |
+| G₂ 7 × 7 × 14 | 1 | 0 |
+| SU(2) × SO(5) (2,5), second power | 1 | 0 |
+| SU(2) × USp(4) (2,4), second power | 1 | 1 |
+
+From the repository root, recompute the QFTGen side against the
+[archived SageMath output](../validation/sagemath/reference.json).
+
+```bash
+python -m validation.sagemath --report comparison.json
+```
+
+This command uses the standard QFTGen dependencies. A mismatch or missing
+case produces a nonzero exit status. The comparison can take several minutes
+because it constructs explicit generators and solves for invariant tensors.
+
+To regenerate the reference independently, run the first command with
+SageMath and the second with QFTGen. If Sage is installed as a Python
+library, replace `sage -python` with that environment's Python interpreter.
+
+```bash
+sage -python -m validation.sagemath.generate fresh.json
+python -m validation.sagemath --reference fresh.json --report comparison.json
+```
+
+Both programs read the [case definitions](../validation/sagemath/cases.py).
+The [Sage program](../validation/sagemath/generate.py) imports no QFTGen code.
+It uses Weyl characters in Dynkin coordinates. The [QFTGen program](../validation/sagemath/__main__.py)
+constructs matrices and solves the invariance equations. Each representation
+row stores the dimension and Frobenius–Schur indicator. QFTGen infers the
+indicator from the number of symmetric singlets minus the number of
+antisymmetric singlets in the tensor square of the irreducible representation.
+The values +1, 0 and −1 denote real, complex and pseudoreal representations.
+
+Each channel row records two singlet multiplicities. The first treats all
+slots as distinguishable. The second symmetrizes all occurrences of each
+identical scalar. In a product group, two alternating contractions can combine
+to survive the simultaneous exchange of both index sets. For example, a
+single SU(2) doublet has no symmetric singlet bilinear, while a (2,2) of
+SU(2) × SU(2) has one.
+
+These are selected representation and multiplicity checks. They do not
+compare coefficient arrays, classify theories up to field redefinitions,
+or test the UFO exporter.
+
 ## Independent checks in 0.7.0
 
 Run these commands from a source checkout after installing QFTGen.

@@ -8,4 +8,4 @@ from .invariants import solve, report
 from .groups import algebra
 
 __all__ = ["entries", "expanded", "Model", "solve", "report", "algebra","compile_model","latex","expand_interactions","export_ufo","reduction","reduce_coefficients"]
-__version__ = "0.7.0"
+__version__ = "0.7.1"

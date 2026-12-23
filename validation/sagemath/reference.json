@@ -1,0 +1,407 @@
+{
+  "sage": "10.10",
+  "representations": {
+    "singlet2": [
+      1,
+      1
+    ],
+    "doublet": [
+      2,
+      -1
+    ],
+    "triplet": [
+      3,
+      1
+    ],
+    "quartet": [
+      4,
+      -1
+    ],
+    "quintet": [
+      5,
+      1
+    ],
+    "septet": [
+      7,
+      1
+    ],
+    "quark": [
+      3,
+      0
+    ],
+    "antiquark": [
+      3,
+      0
+    ],
+    "sextet": [
+      6,
+      0
+    ],
+    "antisextet": [
+      6,
+      0
+    ],
+    "octet": [
+      8,
+      1
+    ],
+    "fifteen": [
+      15,
+      0
+    ],
+    "six": [
+      6,
+      1
+    ],
+    "five": [
+      5,
+      0
+    ],
+    "ten": [
+      10,
+      0
+    ],
+    "vector5": [
+      5,
+      1
+    ],
+    "traceless": [
+      14,
+      1
+    ],
+    "spin5": [
+      4,
+      -1
+    ],
+    "symplectic": [
+      4,
+      -1
+    ],
+    "primitive": [
+      5,
+      1
+    ],
+    "mixed": [
+      16,
+      -1
+    ],
+    "spin8": [
+      8,
+      1
+    ],
+    "cospin8": [
+      8,
+      1
+    ],
+    "vector8": [
+      8,
+      1
+    ],
+    "spin10": [
+      16,
+      0
+    ],
+    "cospin10": [
+      16,
+      0
+    ],
+    "vector10": [
+      10,
+      1
+    ],
+    "seven": [
+      7,
+      1
+    ],
+    "fourteen": [
+      14,
+      1
+    ]
+  },
+  "channels": {
+    "singlet2 singlet2": [
+      1,
+      1
+    ],
+    "doublet doublet": [
+      1,
+      0
+    ],
+    "triplet triplet": [
+      1,
+      1
+    ],
+    "quartet quartet": [
+      1,
+      0
+    ],
+    "quintet quintet": [
+      1,
+      1
+    ],
+    "septet septet": [
+      1,
+      1
+    ],
+    "quark quark": [
+      0,
+      0
+    ],
+    "antiquark antiquark": [
+      0,
+      0
+    ],
+    "sextet sextet": [
+      0,
+      0
+    ],
+    "antisextet antisextet": [
+      0,
+      0
+    ],
+    "octet octet": [
+      1,
+      1
+    ],
+    "fifteen fifteen": [
+      0,
+      0
+    ],
+    "six six": [
+      1,
+      1
+    ],
+    "five five": [
+      0,
+      0
+    ],
+    "ten ten": [
+      0,
+      0
+    ],
+    "vector5 vector5": [
+      1,
+      1
+    ],
+    "traceless traceless": [
+      1,
+      1
+    ],
+    "spin5 spin5": [
+      1,
+      0
+    ],
+    "symplectic symplectic": [
+      1,
+      0
+    ],
+    "primitive primitive": [
+      1,
+      1
+    ],
+    "mixed mixed": [
+      1,
+      0
+    ],
+    "spin8 spin8": [
+      1,
+      1
+    ],
+    "cospin8 cospin8": [
+      1,
+      1
+    ],
+    "vector8 vector8": [
+      1,
+      1
+    ],
+    "spin10 spin10": [
+      0,
+      0
+    ],
+    "cospin10 cospin10": [
+      0,
+      0
+    ],
+    "vector10 vector10": [
+      1,
+      1
+    ],
+    "seven seven": [
+      1,
+      1
+    ],
+    "fourteen fourteen": [
+      1,
+      1
+    ],
+    "doublet doublet doublet": [
+      0,
+      0
+    ],
+    "doublet doublet doublet doublet": [
+      2,
+      0
+    ],
+    "triplet triplet triplet": [
+      1,
+      0
+    ],
+    "triplet triplet triplet triplet": [
+      3,
+      1
+    ],
+    "quartet quartet quartet": [
+      0,
+      0
+    ],
+    "quartet quartet quartet quartet": [
+      4,
+      1
+    ],
+    "quintet quintet quintet": [
+      1,
+      1
+    ],
+    "quintet quintet quintet quintet": [
+      5,
+      1
+    ],
+    "septet septet septet": [
+      1,
+      0
+    ],
+    "septet septet septet septet": [
+      7,
+      2
+    ],
+    "quark quark quark": [
+      1,
+      0
+    ],
+    "quark quark quark quark": [
+      0,
+      0
+    ],
+    "sextet sextet sextet": [
+      1,
+      1
+    ],
+    "sextet sextet sextet sextet": [
+      0,
+      0
+    ],
+    "octet octet octet": [
+      2,
+      1
+    ],
+    "octet octet octet octet": [
+      8,
+      1
+    ],
+    "six six six": [
+      0,
+      0
+    ],
+    "six six six six": [
+      3,
+      1
+    ],
+    "vector5 vector5 vector5": [
+      0,
+      0
+    ],
+    "vector5 vector5 vector5 vector5": [
+      3,
+      1
+    ],
+    "symplectic symplectic symplectic": [
+      0,
+      0
+    ],
+    "symplectic symplectic symplectic symplectic": [
+      3,
+      0
+    ],
+    "seven seven seven": [
+      1,
+      0
+    ],
+    "seven seven seven seven": [
+      4,
+      1
+    ],
+    "doublet doublet triplet": [
+      1,
+      1
+    ],
+    "quark antiquark": [
+      1,
+      1
+    ],
+    "quark quark antisextet": [
+      1,
+      1
+    ],
+    "quark antiquark octet": [
+      1,
+      1
+    ],
+    "sextet antisextet octet": [
+      1,
+      1
+    ],
+    "quark quark antiquark antiquark": [
+      2,
+      1
+    ],
+    "five ten ten": [
+      1,
+      1
+    ],
+    "vector5 vector5 traceless": [
+      1,
+      1
+    ],
+    "symplectic symplectic primitive": [
+      1,
+      0
+    ],
+    "spin8 cospin8 vector8": [
+      1,
+      1
+    ],
+    "spin10 cospin10": [
+      1,
+      1
+    ],
+    "spin10 spin10 vector10": [
+      1,
+      1
+    ],
+    "seven seven fourteen": [
+      1,
+      0
+    ],
+    "SU2xSU2": [
+      1,
+      1
+    ],
+    "SU2xUSp4": [
+      1,
+      1
+    ],
+    "SU2xSO5": [
+      1,
+      0
+    ],
+    "SU2xSU3_antisymmetric": [
+      1,
+      1
+    ],
+    "SU2xSU3_symmetric": [
+      1,
+      1
+    ]
+  }
+}
