@@ -1,0 +1,8 @@
+name: su5
+symmetries:
+  sun_groups:
+    G: {N: 5}
+fields:
+  T: {representations: {Lorentz: -1/2, G: [1,1]}, generations: 2}
+  F: {representations: {Lorentz: -1/2, G: [1,1,1,1]}, generations: 2}
+  H: {representations: {G: [1]}}

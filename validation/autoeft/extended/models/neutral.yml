@@ -1,0 +1,5 @@
+name: neutral
+symmetries: {}
+fields:
+  S: {representations: {}, generations: 2}
+  N: {representations: {Lorentz: -1/2}, generations: 3}

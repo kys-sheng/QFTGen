@@ -6,7 +6,7 @@ Run in this directory with Python 3.10+ and the two QFTGen dependencies.
     python3 run.py
 
 run.py imports the checked-out QFTGen source. The CSVs are regenerated.
-AutoEFT was not run locally. The frozen YAMLs are actual upstream AutoEFT
+This SM benchmark uses upstream data. The frozen YAMLs are actual upstream AutoEFT
 1.0.0 output, in the all-left convention with three generations and one
 Higgs doublet. No additional baryon-number restriction was imposed.
 The operator counts include distinct Hermitian-conjugate orientations.
@@ -66,5 +66,5 @@ applies to the AutoEFT files throughout this archive.
 AutoEFT methodology and conventions
 https://arxiv.org/abs/2309.15783
 
-The test was performed against archived outputs. SageMath and FORM were
-unavailable for a fresh AutoEFT calculation.
+For the separate nine-model comparison generated locally with AutoEFT 1.0.1,
+see the [extended validation guide](../../doc/validation.md).

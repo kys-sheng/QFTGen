@@ -1,0 +1,61 @@
+neutral:
+  fields:
+    - {name: S, type: real_scalar, generations: 2}
+    - {name: N, type: majorana, generations: 3}
+pair:
+  gauge_groups:
+    - {name: SUA, group: SU, N: 2}
+    - {name: SUB, group: SU, N: 2}
+  fields:
+    - {name: H, type: complex_scalar, representations: {SUA: fundamental, SUB: fundamental}}
+    - {name: a, type: weyl, generations: 2, representations: {SUA: fundamental}}
+    - {name: b, type: weyl, generations: 2, representations: {SUB: fundamental}}
+doublets:
+  gauge_groups:
+    - {name: W, group: SU, N: 2}
+    - {name: Y, group: U1}
+  fields:
+    - {name: H, type: complex_scalar, generations: 2, representations: {W: fundamental, Y: 1/2}}
+triplet:
+  gauge_groups:
+    - {name: W, group: SU, N: 2}
+  fields:
+    - {name: T, type: real_scalar, representations: {W: adjoint}}
+    - {name: S, type: real_scalar}
+    - {name: L, type: weyl, generations: 3, representations: {W: fundamental}}
+colour:
+  gauge_groups:
+    - {name: C, group: SU, N: 3}
+  fields:
+    - {name: X, type: complex_scalar, representations: {C: fundamental}}
+    - {name: Q, type: weyl, generations: 3, representations: {C: fundamental}}
+    - {name: N, type: majorana, generations: 2}
+abelian:
+  gauge_groups:
+    - {name: X, group: U1}
+    - {name: Y, group: U1}
+    - {name: Z, group: U1}
+  fields:
+    - {name: D, type: dirac, generations: 2, representations: {X: 1, Y: -2, Z: 1/3}}
+    - {name: N, type: majorana}
+    - {name: H, type: complex_scalar, representations: {X: 1, Y: -2, Z: 1/3}}
+    - {name: S, type: real_scalar}
+su5:
+  gauge_groups:
+    - {name: G, group: SU, N: 5}
+  fields:
+    - {name: T, type: weyl, generations: 2, representations: {G: {dynkin: [0,1,0,0]}}}
+    - {name: F, type: weyl, generations: 2, representations: {G: anti}}
+    - {name: H, type: complex_scalar, representations: {G: fundamental}}
+su4:
+  gauge_groups:
+    - {name: G, group: SU, N: 4}
+  fields:
+    - {name: X, type: complex_scalar, generations: 4, representations: {G: fundamental}}
+quartet:
+  gauge_groups:
+    - {name: G, group: SU, N: 2}
+  fields:
+    - {name: X, type: complex_scalar, representations: {G: {dynkin: [3]}}}
+    - {name: S, type: real_scalar}
+    - {name: F, type: weyl, generations: 2, representations: {G: {dynkin: [3]}}}

@@ -1,0 +1,12 @@
+name: abelian
+symmetries:
+  u1_groups:
+    X: {}
+    Y: {}
+    Z: {}
+fields:
+  DL: {representations: {Lorentz: -1/2, X: 1, Y: -2, Z: 1/3}, generations: 2}
+  DRc: {representations: {Lorentz: -1/2, X: -1, Y: 2, Z: -1/3}, generations: 2}
+  N: {representations: {Lorentz: -1/2}}
+  H: {representations: {X: 1, Y: -2, Z: 1/3}}
+  S: {representations: {}}

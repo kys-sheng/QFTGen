@@ -1,0 +1,8 @@
+name: quartet
+symmetries:
+  sun_groups:
+    G: {N: 2}
+fields:
+  X: {representations: {G: [3]}}
+  S: {representations: {}}
+  F: {representations: {Lorentz: -1/2, G: [3]}, generations: 2}

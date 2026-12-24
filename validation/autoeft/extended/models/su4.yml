@@ -1,0 +1,6 @@
+name: su4
+symmetries:
+  sun_groups:
+    G: {N: 4}
+fields:
+  X: {representations: {G: [1]}, generations: 4}

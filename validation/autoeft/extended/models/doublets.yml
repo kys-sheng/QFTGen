@@ -1,0 +1,8 @@
+name: doublets
+symmetries:
+  sun_groups:
+    W: {N: 2}
+  u1_groups:
+    Y: {}
+fields:
+  H: {representations: {W: [1], Y: 1/2}, generations: 2}

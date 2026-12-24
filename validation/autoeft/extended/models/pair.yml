@@ -1,0 +1,9 @@
+name: pair
+symmetries:
+  sun_groups:
+    SUA: {N: 2}
+    SUB: {N: 2}
+fields:
+  H: {representations: {SUA: [1], SUB: [1]}, conjugate: true}
+  a: {representations: {Lorentz: -1/2, SUA: [1]}, generations: 2}
+  b: {representations: {Lorentz: -1/2, SUB: [1]}, generations: 2}

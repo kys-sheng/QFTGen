@@ -1,0 +1,8 @@
+name: triplet
+symmetries:
+  sun_groups:
+    W: {N: 2}
+fields:
+  T: {representations: {W: [2]}}
+  S: {representations: {}}
+  L: {representations: {Lorentz: -1/2, W: [1]}, generations: 3}

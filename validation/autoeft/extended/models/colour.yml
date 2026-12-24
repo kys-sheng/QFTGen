@@ -1,0 +1,8 @@
+name: colour
+symmetries:
+  sun_groups:
+    C: {N: 3}
+fields:
+  X: {representations: {C: [1]}}
+  Q: {representations: {Lorentz: -1/2, C: [1]}, generations: 3}
+  N: {representations: {Lorentz: -1/2}, generations: 2}

@@ -1,0 +1,249 @@
+{
+  "summary": {
+    "qftgen": "0.7.3",
+    "autoeft": "1.0.1",
+    "models": 9,
+    "comparisons": 18,
+    "field_contents": 60,
+    "operators": 295,
+    "mismatches": 0
+  },
+  "results": {
+    "abelian/d3": {
+      "autoeft": {
+        "H H+ S": 1,
+        "S S S": 1
+      },
+      "qftgen": {
+        "H H+ S": 1,
+        "S S S": 1
+      },
+      "differences": {}
+    },
+    "abelian/d4": {
+      "autoeft": {
+        "DL DRc S": 4,
+        "DL H+ N": 2,
+        "DRc H N": 2,
+        "DRc+ H+ N+": 2,
+        "DL+ H N+": 2,
+        "H H+ S S": 1,
+        "DL+ DRc+ S": 4,
+        "N+ N+ S": 1,
+        "H H H+ H+": 1,
+        "N N S": 1,
+        "S S S S": 1
+      },
+      "qftgen": {
+        "DL DRc S": 4,
+        "DL H+ N": 2,
+        "DL+ DRc+ S": 4,
+        "DL+ H N+": 2,
+        "DRc H N": 2,
+        "DRc+ H+ N+": 2,
+        "H H H+ H+": 1,
+        "H H+ S S": 1,
+        "N N S": 1,
+        "N+ N+ S": 1,
+        "S S S S": 1
+      },
+      "differences": {}
+    },
+    "colour/d3": {
+      "autoeft": {},
+      "qftgen": {},
+      "differences": {}
+    },
+    "colour/d4": {
+      "autoeft": {
+        "N Q X+": 6,
+        "Q+ Q+ X+": 3,
+        "N+ Q+ X": 6,
+        "Q Q X": 3,
+        "X X X+ X+": 1
+      },
+      "qftgen": {
+        "N Q X+": 6,
+        "N+ Q+ X": 6,
+        "Q Q X": 3,
+        "Q+ Q+ X+": 3,
+        "X X X+ X+": 1
+      },
+      "differences": {}
+    },
+    "doublets/d3": {
+      "autoeft": {},
+      "qftgen": {},
+      "differences": {}
+    },
+    "doublets/d4": {
+      "autoeft": {
+        "H H H+ H+": 10
+      },
+      "qftgen": {
+        "H H H+ H+": 10
+      },
+      "differences": {}
+    },
+    "neutral/d3": {
+      "autoeft": {
+        "S S S": 4
+      },
+      "qftgen": {
+        "S S S": 4
+      },
+      "differences": {}
+    },
+    "neutral/d4": {
+      "autoeft": {
+        "N+ N+ S": 12,
+        "N N S": 12,
+        "S S S S": 5
+      },
+      "qftgen": {
+        "N N S": 12,
+        "N+ N+ S": 12,
+        "S S S S": 5
+      },
+      "differences": {}
+    },
+    "pair/d3": {
+      "autoeft": {},
+      "qftgen": {},
+      "differences": {}
+    },
+    "pair/d4": {
+      "autoeft": {
+        "H+ a+ b+": 4,
+        "H a+ b+": 4,
+        "H H+ H+ H+": 1,
+        "H+ a b": 4,
+        "H a b": 4,
+        "H H H+ H+": 2,
+        "H H H H+": 1,
+        "H+ H+ H+ H+": 1,
+        "H H H H": 1
+      },
+      "qftgen": {
+        "H H H H": 1,
+        "H H H H+": 1,
+        "H H H+ H+": 2,
+        "H H+ H+ H+": 1,
+        "H a b": 4,
+        "H a+ b+": 4,
+        "H+ H+ H+ H+": 1,
+        "H+ a b": 4,
+        "H+ a+ b+": 4
+      },
+      "differences": {}
+    },
+    "quartet/d3": {
+      "autoeft": {
+        "S X X+": 1,
+        "S S S": 1
+      },
+      "qftgen": {
+        "S S S": 1,
+        "S X X+": 1
+      },
+      "differences": {}
+    },
+    "quartet/d4": {
+      "autoeft": {
+        "F+ F+ S": 1,
+        "X X+ X+ X+": 1,
+        "F F S": 1,
+        "S S X X+": 1,
+        "X X X+ X+": 2,
+        "X X X X+": 1,
+        "S S S S": 1,
+        "X+ X+ X+ X+": 1,
+        "X X X X": 1
+      },
+      "qftgen": {
+        "F F S": 1,
+        "F+ F+ S": 1,
+        "S S S S": 1,
+        "S S X X+": 1,
+        "X X X X": 1,
+        "X X X X+": 1,
+        "X X X+ X+": 2,
+        "X X+ X+ X+": 1,
+        "X+ X+ X+ X+": 1
+      },
+      "differences": {}
+    },
+    "su4/d3": {
+      "autoeft": {},
+      "qftgen": {},
+      "differences": {}
+    },
+    "su4/d4": {
+      "autoeft": {
+        "X X X+ X+": 136,
+        "X+ X+ X+ X+": 1,
+        "X X X X": 1
+      },
+      "qftgen": {
+        "X X X X": 1,
+        "X X X+ X+": 136,
+        "X+ X+ X+ X+": 1
+      },
+      "differences": {}
+    },
+    "su5/d3": {
+      "autoeft": {},
+      "qftgen": {},
+      "differences": {}
+    },
+    "su5/d4": {
+      "autoeft": {
+        "F H+ T": 4,
+        "H+ T+ T+": 3,
+        "F+ H T+": 4,
+        "H H H+ H+": 1,
+        "H T T": 3
+      },
+      "qftgen": {
+        "F H+ T": 4,
+        "F+ H T+": 4,
+        "H H H+ H+": 1,
+        "H T T": 3,
+        "H+ T+ T+": 3
+      },
+      "differences": {}
+    },
+    "triplet/d3": {
+      "autoeft": {
+        "S T T": 1,
+        "S S S": 1
+      },
+      "qftgen": {
+        "S S S": 1,
+        "S T T": 1
+      },
+      "differences": {}
+    },
+    "triplet/d4": {
+      "autoeft": {
+        "L+ L+ S": 3,
+        "L+ L+ T": 6,
+        "L L S": 3,
+        "L L T": 6,
+        "S S T T": 1,
+        "S S S S": 1,
+        "T T T T": 1
+      },
+      "qftgen": {
+        "L L S": 3,
+        "L L T": 6,
+        "L+ L+ S": 3,
+        "L+ L+ T": 6,
+        "S S S S": 1,
+        "S S T T": 1,
+        "T T T T": 1
+      },
+      "differences": {}
+    }
+  }
+}

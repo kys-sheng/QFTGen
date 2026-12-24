@@ -2,6 +2,70 @@
 
 [Documentation](README.md) · Run commands from the repository root.
 
+## Extended AutoEFT comparison in 0.7.3
+
+From a source checkout, run the nine models against the [archived AutoEFT
+outputs](../validation/autoeft/extended/raw). This step uses the standard
+QFTGen dependencies.
+
+```bash
+python -m validation.autoeft.extended --report comparison.json
+```
+
+QFTGen and AutoEFT 1.0.1 agreed on all 18 model and dimension combinations.
+The [report](../validation/autoeft/extended/results.json) compares 60 distinct
+field contents within these models, including conjugate orientations. It
+counts 10 scalar cubics and 285 quartics and Yukawa operators across the suite.
+
+| Model | Dimension 3 | Dimension 4 |
+|---|---:|---:|
+| Three U(1) factors, two Dirac flavours and one Majorana field | 2 | 21 |
+| SU(3) triplet scalar and three triplet Weyl flavours | 0 | 19 |
+| Two SU(2) doublets with U(1) charge | 0 | 10 |
+| Two real singlets and three Majorana singlets | 4 | 29 |
+| SU(2) × SU(2) bifundamental and two fermion families per factor | 0 | 22 |
+| SU(2) scalar and fermion quartets with a singlet | 2 | 10 |
+| Four SU(4) fundamental scalars | 0 | 138 |
+| SU(5) with two copies of 10 and conjugate 5 fermions, plus a 5 scalar | 0 | 15 |
+| SU(2) real triplet, singlet and three Weyl doublets | 2 | 21 |
+
+The [QFTGen inputs](../validation/autoeft/extended/qftgen.yml) and
+[AutoEFT inputs](../validation/autoeft/extended/models) are written separately.
+The comparison groups QFTGen's explicit flavour slots by species and adds a
+conjugate orientation only when the compiler requests it. A Majorana field
+maps to one left Weyl field. A Dirac field maps to DL and DRc. The comparison
+checks every field multiset, including unexpected or missing entries. For
+example, two identical SU(2) Weyl doublets from three generations give three
+antisymmetric flavour pairs with a singlet and six symmetric pairs with a triplet.
+
+These are operator counts before field redefinitions. We restrict the test
+to scalar cubics, scalar quartics and Yukawa interactions. AutoEFT's family
+enumeration starts at three fields, so masses, tadpoles and kinetic terms
+are outside this comparison. The test covers SU(N), U(1) and singlets.
+It does not compare contraction coefficients, UFO vertices or physical rates.
+
+### Rebuild with AutoEFT
+
+Use a separate environment with SageMath, AutoEFT 1.0.1 and FORM on PATH
+(or set AUTOEFT_PATH to the directory containing the FORM executable).
+Run the first command with that environment's Python, then the second
+with QFTGen's Python. The destination directory must be new.
+
+```bash
+python -m validation.autoeft.extended.generate fresh-autoeft
+python -m validation.autoeft.extended --reference fresh-autoeft --report fresh.json
+```
+
+The recorded run used Python 3.13, SageMath 10.10 and FORM reporting 5.0.
+The [generator](../validation/autoeft/extended/generate.py) copies AutoEFT
+into a temporary directory. In that copy it converts two Sage permutation
+signs to Python integers before multiplication with Python fractions.
+Without these casts, Python raised a TypeError during Lorentz reduction.
+The script checks the resulting source hash and leaves the installed
+package untouched. A second generation reproduced all 78 archived YAML
+files byte for byte. The earlier SM comparison uses separate upstream
+[AutoEFT 1.0.0 outputs](../validation/autoeft/README.md).
+
 ## PyLie contraction comparison in 0.7.2
 
 Run the following command from a source checkout after installing QFTGen.
