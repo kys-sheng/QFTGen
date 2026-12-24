@@ -1,4 +1,4 @@
-# QFTGen 0.7.3
+# QFTGen 0.7.3.1
 
 QFTGen turns a YAML specification of symmetries and fields into a symbolic
 four-dimensional renormalizable Lagrangian in the unbroken phase. It includes
@@ -35,6 +35,7 @@ The Lagrangian is in `outputs/portal.tex`. In `outputs/portal.json`, look under
 - [Define fields, symmetries and higher representations](doc/models.md)
 - [Generate Lagrangians and LaTeX in both spinor conventions](doc/lagrangians.md)
 - [Inspect invariant tensors, operator relations and the 12-field example](doc/contractions.md)
+- [Convert operator bases and coefficients](doc/basis.md)
 - [Generate and query SQLite datasets](doc/database.md)
 - [Export UFO models and check the physics limitations](doc/ufo.md)
 - [Review validation, MadGraph tests and timings](doc/validation.md)

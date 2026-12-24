@@ -5,6 +5,7 @@
 - [Define fields, symmetries and higher representations](models.md)
 - [Generate Lagrangians and LaTeX in both spinor conventions](lagrangians.md)
 - [Inspect invariant tensors, operator relations and the 12-field example](contractions.md)
+- [Convert operator bases and coefficients](basis.md)
 - [Generate and query SQLite datasets](database.md)
 - [Export UFO models and check the physics limitations](ufo.md)
 - [Review validation, MadGraph tests and timings](validation.md)

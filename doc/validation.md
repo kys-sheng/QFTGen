@@ -2,6 +2,8 @@
 
 [Documentation](README.md) · Run commands from the repository root.
 
+See [operator basis conversion](basis.md) for the exact 0.7.3.1 maps and normalization conventions.
+
 ## Extended AutoEFT comparison in 0.7.3
 
 From a source checkout, run the nine models against the [archived AutoEFT
