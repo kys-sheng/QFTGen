@@ -14,7 +14,7 @@ Python 3.10+ in an activated virtual environment. From the extracted folder:
     qftgen extract my.sqlite 107 my107 --ufo --diagonal
     qftgen generate configs/production.yaml --db my.sqlite --count 200000 --workers 8 --seed 12345 --resume
 
-Use a fresh extraction directory. Start a fresh database for 0.7.3.1. Resume databases created with earlier versions using the original version of QFTGen.
+Use a fresh extraction directory. Start a fresh database for 0.7.4. Resume databases created with earlier versions using the original version of QFTGen.
 The target is the total accepted count. A fresh database also works with
 --resume. A changed configuration, version or seed is refused for an existing
 dataset. Workers and batch size may change. One writer per database, local

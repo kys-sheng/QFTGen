@@ -2,6 +2,65 @@
 
 [Documentation](README.md) · Run commands from the repository root.
 
+## Independent vertices and amplitudes in 0.7.4
+
+The [recorded run](../validation/amplitudes/results.json) compared two fresh
+UFO packages with independently written tree-level expressions. All 35
+symbolic coupling coefficients across 21 vertices agreed. MadGraph 3.8.1
+standalone C++ agreed at all 81 numerical points. The largest relative
+difference was about 1.92 × 10⁻¹⁵.
+
+### Reproduce the checks
+
+Run from the repository root with QFTGen installed. NumPy is an optional
+validation dependency. The first command after installation replays the
+stored numbers and checks fresh vertex exports. The second regenerates the
+amplitudes and requires MadGraph, GNU Make and a C++ compiler.
+
+```bash
+python -m pip install numpy
+python -m unittest discover -s tests -p test_amplitudes.py -v
+python -m validation.amplitudes /path/to/MG5_aMC/bin/mg5_aMC --report amplitudes.json
+```
+
+The [benchmark models](../validation/amplitudes/models.py) use a real
+singlet S in each theory. The U(1) model has a charge-one Dirac fermion D
+and a charge-three complex scalar H. The SO(3) model has a Majorana vector
+multiplet N. Both theories are unbroken. The exporter sets singlet tadpoles
+to zero with the diagonal option. The masses are positive and widths vanish.
+
+| Report label | Process | Sensitive to |
+|---|---|---|
+| DD_SS | D and anti-D → S S | Chiral Yukawa and scalar exchange |
+| DD_VV | D and anti-D → V V | Abelian fermion charge |
+| HH_SS | H and anti-H → S S | Portal contact and exchange interference |
+| HH_VV | H and anti-H → V V | Charged scalar exchange and seagull |
+| NN_SS | N₁ N₁ → S S | Majorana Yukawa normalization |
+| NN_NN | N₁ N₁ → N₁ N₁ | Relative signs of s, t and u exchange |
+| NN_VV | N₁ N₁ → V₁ V₁ | Off-diagonal Majorana gauge coupling |
+| VV_WW | V₁ V₁ → V₂ V₂ | Non-Abelian cubic and quartic gauge terms |
+| SS_SS | S S → S S | Scalar factorials and interference |
+
+The [vertex check](../validation/amplitudes/vertices.py) differentiates
+explicit scalar potentials and uses hand-derived gauge and Yukawa rules.
+It compares the new UFO's particle lists, Lorentz labels and symbolic
+coupling expressions. The [numerical reference](../validation/amplitudes/reference.py)
+uses explicit Dirac spinors, charge conjugation and transverse polarizations.
+It does not read QFTGen vertex tables or MadGraph wavefunctions.
+
+The [runner](../validation/amplitudes/__main__.py) sends the same on-shell
+momenta to the reference and the [C++ driver](../validation/amplitudes/driver.cpp).
+The three (energy in GeV, cosine of scattering angle) pairs are (490, −0.64),
+(760, 0.17) and (1100, 0.81). Three parameter cards exercise real, complex
+and purely imaginary Yukawas. Each result is spin averaged with a factor
+of 1/2 for identical final particles. No sum over gauge components is implied.
+The tolerances are 10⁻⁹ relative and 10⁻¹³ absolute.
+
+These benchmarks test selected component UFOs. They do not establish
+general amplitude equivalence, validate all possible Lorentz structures,
+or cover loops, broken phases or native colour. No independent external
+Lagrangian-to-vertex generator is used in this suite.
+
 See [operator basis conversion](basis.md) for the exact 0.7.3.1 maps and normalization conventions.
 
 ## Extended AutoEFT comparison in 0.7.3

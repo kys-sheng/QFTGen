@@ -76,7 +76,7 @@ from .object_library import (all_particles, all_parameters, all_vertices,
     all_couplings, all_lorentz, all_orders, all_functions)
 gauge = [0]
 __author__ = "QFTGen"
-__version__ = "0.3.0"
+__version__ = "{version}"
 '''
 
 CARD = '''from pathlib import Path
@@ -135,7 +135,8 @@ def write_files(folder,rules,color=None):
         stream=rules.records()
     def put(file,text):
         (folder/file).write_text(text+'\n')
-    put('__init__.py',INIT)
+    from . import __version__
+    put('__init__.py',INIT.format(version=__version__))
     put('object_library.py',OBJECTS)
     put('function_library.py','from .object_library import Function, all_functions')
     put('write_param_card.py',CARD)

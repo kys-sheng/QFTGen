@@ -1,0 +1,787 @@
+{
+  "summary": {
+    "qftgen": "0.7.4",
+    "madgraph": "3.8.1",
+    "comparisons": 81,
+    "failed": 0
+  },
+  "vertex_checks": {
+    "Abelian": {
+      "vertices": 9,
+      "coefficients": 11
+    },
+    "Orthogonal": {
+      "vertices": 12,
+      "coefficients": 24
+    }
+  },
+  "cards": [
+    {
+      "fermion": 81.0,
+      "scalar": 135.0,
+      "charged": 96.0,
+      "g": 0.32,
+      "y": 0.61,
+      "imag": 0.0,
+      "cubic": 73.0,
+      "quartic": 0.37,
+      "portal": 56.0,
+      "mixed": 0.22
+    },
+    {
+      "fermion": 114.0,
+      "scalar": 72.0,
+      "charged": 127.0,
+      "g": 0.45,
+      "y": -0.42,
+      "imag": 0.31,
+      "cubic": -125.0,
+      "quartic": 0.18,
+      "portal": 79.0,
+      "mixed": -0.28
+    },
+    {
+      "fermion": 50.0,
+      "scalar": 176.0,
+      "charged": 90.0,
+      "g": 0.27,
+      "y": 0.0,
+      "imag": 0.73,
+      "cubic": 119.0,
+      "quartic": 0.54,
+      "portal": -45.0,
+      "mixed": 0.35
+    }
+  ],
+  "points": [
+    {
+      "channel": "DD_SS",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.16020726950154504,
+      "madgraph": 0.160207269501545,
+      "passed": true
+    },
+    {
+      "channel": "DD_SS",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.022999028168964195,
+      "madgraph": 0.02299902816896419,
+      "passed": true
+    },
+    {
+      "channel": "DD_SS",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.27395723482068474,
+      "madgraph": 0.2739572348206848,
+      "passed": true
+    },
+    {
+      "channel": "DD_SS",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.06315629196092291,
+      "madgraph": 0.06315629196092291,
+      "passed": true
+    },
+    {
+      "channel": "DD_SS",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.01003524686182881,
+      "madgraph": 0.010035246861828809,
+      "passed": true
+    },
+    {
+      "channel": "DD_SS",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.13764464577571583,
+      "madgraph": 0.1376446457757159,
+      "passed": true
+    },
+    {
+      "channel": "DD_SS",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.13235351916226332,
+      "madgraph": 0.13235351916226326,
+      "passed": true
+    },
+    {
+      "channel": "DD_SS",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.011702981981593818,
+      "madgraph": 0.011702981981593837,
+      "passed": true
+    },
+    {
+      "channel": "DD_SS",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.521876976740487,
+      "madgraph": 0.5218769767404865,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.05103846141658884,
+      "madgraph": 0.05103846141658887,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.024029652423036358,
+      "madgraph": 0.024029652423036358,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.098531511009728,
+      "madgraph": 0.09853151100972798,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.19514901601209064,
+      "madgraph": 0.19514901601209067,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.10020233068468466,
+      "madgraph": 0.10020233068468462,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.37556337078458785,
+      "madgraph": 0.3755633707845881,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.0257230693400683,
+      "madgraph": 0.025723069340068305,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.011622217674577918,
+      "madgraph": 0.011622217674577918,
+      "passed": true
+    },
+    {
+      "channel": "DD_VV",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.05071614912216535,
+      "madgraph": 0.05071614912216537,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.010616446592456738,
+      "madgraph": 0.010616446592456738,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.020703337869240446,
+      "madgraph": 0.020703337869240446,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.018838463135154672,
+      "madgraph": 0.018838463135154672,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.11378158555417048,
+      "madgraph": 0.11378158555417048,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.058626019490782826,
+      "madgraph": 0.058626019490782826,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.05886342338138078,
+      "madgraph": 0.05886342338138078,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.033374030884957155,
+      "madgraph": 0.03337403088495714,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.052507805933398294,
+      "madgraph": 0.052507805933398294,
+      "passed": true
+    },
+    {
+      "channel": "HH_SS",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.0531507556687047,
+      "madgraph": 0.0531507556687047,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 2.175782909076546,
+      "madgraph": 2.1757829090765473,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 2.9809043400927204,
+      "madgraph": 2.98090434009272,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 2.8761318181769866,
+      "madgraph": 2.8761318181769853,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 7.002968188848771,
+      "madgraph": 7.002968188848772,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 10.589029920927725,
+      "madgraph": 10.589029920927729,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 10.072855530243844,
+      "madgraph": 10.072855530243848,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 1.152559397644613,
+      "madgraph": 1.1525593976446131,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 1.534730052115225,
+      "madgraph": 1.5347300521152256,
+      "passed": true
+    },
+    {
+      "channel": "HH_VV",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 1.485661234186073,
+      "madgraph": 1.485661234186074,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.16020726950154504,
+      "madgraph": 0.160207269501545,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.022999028168964195,
+      "madgraph": 0.02299902816896419,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.27395723482068474,
+      "madgraph": 0.2739572348206848,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.06315629196092291,
+      "madgraph": 0.06315629196092291,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.01003524686182881,
+      "madgraph": 0.010035246861828809,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.13764464577571583,
+      "madgraph": 0.1376446457757159,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.13235351916226332,
+      "madgraph": 0.13235351916226326,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.011702981981593818,
+      "madgraph": 0.011702981981593837,
+      "passed": true
+    },
+    {
+      "channel": "NN_SS",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.521876976740487,
+      "madgraph": 0.5218769767404865,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.3241806504631122,
+      "madgraph": 0.32418065046311206,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.38925849467571777,
+      "madgraph": 0.38925849467571777,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.376619347397081,
+      "madgraph": 0.37661934739708103,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.22226460356790903,
+      "madgraph": 0.22226460356790903,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.2191811972672465,
+      "madgraph": 0.21918119726724644,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.21830166072012278,
+      "madgraph": 0.21830166072012294,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.6414980566740065,
+      "madgraph": 0.6414980566740058,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.7728545940618006,
+      "madgraph": 0.7728545940618006,
+      "passed": true
+    },
+    {
+      "channel": "NN_NN",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.7363954742018965,
+      "madgraph": 0.7363954742018959,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.012759615354147205,
+      "madgraph": 0.012759615354147224,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.006007413105759088,
+      "madgraph": 0.006007413105759092,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.02463287775243199,
+      "madgraph": 0.024632877752432024,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.04878725400302266,
+      "madgraph": 0.048787254003022695,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.02505058267117116,
+      "madgraph": 0.025050582671171173,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.09389084269614695,
+      "madgraph": 0.09389084269614709,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.006430767335017072,
+      "madgraph": 0.0064307673350170735,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.0029055544186444788,
+      "madgraph": 0.0029055544186444805,
+      "passed": true
+    },
+    {
+      "channel": "NN_VV",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.012679037280541332,
+      "madgraph": 0.012679037280541346,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.1748574274842282,
+      "madgraph": 0.17485742748422853,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.051004897577265194,
+      "madgraph": 0.05100489757726527,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.5925727793355811,
+      "madgraph": 0.5925727793355822,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.6838080774092803,
+      "madgraph": 0.6838080774092807,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.1994628506925327,
+      "madgraph": 0.19946285069253294,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 2.317351105940788,
+      "madgraph": 2.3173511059407925,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.08862152683224271,
+      "madgraph": 0.0886215268322428,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.025850385449752235,
+      "madgraph": 0.025850385449752267,
+      "passed": true
+    },
+    {
+      "channel": "VV_WW",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.3003287033299261,
+      "madgraph": 0.30032870332992656,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.031106886841738717,
+      "madgraph": 0.031106886841738717,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.05750145726679327,
+      "madgraph": 0.05750145726679327,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.0535211165654575,
+      "madgraph": 0.0535211165654575,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.017617314815223568,
+      "madgraph": 0.017617314815223585,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.004413816058101984,
+      "madgraph": 0.004413816058101984,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.0010713563478064016,
+      "madgraph": 0.0010713563478064016,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "reference": 0.02478828126774924,
+      "madgraph": 0.02478828126774923,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "reference": 0.10285028975284567,
+      "madgraph": 0.10285028975284569,
+      "passed": true
+    },
+    {
+      "channel": "SS_SS",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "reference": 0.09352246476050226,
+      "madgraph": 0.09352246476050223,
+      "passed": true
+    }
+  ]
+}
