@@ -15,7 +15,7 @@ import yaml
 from . import __version__, Model, ScalarTrees
 from .cache import digest
 from .vector_trees import VectorTrees, VectorAmplitude, vector_tex
-from .fermion_trees import FermionTrees, tex_symbols
+from .fermion_trees import FermionTrees, SpinAmplitude, tex_symbols
 from .model import StrictLoader
 
 
@@ -47,9 +47,9 @@ def render(amp, squared, simplify, basis=None):
         def latex(x):
             return sp.latex(x,symbol_names=symbols)
         rhs = latex(expr)
-        if isinstance(amp,VectorAmplitude) and len(rhs)>180:
+        if symbols and len(rhs)>180:
             num,den = sp.fraction(expr)
-            terms = sp.Add.make_args(num)
+            terms = sp.Add.make_args(sp.expand_mul(num) if num.is_commutative else num)
             if len(terms)>1:
                 rows = [latex(x) for x in terms]
                 first = rows.pop(0)
@@ -67,7 +67,7 @@ def render(amp, squared, simplify, basis=None):
         lines.append(r'\noindent '+d.channel+
                      (r' exchange of \verb|'+d.mediator+'|' if d.mediator else ''))
         equation(r'\mathcal M_{'+str(i)+'}',d.value)
-    total = sp.factor(amp.total) if simplify else amp.total
+    total = sp.factor(amp.total) if simplify and not symbols else amp.total
     result['amplitude'] = str(total)
     if symbols and len(amp.diagrams)>1:
         lines.append(r'\[\mathcal M=\sum_{a=1}^{'+str(len(amp.diagrams))+r'}\mathcal M_a\]')
@@ -76,7 +76,22 @@ def render(amp, squared, simplify, basis=None):
     if squared:
         square = sp.factor(amp.squared) if simplify else amp.squared
         result.update(squared=str(square),interference=[])
-        equation(r'|\mathcal M|^2',square)
+        if isinstance(amp,SpinAmplitude):
+            result.update(initial_average=str(amp.initial_average),
+                          averaged=str(amp.initial_average*square),
+                          fermion_legs=amp.fermion_legs)
+            lines.append(r'\par Sum over all spins and physical polarizations. '
+                         r'The initial average multiplies this sum by $'+sp.latex(amp.initial_average)+'$.')
+            if len(sp.latex(square))<350:
+                equation(r'\sum |\mathcal M|^2',square)
+            else:
+                lines.append(r'\[\sum |\mathcal M|^2=\sum_i D_i+\sum_{i<j}I_{ij}\]')
+            for i,j,z in amp.contributions:
+                if i==j:
+                    result['diagrams'][i-1]['squared'] = str(z)
+                    equation('D_{'+str(i)+'}',z)
+        else:
+            equation(r'|\mathcal M|^2',square)
         for i,j,z in amp.interference():
             z = sp.factor(z) if simplify else z
             result['interference'].append(dict(diagrams=[i,j],value=str(z)))
@@ -166,10 +181,11 @@ def main(argv=None):
     parser.add_argument('--tex',type=Path)
     parser.add_argument('-o','--output',type=Path)
     args = parser.parse_args(argv)
-    if args.vectors and (not args.process or args.squared or args.simplify):
-        parser.error("--vectors requires --process and does not support --squared or --simplify")
-    if args.spinor and (not args.process or args.squared or args.simplify):
-        parser.error('--spinor requires --process and does not support --squared or --simplify')
+    if args.vectors or args.spinor:
+        if not args.process:
+            parser.error('--vectors and --spinor require --process')
+        if args.simplify and not args.squared:
+            parser.error('For spinor and vector processes use --simplify with --squared')
     paths = [p.resolve() for p in (args.input,args.tex,args.output) if p]
     if len(set(paths)) != len(paths):
         parser.error('Choose separate input, JSON and TeX files')

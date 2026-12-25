@@ -33,8 +33,7 @@ class GaugeTrees(unittest.TestCase):
             dot('2','3'):a.diagrams[2].denominator/2})),0)
         with self.assertRaises(ValueError):
             a.ward(2)
-        with self.assertRaises(ValueError):
-            _ = a.squared
+        self.assertTrue(a.squared.is_commutative)
 
     def test_crossed_and_three_point(self):
         trees = VectorTrees(model('Abelian'),diagonal=True)

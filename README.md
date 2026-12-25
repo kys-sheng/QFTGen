@@ -1,9 +1,9 @@
-# QFTGen 0.7.7
+# QFTGen 0.7.8
 
 QFTGen turns a YAML specification of symmetries and fields into a symbolic
 four-dimensional renormalizable Lagrangian in the unbroken phase. It includes
 two- and four-component fermion expressions, exact invariant contractions,
-tree-level UFO export and reproducible SQLite dataset generation.
+tree-level UFO export, symbolic amplitudes with spin sums and reproducible SQLite datasets.
 
 ## How QFTGen was built
 

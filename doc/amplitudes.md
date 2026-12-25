@@ -1,6 +1,6 @@
 # Symbolic scalar, fermion and gauge tree amplitudes
 
-[Documentation](README.md) · Run from the repository root with QFTGen 0.7.7.
+[Documentation](README.md) · Run from the repository root with QFTGen 0.7.8.
 
 ## Generate a decay or scattering amplitude
 
@@ -191,8 +191,7 @@ cancellation.
 python -m validation.amplitudes.fermion /path/to/MG5_aMC/bin/mg5_aMC fermion-check.json
 ```
 
-The numerical spin sum is confined to the validation runner. The CLI
-options `--squared`, `--simplify` and `--all-2to2` remain scalar-only.
+The CLI supports symbolic spin sums through `--squared`. Bulk enumeration with `--all-2to2` remains scalar-only.
 
 ## External gauge bosons
 
@@ -267,5 +266,94 @@ for scattering. The validation momenta lie in the x-z plane. The
 [unit tests](../tests/test_vector_trees.py) also remove the scalar
 contact term to verify that the exact cancellation then fails.
 
-Automatic symbolic polarization sums, massive external vectors,
+Massive external vectors,
 broken-phase mixing and loops remain outside this version.
+
+## Symbolic spin and polarization sums
+
+Add `--squared` to an individual fermion or vector request. The spin sum
+is computed locally in SymPy. Neither NumPy nor MadGraph is needed to
+generate it. For example, calculate Dirac annihilation into two gauge
+bosons or the decay of a real scalar.
+
+```bash
+qftgen amplitude examples/spin_scattering.yaml --process 'D D~ > X X' --vectors --spinor four --diagonal --squared --simplify --tex pair.tex -o pair.json
+qftgen amplitude examples/spin_scattering.yaml --process 'S > D D~' --spinor both --diagonal --squared -o decay.json
+```
+
+For spinor and vector requests, `--simplify` factors the squared result
+and interference terms. It requires `--squared` and can be expensive.
+The unsquared amplitude retains its noncommuting factors.
+
+| JSON field | Meaning |
+|---|---|
+| `squared` | Sum over initial and final spins and physical polarizations |
+| `diagrams[i].squared` | Contribution from one diagram squared |
+| `interference` | One spin-summed cross term per unordered diagram pair, numbered from 1 |
+| `initial_average` | Multiply by this factor to average over incoming states |
+| `averaged` | Product of `squared` and `initial_average` |
+| `final_state_factor` | Separate factor of 1/2 for identical final particles, otherwise 1 |
+
+For the Dirac example the average is 1/4 and the identical-particle
+factor is 1/2. Multiply `averaged` by `final_state_factor` once to obtain
+the convention used in the validation tables. No flux or phase-space
+integral is included. Each gauge and multiplet component stays fixed.
+An unpaired Weyl slot sums the two helicities of its self-conjugate
+embedding, including the conjugate state. A beam of definite chirality
+or charge may require a different initial-state prescription.
+
+```python
+import sympy as sp
+from qftgen import Model, VectorTrees
+
+trees = VectorTrees(Model.load('examples/spin_scattering.yaml'), diagonal=True)
+amp = trees.amplitude('D D~ > X X')
+print(amp.initial_average, amp.symmetry_factor)
+print(sp.factor(amp.averaged.subs(sp.Symbol('Mmass_1', real=True), 0)))
+for i, j, term in amp.contributions:
+    print(i, j, term)
+```
+
+With a massless Dirac field, the averaged result reduces to
+$2g_X^4(t/u+u/t)$ with $u=-s-t$. The diagonal entries of
+`contributions` give individual squares. Off-diagonal entries include the
+factor of two and the real part. Their sum with the diagonal entries gives
+`amp.squared`. The first access computes and caches the terms on the
+amplitude object.
+
+### How the sum works
+
+The [implementation](../qftgen/spinsum.py) opens each fermion chain
+at its external spin indices. In the crossed field convention it contracts
+each incoming index with $(\gamma\cdot p+m)\gamma^0$ and each outgoing
+index with $(\gamma\cdot p-m)\gamma^0$, using physical positive energies.
+Closing these indices against the conjugate diagram evaluates spin
+traces even when two diagrams pair the same legs differently. The two
+spinor bases are evaluated separately.
+
+For massless vectors the code sums two transverse linear polarizations
+per leg in the centre-of-mass frame. Individual diagram terms can depend
+on the polarization convention. Interpret the full sum as the physical
+result for a gauge-invariant amplitude. For scattering, the code eliminates
+the frame components and substitutes $u=\sum_i m_i^2-s-t$ in the squared
+expressions. Unsquared diagrams retain their channel denominators.
+Decays use the massive parent's rest frame. A massless parent has no
+such frame and nonzero decay diagrams with that parent cannot be squared.
+Avoid propagator poles and use limits at singular kinematic boundaries.
+
+### Validate the symbolic expressions
+
+The [comparison report](../validation/amplitudes/spinsum_results.json)
+uses the 69 stored fermion and 54 stored vector MadGraph points. To
+replay those results with NumPy installed, run
+
+```bash
+python -m validation.amplitudes.spinsum spinsum-check.json
+```
+
+The runner compares the exact diagram contributions in both spinor
+bases before evaluating the weighted total. It reads the saved MadGraph
+values. The fermion and vector commands above regenerate those inputs
+with MadGraph. The [analytic tests](../tests/test_spinsum.py) include
+the complex Yukawa decay, massless annihilation, Compton scattering and
+exchange symmetry for identical Majorana fermions.

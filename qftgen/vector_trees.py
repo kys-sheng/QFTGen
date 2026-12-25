@@ -30,13 +30,6 @@ def vector_tex():
 class VectorAmplitude(SpinAmplitude):
     vector_legs: tuple
 
-    @property
-    def squared(self):
-        raise ValueError('Polarization sums require explicit external states')
-
-    def interference(self):
-        raise ValueError('Polarization sums require explicit external states')
-
     def ward(self,leg):
         """Replace one polarization by its signed momentum, before on-shell reduction."""
         if leg not in self.vector_legs:
@@ -161,4 +154,4 @@ class VectorTrees(FermionTrees):
                         else:
                             add(-x*y,h,i,j)
         return VectorAmplitude(incoming,outgoing,tuple(self.mass[x] for x in legs),
-                               tuple(diagrams),tuple(i+1 for i in v))
+                               tuple(diagrams),tuple(i+1 for i in f),tuple(i+1 for i in v))

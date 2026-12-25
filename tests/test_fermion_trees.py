@@ -35,8 +35,7 @@ class SpinTrees(unittest.TestCase):
         a = t.amplitude('D S > D S')
         self.assertEqual({d.channel:d.mediator for d in a.diagrams},
                          {'s':'D~','t':'S','u':'D~'})
-        with self.assertRaises(ValueError):
-            _ = a.squared
+        self.assertTrue(a.squared.is_commutative)
         for p in ['S S > S S','D > S S','D > D','D D~ > X X']:
             with self.assertRaises(ValueError):
                 t.amplitude(p)

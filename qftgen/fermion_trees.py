@@ -1,5 +1,7 @@
 """Oriented tree currents for external fermions and scalars. All k flow in."""
 from collections import defaultdict
+from dataclasses import dataclass
+from functools import cached_property
 from itertools import permutations
 import sympy as sp
 
@@ -53,13 +55,30 @@ def chain(i,j,blocks,basis):
     return op(f'x{i}T')*op('eps')*x-op(f'y{i}T')*op('eps')*y
 
 
+@dataclass(frozen=True)
 class SpinAmplitude(Amplitude):
+    fermion_legs: tuple
+
+    @cached_property
+    def contributions(self):
+        from .spinsum import spin_sums
+        return spin_sums(self)
+
     @property
     def squared(self):
-        raise ValueError('Spin sums are not implemented for fermionic trees')
+        return sum((v for _,_,v in self.contributions),sp.S.Zero)
+
+    @property
+    def initial_average(self):
+        legs = self.fermion_legs+getattr(self,'vector_legs',())
+        return sp.S.Half**sum(i<=len(self.incoming) for i in legs)
+
+    @property
+    def averaged(self):
+        return self.initial_average*self.squared
 
     def interference(self):
-        raise ValueError('Spin sums are not implemented for fermionic trees')
+        return ((i,j,v) for i,j,v in self.contributions if i!=j)
 
 
 class FermionTrees(_Trees):
@@ -166,4 +185,4 @@ class FermionTrees(_Trees):
                         exchange(0,j,h,sign*value)
         else:
             raise ValueError('Expected two or four external fermions')
-        return SpinAmplitude(incoming,outgoing,tuple(self.mass[x] for x in legs),tuple(diagrams))
+        return SpinAmplitude(incoming,outgoing,tuple(self.mass[x] for x in legs),tuple(diagrams),tuple(i+1 for i in f))
