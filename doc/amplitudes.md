@@ -1,6 +1,6 @@
-# Symbolic scalar tree amplitudes
+# Symbolic scalar and fermion tree amplitudes
 
-[Documentation](README.md) · Run from the repository root with QFTGen 0.7.5.
+[Documentation](README.md) · Run from the repository root with QFTGen 0.7.6.
 
 ## Generate a decay or scattering amplitude
 
@@ -71,7 +71,7 @@ for enumeration and 100,000 vertex records, configurable via
 `--max-processes` and `--max-vertices`.
 
 Dataset generation never requests amplitudes. An amplitude cache miss
-builds the scalar vertices for the selected model, then joins only the
+builds the required vertex classes for the selected model, then joins only the
 requested channels. Large multiplets can still be expensive. Results are
 cached per request in `.qftgen-cache/amplitudes`, separately from the
 dataset. The key includes the specification, stored Lagrangian if present,
@@ -109,8 +109,88 @@ with NumPy, MadGraph, Make and a C++ compiler, run
 python -m validation.amplitudes.scalar /path/to/MG5_aMC/bin/mg5_aMC --report scalar-check.json
 ```
 
-This implementation treats on-shell external scalars in the unbroken
+The scalar engine treats on-shell external scalars in the unbroken
 component basis, with scalar and massless vector exchange in Feynman gauge,
-zero widths and real masses. Avoid propagator poles. External fermions,
-external vectors, loops, broken-phase mixing and diagram drawings are
-outside this version.
+zero widths and real masses. Avoid propagator poles.
+
+## Fermionic processes
+
+Choose a process with two or four external fermions. Any remaining legs
+must be scalars. Both decays and scattering use the component UFO field
+assignments. The following example permits a Dirac mass and a complex Yukawa
+coupling to S.
+
+```bash
+qftgen amplitude examples/spin_scattering.yaml --list-particles
+qftgen amplitude examples/spin_scattering.yaml --diagonal --process 'D D~ > S S' --spinor both --tex ferm.tex -o ferm.json
+qftgen amplitude examples/spin_scattering.yaml --diagonal --process 'D D > D D' --spinor four
+qftgen amplitude examples/spin_scattering.yaml --diagonal --process 'S > D D~' --spinor two
+```
+
+With `both`, JSON contains two entries for the same process, each with a
+`spinor_basis`, diagrams and a total amplitude. The TeX shows each term
+separately. SQLite input works with the same `--model` option as above.
+
+```python
+from qftgen import FermionTrees, Model
+
+trees = FermionTrees(Model.load("examples/spin_scattering.yaml"), diagonal=True)
+for basis in ("four", "two"):
+    amp = trees.amplitude("D D~ > S S", basis=basis)
+    for d in amp.diagrams:
+        print(d.channel, d.mediator, d.value)
+    print(amp.total)
+```
+
+### Spinors and signs
+
+- Leg numbers follow the process from left to right, starting at 1.
+  Use $k_i=p_i$ for incoming and $k_i=-p_i$ for outgoing legs.
+  Cross outgoing fields to their conjugates. The external column $w_i$
+  is an incoming $u(p_i)$ or outgoing $v(p_i)$ of the field at that vertex.
+  An incoming antiparticle uses $u$ of the conjugate field. Overall
+  external-state phases depend on this convention.
+- Conserved Dirac pairs appear as `D` and `D~`. Unpaired Weyl slots use
+  the UFO self-conjugate embedding with chiral couplings. A charged massless
+  Weyl slot includes both particle and antiparticle helicities in that
+  embedding. Select the corresponding helicity for a definite charge.
+  Inspect `--list-particles` for split Dirac slots and multiplet labels.
+- Four-component currents are $w_i^T C\Gamma w_j$. The symbols `w1T`,
+  `PL`, `PR`, `Id4` and `gamma3` denote a transpose, the two chiral
+  projectors, the identity and $\gamma^\mu k_{3\mu}$ respectively.
+  `gammaUp` and `gammaDown` share a summed Lorentz index in each diagram.
+  A reversed vector current interchanges L and R and gains a minus sign.
+  With pairs (12)(34), (13)(24), (14)(23) the Wick signs are +, −, +.
+- Two-component output multiplies the chiral blocks in order with
+  $w=(x,y)^T$, $C=\mathrm{diag}(\epsilon,-\epsilon)$ and
+  $\epsilon=i\sigma^2$. The upper-right and lower-left blocks of
+  $\gamma^\mu$ are $\sigma^\mu=(1,\vec\sigma)$ and
+  $\bar\sigma^\mu=(1,-\vec\sigma)$. For instance,
+  $w_i^T C P_L w_j=x_i^T\epsilon x_j$ and
+  $w_i^T C P_R w_j=-y_i^T\epsilon y_j$.
+  SymPy keeps these factors noncommuting. Matrix dimensions and
+  Lorentz contractions are implicit.
+- For `D D~ > S S` the t-channel numerator between the Yukawa matrices
+  is $\gamma\cdot(k_2+k_4)+m_D\mathbf 1_4$. The u channel uses
+  $k_2+k_3$. The third diagram exchanges S in the s channel.
+
+### Checks and limits
+
+The [fermion benchmarks](../validation/amplitudes/fermion_results.json)
+cover 63 scattering points and six decay points. At each point the
+[runner](../validation/amplitudes/fermion.py) compares complex amplitudes
+between the two bases for every spin assignment. It then compares each
+spin-summed result, averaged over incoming spins and weighted for identical
+final particles, with MadGraph standalone C++ using the generated UFO.
+This tests diagram assembly and relative signs. The UFO shares the vertex
+builder, and MadGraph's squared results cannot check an overall phase.
+The single charged Weyl benchmark is a tree-level test without anomaly
+cancellation.
+
+```bash
+python -m validation.amplitudes.fermion /path/to/MG5_aMC/bin/mg5_aMC fermion-check.json
+```
+
+The numerical spin sum is confined to the validation runner. The CLI
+options `--squared`, `--simplify` and `--all-2to2` remain scalar-only.
+External vectors, loops and broken-phase mixing are outside this version.

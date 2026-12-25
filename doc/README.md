@@ -4,7 +4,7 @@
 
 - [Define fields, symmetries and higher representations](models.md)
 - [Generate Lagrangians and LaTeX in both spinor conventions](lagrangians.md)
-- [Calculate symbolic scalar amplitudes](amplitudes.md)
+- [Calculate symbolic scalar and fermion amplitudes](amplitudes.md)
 - [Inspect invariant tensors, operator relations and the 12-field example](contractions.md)
 - [Convert operator bases and coefficients](basis.md)
 - [Generate and query SQLite datasets](database.md)

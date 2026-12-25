@@ -9,14 +9,11 @@ from .groups import algebra
 
 I = s.I
 
-# All tensor coefficients here are produced by compile_model, never user expressions.
-def exact(text):
-    return s.sympify(text, locals={"I":I,"sqrt":s.sqrt})
-
 
 class Rules:
-    def __init__(self, model, data, limit=100000, *, scalar_only=False):
+    def __init__(self, model, data, limit=100000, *, scalar_only=False, cubic_only=False):
         self.scalar_only = scalar_only
+        self.cubic_only = cubic_only
         self.model, self.data, self.limit = model, data, limit
         self.particles = {}
         self.names = {}
@@ -33,7 +30,7 @@ class Rules:
             self._check_scalar_limit()
         self._potential()
         self._matter()
-        if not scalar_only:
+        if not (scalar_only or cubic_only):
             self._yang_mills()
 
     def external(self,name,default):
@@ -137,6 +134,7 @@ class Rules:
         seen=set()
         for t in self.data['operators']:
             if t['kind'] not in ('cubic','quartic'): continue
+            if self.cubic_only and t["kind"]=="quartic": continue
             for idx,_ in entries(self.model,self.data,t):
                 legs=tuple(sorted(self.names[k,i] for k,i in zip(t['slots'],idx)))
                 seen.add(legs)
@@ -148,6 +146,8 @@ class Rules:
         for t in self.data['operators']:
             if t['kind'] not in ('cubic','quartic','yukawa'):
                 continue
+            if self.cubic_only and t["kind"]=="quartic":
+                continue
             if self.scalar_only and t['kind']=='yukawa':
                 continue
             src = t['parameter']
@@ -158,14 +158,14 @@ class Rules:
                     a,b,h = legs
                     if a==self.anti(a) and b==self.anti(b):
                         a,b = sorted((a,b))
-                    z = c*exact(val)*(2 if a==b else 1)
+                    z = c*scalar(val)*(2 if a==b else 1)
                     self.add((a,b,h),'FFSL',I*z,src)
                     u,v = self.anti(b),self.anti(a)
                     if u==b and v==a:
                         u,v = a,b
                     self.add((u,v,self.anti(h)),'FFSR',I*z.conjugate(),src)
                 else:
-                    z = c*(scalar(val) if self.scalar_only else exact(val))*prod(factorial(n) for n in Counter(legs).values())
+                    z = c*scalar(val)*prod(factorial(n) for n in Counter(legs).values())
                     lor = 'S'*len(legs)
                     self.add(sorted(legs),lor,I*z,src)
                     if t['add_hc']:
@@ -202,7 +202,7 @@ class Rules:
                                 self.add((self.anti(p),q,v),'FFVL',-gsym*value,k)
                         elif not real or i<j:
                             self.add((v,self.anti(p),q),'VSS',gsym*value,k)
-            if x.spinor or self.scalar_only:
+            if x.spinor or self.scalar_only or self.cubic_only:
                 continue
             for (v,g,a),(w,h,b) in combinations_with_replacement(mats,2):
                 for (i,j),z in (a*b+b*a).todok().items():

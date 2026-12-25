@@ -1,0 +1,7 @@
+model: spin_scattering
+gauge_groups:
+  - {name: X, group: U1}
+fields:
+  - {name: S, type: real_scalar}
+  - {name: D, type: dirac, representations: {X: 1}}
+  - {name: H, type: complex_scalar, representations: {X: 3}}

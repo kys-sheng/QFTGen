@@ -14,6 +14,7 @@ import yaml
 
 from . import __version__, Model, ScalarTrees
 from .cache import digest
+from .fermion_trees import FermionTrees, tex_symbols
 from .model import StrictLoader
 
 
@@ -27,16 +28,19 @@ def load_source(path, model_id):
     return json.loads(row[0]),row[1]
 
 
-def render(amp, squared, simplify):
+def render(amp, squared, simplify, basis=None):
     label = ' '.join(amp.incoming)+' > '+' '.join(amp.outgoing)
     lines = [r'\subsection*{\texttt{'+label.replace('_',r'\_').replace('~',r'\textasciitilde{}')
              .replace('>',r'\textgreater{}')+'}}']
     result = dict(process=label, masses=list(map(str,amp.masses)), diagrams=[],
                   final_state_factor=str(amp.symmetry_factor))
 
+    if basis:
+        result['spinor_basis'] = basis
+        lines.append(basis.capitalize()+r'-component spinors\par')
     def equation(lhs, expr):
         lines.append(r'\[\resizebox{\minof{\width}{0.96\linewidth}}{!}{$\displaystyle '
-                     +lhs+' = '+sp.latex(expr)+r'$}\]')
+                     +lhs+' = '+sp.latex(expr,symbol_names=tex_symbols() if basis else {})+r'$}\]')
 
     for i,d in enumerate(amp.diagrams,1):
         result['diagrams'].append(dict(channel=d.channel,mediator=d.mediator,
@@ -46,7 +50,10 @@ def render(amp, squared, simplify):
         equation(r'\mathcal M_{'+str(i)+'}',d.value)
     total = sp.factor(amp.total) if simplify else amp.total
     result['amplitude'] = str(total)
-    equation(r'\mathcal M',total)
+    if basis and len(amp.diagrams)>1:
+        lines.append(r'\[\mathcal M=\sum_{a=1}^{'+str(len(amp.diagrams))+r'}\mathcal M_a\]')
+    else:
+        equation(r'\mathcal M',total)
     if squared:
         square = sp.factor(amp.squared) if simplify else amp.squared
         result.update(squared=str(square),interference=[])
@@ -61,18 +68,24 @@ def render(amp, squared, simplify):
 
 def compute(spec,blob,args):
     data = json.loads(zlib.decompress(blob)) if blob is not None else None
-    trees = ScalarTrees(Model(spec),data,diagonal=args.diagonal,limit=args.max_vertices)
+    engine = FermionTrees if args.spinor else ScalarTrees
+    trees = engine(Model(spec),data,diagonal=args.diagonal,limit=args.max_vertices)
     processes = trees.processes(args.max_processes) if args.all_2to2 else [args.process]
     results = []
     tex = [r'\documentclass{article}',r'\usepackage{amsmath,graphicx,calc}',
-           r'\begin{document}',r'\section*{Scalar tree amplitudes}',
+           r'\begin{document}',r'\section*{Tree amplitudes}',
            r'Zero widths. The final-state factor is separate from $|\mathcal M|^2$.']
     if trees.zero:
         tex.append(r'\par Fixed to zero: '+', '.join(r'\verb|'+k+'|' for k in trees.zero)+'.')
+    if args.spinor:
+        tex.extend([r'\par All $k_i$ flow in. Use $w_i=u_i$ for incoming and $w_i=v_i$ for outgoing legs in the crossed field basis.',
+                    r'\par $w=(x,y)^T$, $C=\mathrm{diag}(\epsilon,-\epsilon)$, $\epsilon=i\sigma^2$.'])
     for process in processes:
-        result,lines = render(trees.amplitude(process),args.squared,args.simplify)
-        results.append(result)
-        tex.extend(lines)
+        for basis in (('four','two') if args.spinor=='both' else (args.spinor,)):
+            amp = trees.amplitude(process,basis=basis) if basis else trees.amplitude(process)
+            result,lines = render(amp,args.squared,args.simplify,basis)
+            results.append(result)
+            tex.extend(lines)
     tex.append(r'\end{document}')
     return dict(version=__version__,model=spec.get('model'),set_to_zero=trees.zero,
                 conventions='i M is the diagram sum. Real s,t,u and zero widths. '
@@ -86,7 +99,7 @@ def cached(args):
         return (*compute(spec,blob,args),'off')
     token = digest([__version__,sp.__version__,spec,hashlib.sha256(blob).hexdigest() if blob else None,
                     args.process,args.all_2to2,args.squared,args.simplify,args.diagonal,
-                    args.max_vertices,args.max_processes])
+                    args.max_vertices,args.max_processes,args.spinor])
     folder = args.cache_dir/'amplitudes'/token[:2]
     path = folder/token
     try:
@@ -111,6 +124,8 @@ def main(argv=None):
     parser.add_argument('--model',type=int)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--list-scalars',action='store_true',help='Show scalar component labels without computing amplitudes')
+    mode.add_argument('--list-particles',action='store_true',help='List scalar and fermion labels after resolving Dirac pairs')
+    parser.add_argument('--spinor',choices=['two','four','both'],help='Use fermionic trees and select spinor notation')
     mode.add_argument('--process',help='Example: "H H~ > S S"')
     mode.add_argument('--all-2to2',action='store_true',help='Connected scalar processes, no threshold cuts')
     parser.add_argument('--squared',action='store_true',help='Include squared amplitude and interference')
@@ -123,10 +138,25 @@ def main(argv=None):
     parser.add_argument('--tex',type=Path)
     parser.add_argument('-o','--output',type=Path)
     args = parser.parse_args(argv)
+    if args.spinor and (not args.process or args.squared or args.simplify):
+        parser.error('--spinor requires --process and does not support --squared or --simplify')
     paths = [p.resolve() for p in (args.input,args.tex,args.output) if p]
     if len(set(paths)) != len(paths):
         parser.error('Choose separate input, JSON and TeX files')
     try:
+        if args.list_particles:
+            if args.tex:
+                parser.error('Use --tex with a process')
+            spec,blob = load_source(args.input,args.model)
+            data = json.loads(zlib.decompress(blob)) if blob is not None else None
+            trees = FermionTrees(Model(spec),data,diagonal=True,limit=args.max_vertices)
+            text = json.dumps(dict(fermions=sorted(trees.names[p] for p in trees.fermions),
+                                   scalars=sorted(trees.names[p] for p in trees.external-trees.fermions)),indent=2)
+            if args.output:
+                args.output.write_text(text+'\n')
+            else:
+                print(text)
+            return
         if args.list_scalars:
             if args.tex:
                 parser.error('Use --tex with a process')

@@ -2,18 +2,25 @@
 from qftgen import Model, compile_model, export_ufo
 
 
-def build(name, path):
+def model(name):
     fields = [dict(name='S', type='real_scalar')]
     if name == 'Abelian':
         group = dict(name='X', group='U1')
         fields.extend([dict(name='D', type='dirac', representations={'X':1}),
                        dict(name='H', type='complex_scalar', representations={'X':3})])
+    elif name == 'Chiral':
+        group = dict(name='X', group='U1')
+        fields = [dict(name='F',type='weyl',representations={'X':1}),
+                  dict(name='B',type='complex_scalar',representations={'X':-2})]
     elif name == 'Orthogonal':
         group = dict(name='G', group='SO', N=3)
         fields.append(dict(name='N', type='majorana', representations={'G':'vector'}))
     else:
         raise ValueError(name)
-    m = Model(dict(gauge_groups=[group], fields=fields))
+    return Model(dict(gauge_groups=[group], fields=fields))
+
+def build(name, path):
+    m = model(name)
     return export_ufo(m, compile_model(m), path, diagonal=True)
 
 
@@ -31,6 +38,9 @@ def processes(name, info):
 
 
 def parameters(name,c):
+    if name=='Chiral':
+        return dict(g_X=c['g'], Mmass2_1=c['scalar'], quartic_1=c['quartic'],
+                    yukawa_1=c['y'], im_yukawa_1=c['imag'])
     shared = dict(Mmass_1=c['fermion'], yukawa_1=c['y'], im_yukawa_1=c['imag'])
     if name=='Abelian':
         return dict(**shared,g_X=c['g'], Mmass2_1=c['charged'], Mmass2_2=c['scalar'],

@@ -46,12 +46,12 @@ class Amplitude:
             yield i,j,z+sp.conjugate(z)
 
 
-class ScalarTrees:
-    """Compile the scalar vertices once. Enumerate only requested tree diagrams."""
-    def __init__(self, model, data=None, *, diagonal=False, limit=100000):
+class _Trees:
+    """Common component labels and diagonal mass conventions."""
+    def __init__(self, model, data=None, *, diagonal=False, limit=100000, fermions=False):
         if data is None:
             data = compile_model(model)
-        rules = Rules(model,data,limit,scalar_only=True)
+        rules = Rules(model,data,limit,scalar_only=not fermions,cubic_only=fermions)
         if rules.zero and not diagonal:
             raise ValueError('Use --diagonal to set these coefficients to zero: '+
                              ', '.join(rules.zero))
@@ -60,21 +60,29 @@ class ScalarTrees:
         self.names, self.anti, self.mass = {}, {}, {}
         self.external = set()
         for p,info in rules.particles.items():
-            if info['spin']==2:
+            if info['spin']==2 and not fermions:
                 continue
             key,idx = info['slot'],info['component']
             dimension = (len(rules.vectors[key]) if info['spin']==3
                          else model.slots[key].dimension)
             label = key if dimension==1 else f'{key}:{idx}'
+            if key.endswith('.L') and key[:-2] in rules.diracs:
+                label = key[:-2] + label[len(key):]
             if p.endswith('~'):
                 label += '~'
             self.names[p] = label
             self.anti[p] = rules.anti(p)
             mass = info['mass']
             self.mass[p] = sp.S.Zero if mass=='ZERO' else sp.Symbol(mass,real=True)
-            if info['spin']==1:
+            if info['spin']!=3:
                 self.external.add(p)
         self.lookup = {self.names[p]:p for p in self.external}
+        self._index(rules)
+
+
+class ScalarTrees(_Trees):
+    """Compile the scalar vertices once. Enumerate only requested tree diagrams."""
+    def _index(self,rules):
         self.contact = {}
         self.pairs = defaultdict(dict)
         for legs,terms in rules.records():
