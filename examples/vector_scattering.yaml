@@ -1,0 +1,6 @@
+model: vector_scattering
+gauge_groups:
+  - {name: G, group: SO, N: 3}
+fields:
+  - {name: S, type: real_scalar}
+  - {name: N, type: majorana, representations: {G: vector}}

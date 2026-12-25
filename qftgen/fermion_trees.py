@@ -84,7 +84,7 @@ class FermionTrees(_Trees):
                 v,a,b = legs
                 self.ss[a,b][v] = coefficient('VSS')
                 self.ss[b,a][v] = -coefficient('VSS')
-            else:
+            elif 'VVV' not in terms:
                 a,b,h = legs
                 vector = rules.particles[h]['spin']==3
                 if vector:
@@ -96,10 +96,9 @@ class FermionTrees(_Trees):
                     left,right = (-r,-l) if vector and u!=a else (l,r)
                     old = self.ff[u,v].get(h,(0,0))
                     self.ff[u,v][h] = left+old[0],right+old[1]
-                    if not vector:
-                        self.fs[u,h][v] = self.ff[u,v][h]
+                    self.fs[u,h][v] = self.ff[u,v][h]
 
-    def amplitude(self,process,*,basis='four'):
+    def _parse(self,process,basis):
         if basis not in ('two','four'):
             raise ValueError('Expected two or four')
         sides = process.replace('*','~').split('>')
@@ -113,6 +112,10 @@ class FermionTrees(_Trees):
                 self.anti[self.lookup[x]] for x in outgoing)
         except KeyError as exc:
             raise ValueError('Available external states: '+', '.join(sorted(self.lookup))) from exc
+        return incoming,outgoing,legs
+
+    def amplitude(self,process,*,basis='four'):
+        incoming,outgoing,legs = self._parse(process,basis)
         f = [i for i,x in enumerate(legs) if x in self.fermions]
         scalars = [i for i,x in enumerate(legs) if x not in self.fermions]
         diagrams = []

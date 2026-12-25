@@ -48,10 +48,10 @@ class Amplitude:
 
 class _Trees:
     """Common component labels and diagonal mass conventions."""
-    def __init__(self, model, data=None, *, diagonal=False, limit=100000, fermions=False):
+    def __init__(self, model, data=None, *, diagonal=False, limit=100000, fermions=False, vectors=False):
         if data is None:
             data = compile_model(model)
-        rules = Rules(model,data,limit,scalar_only=not fermions,cubic_only=fermions)
+        rules = Rules(model,data,limit,scalar_only=not fermions,cubic_only=fermions and not vectors)
         if rules.zero and not diagonal:
             raise ValueError('Use --diagonal to set these coefficients to zero: '+
                              ', '.join(rules.zero))
@@ -74,7 +74,7 @@ class _Trees:
             self.anti[p] = rules.anti(p)
             mass = info['mass']
             self.mass[p] = sp.S.Zero if mass=='ZERO' else sp.Symbol(mass,real=True)
-            if info['spin']!=3:
+            if vectors or info['spin']!=3:
                 self.external.add(p)
         self.lookup = {self.names[p]:p for p in self.external}
         self._index(rules)

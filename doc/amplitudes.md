@@ -1,6 +1,6 @@
-# Symbolic scalar and fermion tree amplitudes
+# Symbolic scalar, fermion and gauge tree amplitudes
 
-[Documentation](README.md) · Run from the repository root with QFTGen 0.7.6.
+[Documentation](README.md) · Run from the repository root with QFTGen 0.7.7.
 
 ## Generate a decay or scattering amplitude
 
@@ -193,4 +193,79 @@ python -m validation.amplitudes.fermion /path/to/MG5_aMC/bin/mg5_aMC fermion-che
 
 The numerical spin sum is confined to the validation runner. The CLI
 options `--squared`, `--simplify` and `--all-2to2` remain scalar-only.
-External vectors, loops and broken-phase mixing are outside this version.
+
+## External gauge bosons
+
+Use `--vectors` for one or more external massless gauge bosons. For
+fermions also select `--spinor two`, `four` or `both`. Each gauge state is a
+fixed component of a named gauge factor. For example, `G:0` is the first
+generator of the SO(3) factor G. The Abelian factor X has one state, `X`.
+
+```bash
+qftgen amplitude examples/vector_scattering.yaml --list-particles
+qftgen amplitude examples/vector_scattering.yaml --diagonal --vectors --process 'G:0 G:0 > G:1 G:1' --tex ym.tex -o ym.json
+qftgen amplitude examples/vector_scattering.yaml --diagonal --vectors --process 'N:0 N:1 > G:1 G:2' --spinor both --tex pair.tex -o pair.json
+qftgen amplitude examples/spin_scattering.yaml --diagonal --vectors --process 'H H~ > X X'
+```
+
+The first scattering example includes the four-vector contact term and
+two exchange diagrams. The Majorana example includes an s-channel
+gauge boson and a t-channel fermion. The scalar example includes a
+two-vector contact term and two scalar exchanges.
+
+### Conventions and Ward checks
+
+The expressions use the metric (+---), Feynman gauge for internal
+vectors, and on-shell transverse external states. Use signed incoming
+momenta $k_i$ as above. Supply the complex conjugate polarization for
+outgoing vectors. JSON lists their one-based positions in `vector_legs`.
+The symbols `k1dotE3`, `E3dotE4` and `gammaE3` represent
+$k_1\cdot\varepsilon_3$, $\varepsilon_3\cdot\varepsilon_4$ and
+$\gamma\cdot\varepsilon_3$. Use the same convention for sigma matrices.
+Three-point results are formal vertices and can have zero physical phase space.
+
+```python
+from qftgen import Model, VectorTrees
+from qftgen.vector_trees import dot
+from sympy import cancel
+
+trees = VectorTrees(Model.load('examples/spin_scattering.yaml'), diagonal=True)
+amp = trees.amplitude('H H~ > X X')
+print(amp.total)
+_, t, u = amp.diagrams
+test = amp.ward(3).subs({
+    dot('3','E4'): -dot('1','E4') - dot('2','E4'),
+    dot('1','3'): t.denominator/2,
+    dot('2','3'): u.denominator/2,
+})
+assert cancel(test) == 0
+```
+
+The method `ward(i)` replaces one polarization by its signed momentum.
+The example applies momentum conservation, transversality of leg 4 and
+the equal scalar masses. General spinor expressions may also need the
+external Dirac equations. The replacement alone does not simplify
+these identities automatically.
+
+### Reproduce the checks
+
+```bash
+python -m validation.amplitudes.vector /path/to/MG5_aMC/bin/mg5_aMC vector-check.json
+```
+
+The [benchmark data](../validation/amplitudes/vector_results.json)
+contain six processes at three scattering points for three parameter
+cards. The runner compares spin- and polarization-summed squared
+amplitudes with MadGraph standalone C++ after initial-state averaging
+and identical-final-state factors. Both use the same component UFO
+vertex conventions. Gauge components are fixed throughout.
+
+For each vector leg the runner separately substitutes $p_i/E_i$ and
+reports the largest absolute amplitude over all remaining spin and
+linear polarization choices. This rescaling keeps the test dimensionless
+for scattering. The validation momenta lie in the x-z plane. The
+[unit tests](../tests/test_vector_trees.py) also remove the scalar
+contact term to verify that the exact cancellation then fails.
+
+Automatic symbolic polarization sums, massive external vectors,
+broken-phase mixing and loops remain outside this version.

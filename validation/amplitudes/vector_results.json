@@ -1,0 +1,849 @@
+{
+  "summary": {
+    "qftgen": "0.7.7",
+    "madgraph": "version = 3.8.1",
+    "points": 54,
+    "failed": 0
+  },
+  "cards": [
+    {
+      "fermion": 81.0,
+      "scalar": 135.0,
+      "charged": 96.0,
+      "g": 0.32,
+      "y": 0.61,
+      "imag": 0.0,
+      "cubic": 73.0,
+      "quartic": 0.37,
+      "portal": 56.0,
+      "mixed": 0.22
+    },
+    {
+      "fermion": 114.0,
+      "scalar": 72.0,
+      "charged": 127.0,
+      "g": 0.45,
+      "y": -0.42,
+      "imag": 0.31,
+      "cubic": -125.0,
+      "quartic": 0.18,
+      "portal": 79.0,
+      "mixed": -0.28
+    },
+    {
+      "fermion": 50.0,
+      "scalar": 176.0,
+      "charged": 90.0,
+      "g": 0.27,
+      "y": 0.0,
+      "imag": 0.73,
+      "cubic": 119.0,
+      "quartic": 0.54,
+      "portal": -45.0,
+      "mixed": 0.35
+    }
+  ],
+  "points": [
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 2.1757829090765473,
+      "symbolic": 2.175782909076547,
+      "ward": {
+        "3": 2.220446049250313e-16,
+        "4": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 2.98090434009272,
+      "symbolic": 2.980904340092721,
+      "ward": {
+        "3": 0.0,
+        "4": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 2.8761318181769853,
+      "symbolic": 2.8761318181769835,
+      "ward": {
+        "3": 0.0,
+        "4": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 7.002968188848772,
+      "symbolic": 7.0029681888487705,
+      "ward": {
+        "3": 0.0,
+        "4": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 10.589029920927729,
+      "symbolic": 10.589029920927725,
+      "ward": {
+        "3": 8.881784197001252e-16,
+        "4": 0.0
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 10.072855530243848,
+      "symbolic": 10.07285553024384,
+      "ward": {
+        "3": 8.881784197001252e-16,
+        "4": 8.881784197001252e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 1.1525593976446131,
+      "symbolic": 1.1525593976446127,
+      "ward": {
+        "3": 2.220446049250313e-16,
+        "4": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 1.5347300521152256,
+      "symbolic": 1.5347300521152252,
+      "ward": {
+        "3": 2.220446049250313e-16,
+        "4": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "H H~ > X X",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 1.485661234186074,
+      "symbolic": 1.485661234186073,
+      "ward": {
+        "3": 1.1102230246251565e-16,
+        "4": 1.1102230246251565e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.05103846141658887,
+      "symbolic": 0.05103846141658871,
+      "ward": {
+        "3": 5.551115123125783e-17,
+        "4": 8.326672684688674e-17
+      },
+      "basis_error": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.024029652423036358,
+      "symbolic": 0.024029652423036285,
+      "ward": {
+        "3": 5.551115123125783e-17,
+        "4": 2.7755575615628914e-17
+      },
+      "basis_error": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.09853151100972798,
+      "symbolic": 0.09853151100972772,
+      "ward": {
+        "3": 4.2558273629503455e-17,
+        "4": 8.326672684688674e-17
+      },
+      "basis_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.19514901601209067,
+      "symbolic": 0.19514901601209023,
+      "ward": {
+        "3": 1.6653345369377348e-16,
+        "4": 8.326672684688674e-17
+      },
+      "basis_error": 1.6653345369377348e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.10020233068468462,
+      "symbolic": 0.10020233068468437,
+      "ward": {
+        "3": 2.7755575615628914e-16,
+        "4": 1.6653345369377348e-16
+      },
+      "basis_error": 8.326672684688674e-17,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.3755633707845881,
+      "symbolic": 0.375563370784587,
+      "ward": {
+        "3": 2.7755575615628914e-16,
+        "4": 2.7755575615628914e-16
+      },
+      "basis_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.025723069340068305,
+      "symbolic": 0.025723069340068242,
+      "ward": {
+        "3": 4.5102810375396984e-17,
+        "4": 4.163336342344337e-17
+      },
+      "basis_error": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.011622217674577918,
+      "symbolic": 0.011622217674577887,
+      "ward": {
+        "3": 5.551115123125783e-17,
+        "4": 2.7755575615628914e-17
+      },
+      "basis_error": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > X X",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.05071614912216537,
+      "symbolic": 0.050716149122165224,
+      "ward": {
+        "3": 4.163336342344337e-17,
+        "4": 6.390942127200455e-17
+      },
+      "basis_error": 8.326672684688674e-17,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.22441490742361703,
+      "symbolic": 0.2244149074236167,
+      "ward": {
+        "4": 5.831334243111413e-17
+      },
+      "basis_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.1523125995884152,
+      "symbolic": 0.15231259958841487,
+      "ward": {
+        "4": 1.1102230246251565e-16
+      },
+      "basis_error": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.42011484423841344,
+      "symbolic": 0.4201148442384121,
+      "ward": {
+        "4": 2.220446049250313e-16
+      },
+      "basis_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.2701901240820645,
+      "symbolic": 0.270190124082064,
+      "ward": {
+        "4": 1.2412670766236366e-16
+      },
+      "basis_error": 1.2412670766236366e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.20603827584597723,
+      "symbolic": 0.20603827584597686,
+      "ward": {
+        "4": 1.1102230246251565e-16
+      },
+      "basis_error": 7.850462293418876e-17,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.5683049581026497,
+      "symbolic": 0.5683049581026478,
+      "ward": {
+        "4": 1.0719363372895396e-16
+      },
+      "basis_error": 1.2412670766236366e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.3368508228294122,
+      "symbolic": 0.3368508228294117,
+      "ward": {
+        "4": 5.551115123125783e-17
+      },
+      "basis_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.1787480733243887,
+      "symbolic": 0.1787480733243883,
+      "ward": {
+        "4": 3.372794575146719e-17
+      },
+      "basis_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "model": "Abelian",
+      "process": "D D~ > S X",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.4682640792458789,
+      "symbolic": 0.46826407924587793,
+      "ward": {
+        "4": 1.5966515486905054e-16
+      },
+      "basis_error": 3.3306690738754696e-16,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.012759615354147224,
+      "symbolic": 0.012759615354147177,
+      "ward": {
+        "3": 2.7755575615628914e-17,
+        "4": 4.163336342344337e-17
+      },
+      "basis_error": 6.938893903907228e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.006007413105759092,
+      "symbolic": 0.006007413105759071,
+      "ward": {
+        "3": 2.7755575615628914e-17,
+        "4": 1.3877787807814457e-17
+      },
+      "basis_error": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.024632877752432024,
+      "symbolic": 0.02463287775243193,
+      "ward": {
+        "3": 2.1279136814751727e-17,
+        "4": 4.163336342344337e-17
+      },
+      "basis_error": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.048787254003022695,
+      "symbolic": 0.04878725400302256,
+      "ward": {
+        "3": 8.326672684688674e-17,
+        "4": 4.163336342344337e-17
+      },
+      "basis_error": 8.326672684688674e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.025050582671171173,
+      "symbolic": 0.025050582671171093,
+      "ward": {
+        "3": 1.3877787807814457e-16,
+        "4": 8.326672684688674e-17
+      },
+      "basis_error": 8.326672684688674e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.09389084269614709,
+      "symbolic": 0.09389084269614675,
+      "ward": {
+        "3": 1.3877787807814457e-16,
+        "4": 1.3877787807814457e-16
+      },
+      "basis_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.0064307673350170735,
+      "symbolic": 0.0064307673350170605,
+      "ward": {
+        "3": 2.2551405187698492e-17,
+        "4": 2.0816681711721685e-17
+      },
+      "basis_error": 2.0816681711721685e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.0029055544186444805,
+      "symbolic": 0.002905554418644472,
+      "ward": {
+        "3": 2.7755575615628914e-17,
+        "4": 1.3877787807814457e-17
+      },
+      "basis_error": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:0 > G:0 G:0",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.012679037280541346,
+      "symbolic": 0.012679037280541306,
+      "ward": {
+        "3": 2.0816681711721685e-17,
+        "4": 3.1954710636002276e-17
+      },
+      "basis_error": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.0010004019864017864,
+      "symbolic": 0.0010004019864017838,
+      "ward": {
+        "3": 8.326672684688674e-17,
+        "4": 9.71445146547012e-17
+      },
+      "basis_error": 1.0408340855860843e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.004084358863762417,
+      "symbolic": 0.004084358863762404,
+      "ward": {
+        "3": 4.163336342344337e-17,
+        "4": 5.551115123125783e-17
+      },
+      "basis_error": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.039957053488104854,
+      "symbolic": 0.0399570534881047,
+      "ward": {
+        "3": 2.7755575615628914e-17,
+        "4": 3.62691648180087e-18
+      },
+      "basis_error": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.004584192240201443,
+      "symbolic": 0.004584192240201429,
+      "ward": {
+        "3": 8.326672684688674e-17,
+        "4": 1.1102230246251565e-16
+      },
+      "basis_error": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.016917138553242405,
+      "symbolic": 0.01691713855324236,
+      "ward": {
+        "3": 8.326672684688674e-17,
+        "4": 1.3877787807814457e-16
+      },
+      "basis_error": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.150823030390344,
+      "symbolic": 0.15082303039034348,
+      "ward": {
+        "3": 6.364013563335421e-17,
+        "4": 5.551115123125783e-17
+      },
+      "basis_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.0004484800512606924,
+      "symbolic": 0.0004484800512606913,
+      "ward": {
+        "3": 2.7755575615628914e-17,
+        "4": 1.3877787807814457e-17
+      },
+      "basis_error": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.0019836853281424696,
+      "symbolic": 0.0019836853281424644,
+      "ward": {
+        "3": 2.7755575615628914e-17,
+        "4": 2.7755575615628914e-17
+      },
+      "basis_error": 2.42861286636753e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "N:0 N:1 > G:1 G:2",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.020691996010181818,
+      "symbolic": 0.020691996010181762,
+      "ward": {
+        "3": 1.563200877438956e-17,
+        "4": 3.382629958252851e-17
+      },
+      "basis_error": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.17485742748422853,
+      "symbolic": 0.17485742748422828,
+      "ward": {
+        "1": 4.163336342344337e-17,
+        "2": 4.163336342344337e-17,
+        "3": 4.163336342344337e-17,
+        "4": 4.163336342344337e-17
+      },
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.05100489757726527,
+      "symbolic": 0.05100489757726522,
+      "ward": {
+        "1": 5.551115123125783e-17,
+        "2": 2.7755575615628914e-17,
+        "3": 2.7755575615628914e-17,
+        "4": 2.7755575615628914e-17
+      },
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.5925727793355822,
+      "symbolic": 0.5925727793355815,
+      "ward": {
+        "1": 8.326672684688674e-17,
+        "2": 8.326672684688674e-17,
+        "3": 8.326672684688674e-17,
+        "4": 8.326672684688674e-17
+      },
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.6838080774092807,
+      "symbolic": 0.6838080774092803,
+      "ward": {
+        "1": 1.1102230246251565e-16,
+        "2": 1.1102230246251565e-16,
+        "3": 8.326672684688674e-17,
+        "4": 8.326672684688674e-17
+      },
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.19946285069253294,
+      "symbolic": 0.19946285069253275,
+      "ward": {
+        "1": 5.551115123125783e-17,
+        "2": 5.551115123125783e-17,
+        "3": 5.551115123125783e-17,
+        "4": 5.551115123125783e-17
+      },
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 2.3173511059407925,
+      "symbolic": 2.317351105940789,
+      "ward": {
+        "1": 2.498001805406602e-16,
+        "2": 3.0531133177191805e-16,
+        "3": 1.3877787807814457e-16,
+        "4": 2.498001805406602e-16
+      },
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 2,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "madgraph": 0.0886215268322428,
+      "symbolic": 0.08862152683224274,
+      "ward": {
+        "1": 5.898059818321144e-17,
+        "2": 5.898059818321144e-17,
+        "3": 5.898059818321144e-17,
+        "4": 5.898059818321144e-17
+      },
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 2,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "madgraph": 0.025850385449752267,
+      "symbolic": 0.025850385449752246,
+      "ward": {
+        "1": 2.7755575615628914e-17,
+        "2": 2.0816681711721685e-17,
+        "3": 2.7755575615628914e-17,
+        "4": 4.163336342344337e-17
+      },
+      "passed": true
+    },
+    {
+      "model": "Orthogonal",
+      "process": "G:0 G:0 > G:1 G:1",
+      "card": 2,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "madgraph": 0.30032870332992656,
+      "symbolic": 0.3003287033299262,
+      "ward": {
+        "1": 3.469446951953614e-17,
+        "2": 4.163336342344337e-17,
+        "3": 4.163336342344337e-17,
+        "4": 3.469446951953614e-17
+      },
+      "passed": true
+    }
+  ]
+}

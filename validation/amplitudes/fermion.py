@@ -90,12 +90,22 @@ def matrices(env,key,g):
     env['barsigma'+key] = g[2:,:2]
 
 
-def amplitudes(amp,values,p):
+def amplitudes(amp,values,p,polarization=None):
     env = dict(values,Id4=np.eye(4),C=C,eps=C[:2,:2],PL=np.diag([1,1,0,0]),PR=np.diag([0,0,1,1]))
     k = p.copy()
     k[len(amp.incoming):] *= -1
     for i,q in enumerate(k,1):
         matrices(env,str(i),sum(x*g*m for x,g,m in zip(q,GAMMA,METRIC)))
+    if polarization:
+        from .reference import dot
+        vectors = {f'k{i}':q for i,q in enumerate(k,1)}
+        for i,q in polarization.items():
+            vectors[f'E{i}'] = q
+            matrices(env,f'E{i}',sum(x*g*m for x,g,m in zip(q,GAMMA,METRIC)))
+        for x in amp.total.free_symbols:
+            if 'dot' in x.name:
+                a,b = x.name.split('dot')
+                env[x.name] = dot(vectors[a],vectors[b])
     if len(k)==4:
         env.update(zip('stu',[sq(k[0]+q) for q in k[1:]]))
     spins = {}

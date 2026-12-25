@@ -14,6 +14,7 @@ import yaml
 
 from . import __version__, Model, ScalarTrees
 from .cache import digest
+from .vector_trees import VectorTrees, VectorAmplitude, vector_tex
 from .fermion_trees import FermionTrees, tex_symbols
 from .model import StrictLoader
 
@@ -35,12 +36,30 @@ def render(amp, squared, simplify, basis=None):
     result = dict(process=label, masses=list(map(str,amp.masses)), diagrams=[],
                   final_state_factor=str(amp.symmetry_factor))
 
+    symbols = tex_symbols() if basis else {}
+    if isinstance(amp,VectorAmplitude):
+        result['vector_legs'] = amp.vector_legs
+        symbols.update(vector_tex())
     if basis:
         result['spinor_basis'] = basis
         lines.append(basis.capitalize()+r'-component spinors\par')
     def equation(lhs, expr):
+        def latex(x):
+            return sp.latex(x,symbol_names=symbols)
+        rhs = latex(expr)
+        if isinstance(amp,VectorAmplitude) and len(rhs)>180:
+            num,den = sp.fraction(expr)
+            terms = sp.Add.make_args(num)
+            if len(terms)>1:
+                rows = [latex(x) for x in terms]
+                first = rows.pop(0)
+                body = first+''.join(r'\\ &\quad '+('' if row.startswith('-') else '+ ')+row
+                                     for row in rows)
+                rhs = r'\begin{aligned}&'+body+r'\end{aligned}'
+                if den!=1:
+                    rhs = r'\frac{'+rhs+'}{'+latex(den)+'}'
         lines.append(r'\[\resizebox{\minof{\width}{0.96\linewidth}}{!}{$\displaystyle '
-                     +lhs+' = '+sp.latex(expr,symbol_names=tex_symbols() if basis else {})+r'$}\]')
+                     +lhs+' = '+rhs+r'$}\]')
 
     for i,d in enumerate(amp.diagrams,1):
         result['diagrams'].append(dict(channel=d.channel,mediator=d.mediator,
@@ -50,7 +69,7 @@ def render(amp, squared, simplify, basis=None):
         equation(r'\mathcal M_{'+str(i)+'}',d.value)
     total = sp.factor(amp.total) if simplify else amp.total
     result['amplitude'] = str(total)
-    if basis and len(amp.diagrams)>1:
+    if symbols and len(amp.diagrams)>1:
         lines.append(r'\[\mathcal M=\sum_{a=1}^{'+str(len(amp.diagrams))+r'}\mathcal M_a\]')
     else:
         equation(r'\mathcal M',total)
@@ -68,7 +87,7 @@ def render(amp, squared, simplify, basis=None):
 
 def compute(spec,blob,args):
     data = json.loads(zlib.decompress(blob)) if blob is not None else None
-    engine = FermionTrees if args.spinor else ScalarTrees
+    engine = VectorTrees if args.vectors else FermionTrees if args.spinor else ScalarTrees
     trees = engine(Model(spec),data,diagonal=args.diagonal,limit=args.max_vertices)
     processes = trees.processes(args.max_processes) if args.all_2to2 else [args.process]
     results = []
@@ -77,6 +96,14 @@ def compute(spec,blob,args):
            r'Zero widths. The final-state factor is separate from $|\mathcal M|^2$.']
     if trees.zero:
         tex.append(r'\par Fixed to zero: '+', '.join(r'\verb|'+k+'|' for k in trees.zero)+'.')
+    if args.vectors:
+        tex.append(r'\par All $k_i$ flow in. Use transverse $\varepsilon_i$ and conjugate outgoing polarizations.')
+        labels = set(args.process.replace('>',' ').replace('*','~').split())
+        spin = any(trees.names[p] in labels for p in trees.fermions)
+        if args.spinor and not spin:
+            raise ValueError('Use --spinor only with external fermions')
+        if spin and not args.spinor:
+            raise ValueError('Select --spinor two, four or both for external fermions')
     if args.spinor:
         tex.extend([r'\par All $k_i$ flow in. Use $w_i=u_i$ for incoming and $w_i=v_i$ for outgoing legs in the crossed field basis.',
                     r'\par $w=(x,y)^T$, $C=\mathrm{diag}(\epsilon,-\epsilon)$, $\epsilon=i\sigma^2$.'])
@@ -99,7 +126,7 @@ def cached(args):
         return (*compute(spec,blob,args),'off')
     token = digest([__version__,sp.__version__,spec,hashlib.sha256(blob).hexdigest() if blob else None,
                     args.process,args.all_2to2,args.squared,args.simplify,args.diagonal,
-                    args.max_vertices,args.max_processes,args.spinor])
+                    args.max_vertices,args.max_processes,args.spinor,args.vectors])
     folder = args.cache_dir/'amplitudes'/token[:2]
     path = folder/token
     try:
@@ -124,7 +151,8 @@ def main(argv=None):
     parser.add_argument('--model',type=int)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--list-scalars',action='store_true',help='Show scalar component labels without computing amplitudes')
-    mode.add_argument('--list-particles',action='store_true',help='List scalar and fermion labels after resolving Dirac pairs')
+    mode.add_argument('--list-particles',action='store_true',help='List scalar, vector and fermion labels after resolving Dirac pairs')
+    parser.add_argument('--vectors',action='store_true',help='Include external massless gauge bosons')
     parser.add_argument('--spinor',choices=['two','four','both'],help='Use fermionic trees and select spinor notation')
     mode.add_argument('--process',help='Example: "H H~ > S S"')
     mode.add_argument('--all-2to2',action='store_true',help='Connected scalar processes, no threshold cuts')
@@ -138,6 +166,8 @@ def main(argv=None):
     parser.add_argument('--tex',type=Path)
     parser.add_argument('-o','--output',type=Path)
     args = parser.parse_args(argv)
+    if args.vectors and (not args.process or args.squared or args.simplify):
+        parser.error("--vectors requires --process and does not support --squared or --simplify")
     if args.spinor and (not args.process or args.squared or args.simplify):
         parser.error('--spinor requires --process and does not support --squared or --simplify')
     paths = [p.resolve() for p in (args.input,args.tex,args.output) if p]
@@ -150,7 +180,8 @@ def main(argv=None):
             spec,blob = load_source(args.input,args.model)
             data = json.loads(zlib.decompress(blob)) if blob is not None else None
             trees = FermionTrees(Model(spec),data,diagonal=True,limit=args.max_vertices)
-            text = json.dumps(dict(fermions=sorted(trees.names[p] for p in trees.fermions),
+            text = json.dumps(dict(vectors=sorted(trees.names[p] for p in trees.names if p not in trees.external),
+                                   fermions=sorted(trees.names[p] for p in trees.fermions),
                                    scalars=sorted(trees.names[p] for p in trees.external-trees.fermions)),indent=2)
             if args.output:
                 args.output.write_text(text+'\n')
