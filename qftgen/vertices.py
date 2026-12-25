@@ -1,5 +1,6 @@
 """Tree vertices in the unbroken component basis, momenta incoming."""
 from .compact import entries
+from .cache import scalar
 from collections import Counter, defaultdict
 from itertools import combinations_with_replacement
 from math import factorial, prod
@@ -14,7 +15,8 @@ def exact(text):
 
 
 class Rules:
-    def __init__(self, model, data, limit=100000):
+    def __init__(self, model, data, limit=100000, *, scalar_only=False):
+        self.scalar_only = scalar_only
         self.model, self.data, self.limit = model, data, limit
         self.particles = {}
         self.names = {}
@@ -31,7 +33,8 @@ class Rules:
             self._check_scalar_limit()
         self._potential()
         self._matter()
-        self._yang_mills()
+        if not scalar_only:
+            self._yang_mills()
 
     def external(self,name,default):
         self.params[name] = float(default)
@@ -145,6 +148,8 @@ class Rules:
         for t in self.data['operators']:
             if t['kind'] not in ('cubic','quartic','yukawa'):
                 continue
+            if self.scalar_only and t['kind']=='yukawa':
+                continue
             src = t['parameter']
             c = self.symbols[src]*s.Rational(t['prefactor'])
             for idx,val in entries(self.model,self.data,t):
@@ -160,7 +165,7 @@ class Rules:
                         u,v = a,b
                     self.add((u,v,self.anti(h)),'FFSR',I*z.conjugate(),src)
                 else:
-                    z = c*exact(val)*prod(factorial(n) for n in Counter(legs).values())
+                    z = c*(scalar(val) if self.scalar_only else exact(val))*prod(factorial(n) for n in Counter(legs).values())
                     lor = 'S'*len(legs)
                     self.add(sorted(legs),lor,I*z,src)
                     if t['add_hc']:
@@ -168,7 +173,7 @@ class Rules:
 
     def _matter(self):
         for k,x in self.model.slots.items():
-            if k.endswith('*'):
+            if k.endswith('*') or (self.scalar_only and x.spinor):
                 continue
             states = [self.names[k,j] for j in range(x.dimension)]
             real = x.source=='real_scalar'
@@ -197,7 +202,7 @@ class Rules:
                                 self.add((self.anti(p),q,v),'FFVL',-gsym*value,k)
                         elif not real or i<j:
                             self.add((v,self.anti(p),q),'VSS',gsym*value,k)
-            if x.spinor:
+            if x.spinor or self.scalar_only:
                 continue
             for (v,g,a),(w,h,b) in combinations_with_replacement(mats,2):
                 for (i,j),z in (a*b+b*a).todok().items():

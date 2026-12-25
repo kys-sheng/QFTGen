@@ -1,0 +1,6 @@
+model: ScalarScattering
+gauge_groups:
+  - {name: X, group: U1}
+fields:
+  - {name: S, type: real_scalar}
+  - {name: H, type: complex_scalar, representations: {X: 3}}

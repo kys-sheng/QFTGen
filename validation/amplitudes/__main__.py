@@ -37,12 +37,17 @@ def generate(mg5,work,name,checks):
     info = build(name,package)
     checks[name] = check(package,name,info)
     channels = processes(name,info)
+    yield from standalone(mg5,work,package,channels,info)
+
+
+def standalone(mg5,work,package,channels,info):
     dest = work/'cpp'
     script = work/'generate.mg5'
     lines = [f'import model {package} -modelname']
-    for i,(a,b,c,d) in enumerate(channels.values(),1):
+    for i,legs in enumerate(channels.values(),1):
         verb = 'generate' if i==1 else 'add process'
-        lines.append(f'{verb} {a} {b} > {c} {d} @{i}')
+        process = ' '.join(legs[:-2])+' > '+' '.join(legs[-2:])
+        lines.append(f'{verb} {process} @{i}')
     lines += [f'output standalone_cpp {dest}', 'quit']
     script.write_text('\n'.join(lines)+'\n')
     command([sys.executable,str(mg5),str(script)],work)
@@ -56,6 +61,10 @@ def generate(mg5,work,name,checks):
 
 def evaluate(folder,info,name,c,p):
     values = parameters(name,c)
+    return run_point(folder,info,values,p)
+
+
+def run_point(folder,info,values,p):
     if set(values)!=set(info['defaults']):
         raise ValueError('Benchmark parameter inventory changed')
     card = folder/'point.dat'

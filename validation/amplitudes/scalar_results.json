@@ -1,0 +1,266 @@
+{
+  "summary": {
+    "qftgen": "0.7.5",
+    "madgraph": "3.8.1",
+    "points": 26,
+    "failed": 0
+  },
+  "cards": [
+    {
+      "g_X": 0.23,
+      "Mmass2_1": 64.0,
+      "Mmass2_2": 180.0,
+      "cubic_1": 71.0,
+      "cubic_2": -83.0,
+      "quartic_1": 0.4,
+      "quartic_2": 0.12,
+      "quartic_3": 0.31
+    },
+    {
+      "g_X": 0.36,
+      "Mmass2_1": 88.0,
+      "Mmass2_2": 195.0,
+      "cubic_1": -57.0,
+      "cubic_2": 142.0,
+      "quartic_1": 0.28,
+      "quartic_2": -0.23,
+      "quartic_3": 0.16
+    }
+  ],
+  "points": [
+    {
+      "process": "S > H H~",
+      "card": 0,
+      "energy": 180.0,
+      "cosine": null,
+      "symbolic": 5041.0,
+      "madgraph": 5041.0,
+      "passed": true
+    },
+    {
+      "process": "S > H H~",
+      "card": 1,
+      "energy": 195.0,
+      "cosine": null,
+      "symbolic": 3249.0,
+      "madgraph": 3249.0,
+      "passed": true
+    },
+    {
+      "process": "S S > S S",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "symbolic": 0.012077442967551465,
+      "madgraph": 0.012077442967551465,
+      "passed": true
+    },
+    {
+      "process": "S S > S S",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "symbolic": 0.035828259314456205,
+      "madgraph": 0.03582825931445619,
+      "passed": true
+    },
+    {
+      "process": "S S > S S",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "symbolic": 0.033285887132424315,
+      "madgraph": 0.033285887132424315,
+      "passed": true
+    },
+    {
+      "process": "S S > S S",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "symbolic": 0.04427093161518819,
+      "madgraph": 0.04427093161518821,
+      "passed": true
+    },
+    {
+      "process": "S S > S S",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "symbolic": 0.0005491516770811829,
+      "madgraph": 0.0005491516770811833,
+      "passed": true
+    },
+    {
+      "process": "S S > S S",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "symbolic": 6.48297575020938e-05,
+      "madgraph": 6.482975750209374e-05,
+      "passed": true
+    },
+    {
+      "process": "H H~ > S S",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "symbolic": 0.0031939818559308893,
+      "madgraph": 0.0031939818559308893,
+      "passed": true
+    },
+    {
+      "process": "H H~ > S S",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "symbolic": 0.0023634429436941466,
+      "madgraph": 0.0023634429436941466,
+      "passed": true
+    },
+    {
+      "process": "H H~ > S S",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "symbolic": 0.0021370972281532664,
+      "madgraph": 0.0021370972281532672,
+      "passed": true
+    },
+    {
+      "process": "H H~ > S S",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "symbolic": 0.07223620659002682,
+      "madgraph": 0.07223620659002682,
+      "passed": true
+    },
+    {
+      "process": "H H~ > S S",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "symbolic": 0.03688973678935843,
+      "madgraph": 0.03688973678935843,
+      "passed": true
+    },
+    {
+      "process": "H H~ > S S",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "symbolic": 0.036027106896507934,
+      "madgraph": 0.03602710689650791,
+      "passed": true
+    },
+    {
+      "process": "H H~ > H H~",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "symbolic": 0.372876723815055,
+      "madgraph": 0.37287672381505527,
+      "passed": true
+    },
+    {
+      "process": "H H~ > H H~",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "symbolic": 1.912587287975344,
+      "madgraph": 1.912587287975344,
+      "passed": true
+    },
+    {
+      "process": "H H~ > H H~",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "symbolic": 78.60107881517301,
+      "madgraph": 78.60107881517307,
+      "passed": true
+    },
+    {
+      "process": "H H~ > H H~",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "symbolic": 5.102139162753156,
+      "madgraph": 5.102139162753158,
+      "passed": true
+    },
+    {
+      "process": "H H~ > H H~",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "symbolic": 17.244637688490908,
+      "madgraph": 17.244637688490908,
+      "passed": true
+    },
+    {
+      "process": "H H~ > H H~",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "symbolic": 507.6120293190606,
+      "madgraph": 507.61202931906104,
+      "passed": true
+    },
+    {
+      "process": "H H > H H",
+      "card": 0,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "symbolic": 18.256056556270554,
+      "madgraph": 18.256056556270554,
+      "passed": true
+    },
+    {
+      "process": "H H > H H",
+      "card": 0,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "symbolic": 5.760382742428148,
+      "madgraph": 5.76038274242815,
+      "passed": true
+    },
+    {
+      "process": "H H > H H",
+      "card": 0,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "symbolic": 55.75698382213104,
+      "madgraph": 55.756983822131055,
+      "passed": true
+    },
+    {
+      "process": "H H > H H",
+      "card": 1,
+      "energy": 490.0,
+      "cosine": -0.64,
+      "symbolic": 110.47166199423282,
+      "madgraph": 110.47166199423289,
+      "passed": true
+    },
+    {
+      "process": "H H > H H",
+      "card": 1,
+      "energy": 760.0,
+      "cosine": 0.17,
+      "symbolic": 30.474688010498884,
+      "madgraph": 30.474688010498898,
+      "passed": true
+    },
+    {
+      "process": "H H > H H",
+      "card": 1,
+      "energy": 1100.0,
+      "cosine": 0.81,
+      "symbolic": 322.89774641084597,
+      "madgraph": 322.8977464108461,
+      "passed": true
+    }
+  ]
+}
