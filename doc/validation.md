@@ -2,6 +2,83 @@
 
 [Documentation](README.md) · Run commands from the repository root.
 
+## Randomized MadGraph validation in 0.7.9
+
+The [runner](../validation/amplitudes/randomized.py) generates small
+unbroken models, or reads your own specifications. For every model it
+compiles the Lagrangian, exports a component UFO and builds fresh MadGraph
+standalone C++ code. Run from a source checkout with QFTGen installed,
+NumPy, GNU Make, a C++ compiler and a working MadGraph installation.
+This optional runner lives in the repository's validation directory.
+
+### Run and replay
+
+```bash
+python -m pip install numpy
+MG5=/path/to/MG5_aMC/bin/mg5_aMC
+python -m validation.amplitudes.randomized "$MG5" --seed 79 --models 6 --channels 4 --points 3 --report outputs/random.json
+python -m validation.amplitudes.randomized "$MG5" --replay outputs/random.json --case 1 --report outputs/replay.json
+```
+
+Choose a new report path each time. The runner replaces its own checkpoint
+after each model. The JSON contains each specification, zero restrictions,
+UFO leg order, parameter cards, physical momenta, results and errors.
+Case indices start at zero. Replay regenerates the UFO and C++ using
+the saved legs, cards and momenta. Omit `--case` to replay the whole report.
+For a failure before point generation, replay retries model preparation
+with the saved seed. Use the same software versions to reproduce a run.
+
+### Test a YAML model or sample a dataset
+
+```bash
+python -m validation.amplitudes.randomized "$MG5" --spec examples/spin_scattering.yaml --channels 3 --points 2 --report outputs/yaml.json
+python -m validation.amplitudes.randomized "$MG5" --database models.sqlite --models 10 --seed 79 --channels 2 --points 3 --report outputs/sample.json
+```
+
+The SQLite sampler opens the database read-only and selects model IDs
+without replacement. It recompiles only the selected specifications
+with the current checkout. It does not check the integrity of stored
+Lagrangian or UFO blobs. Each case records its source `model_id`.
+Use a small sample first. A large multiplet can make vertex enumeration,
+symbolic squaring and C++ compilation expensive. The runner processes
+one model at a time and removes temporary build products.
+
+### What gets checked
+
+- The default generator cycles through U(1), SO, SU, two U(1) factors,
+  USp(4) and SU × U(1). It varies ranks where applicable, representations,
+  charges and field choices within these templates. It imposes no
+  phenomenology or anomaly filters.
+- The runner enumerates contact vertices and pairs of cubic vertices
+  joined through conjugate particles. It crosses them into candidate
+  two-body scattering processes, then samples without replacement across
+  spin categories. The channel count is an upper bound. An allowed
+  diagram can still cancel in the total amplitude.
+- Each point uses a randomized parameter card with positive masses and
+  on-shell momenta above threshold. The symbolic result includes initial
+  spin averages and the identical-final factor. Component indices are
+  fixed. For fermion channels both spinor bases must give identical
+  symbolic contributions before comparison to MadGraph.
+- The numerical test uses relative tolerance $10^{-8}$ and absolute
+  tolerance $10^{-12}$. Exact zero on both sides is counted separately.
+  Mismatches retain the weighted expression. Model, channel and point
+  errors and unrun points are reported separately. Any failure or a run
+  with no nonzero passes returns a nonzero exit code.
+
+### Recorded run
+
+[Seed 79 results](../validation/amplitudes/randomized_results.json) cover
+U(1), SO(4), SU(3), U(1) × U(1), USp(4) and SU(3) × U(1) with
+MadGraph 3.8.1. Of 72 points across 24 channels, 63 agreed at nonzero
+values and nine were zero in both engines. The largest relative
+difference at a nonzero point was $7.67\times10^{-15}$ or less.
+There were no mismatches or execution errors.
+
+This checks the two amplitude calculations using a shared vertex source.
+A missing interaction in both the UFO and the symbolic rules could pass
+undetected. Sampling these models cannot establish correctness for an
+entire dataset. See the independent vertex checks below.
+
 ## Independent vertices and amplitudes in 0.7.4
 
 The [recorded run](../validation/amplitudes/results.json) compared two fresh

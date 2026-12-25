@@ -1,4 +1,4 @@
-# QFTGen 0.7.8
+# QFTGen 0.7.9
 
 QFTGen turns a YAML specification of symmetries and fields into a symbolic
 four-dimensional renormalizable Lagrangian in the unbroken phase. It includes
