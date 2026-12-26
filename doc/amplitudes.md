@@ -1,6 +1,6 @@
 # Symbolic scalar, fermion and gauge tree amplitudes
 
-[Documentation](README.md) · Run from the repository root with QFTGen 0.7.9.
+[Documentation](README.md) · Run from the repository root with QFTGen 0.8.0.
 
 ## Generate a decay or scattering amplitude
 

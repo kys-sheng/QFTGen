@@ -1,0 +1,272 @@
+"""Structural pp signatures from physical vertices. All vertex legs point out."""
+from collections import defaultdict, Counter
+from functools import lru_cache
+from itertools import combinations, product
+from fractions import Fraction
+from .cache import digest
+
+UP = ('u','c','t')
+DOWN = ('d','s','b')
+LEPTONS = ('e','mu','tau')
+NU = ('ve','vmu','vtau')
+# Strict ordering only. No numerical masses or thresholds enter the catalogue.
+ORDER = ('e-','u','d','s','mu-','c','tau-','b','W+','Z','h','t')
+MASSLESS = {'g','a',*NU}
+
+
+class Theory:
+    def __init__(self):
+        self.anti,self.base,self.charge = {},{},{}
+        self.vertices = set()
+        self.sm = set()
+        self.invisible = set()
+        self.stable = set()
+
+    def particle(self,p,anti,q):
+        if p in self.anti or anti in self.anti or (p==anti and q):
+            raise ValueError(f'Invalid or repeated physical particle {p}')
+        self.anti.update({p:anti,anti:p})
+        self.base.update({p:p,anti:p})
+        self.charge.update({p:Fraction(q),anti:-Fraction(q)})
+
+    def add(self,*legs):
+        if len(legs) not in (3,4) or sum(self.charge[x] for x in legs):
+            raise ValueError(f'Invalid vertex or electric charge mismatch {legs}')
+        self.vertices.add(tuple(sorted(legs)))
+        self.vertices.add(tuple(sorted(self.anti[x] for x in legs)))
+
+    def configure(self,invisible=(),stable=()):
+        for names,target in [(invisible,self.invisible),(stable,self.stable)]:
+            if not isinstance(names,(list,tuple)):
+                raise ValueError('Expected a particle list')
+            for x in names:
+                if x not in self.anti or x in self.sm:
+                    raise ValueError(f'Expected a BSM particle, got {x}')
+                if target is self.invisible and self.charge[x]:
+                    raise ValueError('An invisible particle must be electrically neutral')
+                target.update((x,self.anti[x]))
+        self.stable.update(self.invisible)
+
+
+def standard_model():
+    """Tree-level physical SM, generic nonzero quark mixing, diagonal charged leptons."""
+    t=Theory()
+    for x in ('g','a','Z','h'):
+        t.particle(x,x,0)
+    t.particle('W+','W-',1)
+    for x in UP+DOWN:
+        t.particle(x,x+'~',Fraction(2 if x in UP else -1,3))
+    for l,n in zip(LEPTONS,NU):
+        t.particle(l+'-',l+'+',-1)
+        t.particle(n,n+'~',0)
+        t.invisible.update([n,n+'~'])
+        t.add('W+',l+'-',n+'~')
+        t.add('Z',n,n+'~')
+    for x in UP+DOWN+tuple(l+'-' for l in LEPTONS):
+        for v in ('a','Z','h'):
+            t.add(v,x,t.anti[x])
+        if x in UP+DOWN:
+            t.add('g',x,x+'~')
+    for u,d in product(UP,DOWN):
+        t.add('W+',u+'~',d)
+    for x in ('g','h'):
+        t.add(x,x,x)
+        t.add(x,x,x,x)
+    for x,y in [('W+','W-'),('Z','Z')]:
+        t.add(x,y,'h')
+        t.add(x,y,'h','h')
+    for v in ('a','Z'):
+        t.add('W+','W-',v)
+        for w in ('a','Z'):
+            t.add('W+','W-',v,w)
+    t.add('W+','W-','W+','W-')
+    t.sm=set(t.anti)
+    return t
+
+
+def production(t,flavours):
+    """Index cubic currents by their open leg and enumerate both exchange cuts."""
+    if flavours not in (4,5):
+        raise ValueError('Use four or five proton flavours')
+    quarks=('u','d','s','c','b')[:flavours]
+    beam={'g',*quarks,*(x+'~' for x in quarks)}
+    channels=defaultdict(set)
+    ends=defaultdict(set)
+    def emit(initial,final,topology,mediator=''):
+        if all(x in beam for x in initial):
+            key=(tuple(sorted(t.anti[x] for x in initial)),tuple(sorted(final)))
+            channels[key].add((topology,mediator))
+    for vertex in t.vertices:
+        for i,j in combinations(range(len(vertex)),2):
+            rest=tuple(x for k,x in enumerate(vertex) if k not in (i,j))
+            if len(rest)>1 or t.base[rest[0]] not in MASSLESS:
+                emit((vertex[i],vertex[j]),rest,'contact' if len(rest)==2 else 'resonance')
+            if len(rest)==1:
+                ends[rest[0]].add((vertex[i],vertex[j]))
+    for h,left in ends.items():
+        for a,b in product(left,ends.get(t.anti[h],())):
+            emit(a,b,'s',h)
+            # Anchor the exchanged line to the first canonical incoming particle.
+            for i,j in product(range(2),repeat=2):
+                incoming=(t.anti[a[i]],t.anti[b[j]])
+                outgoing=(a[1-i],b[1-j])
+                if incoming[0]>incoming[1]:
+                    continue
+                emit((a[i],b[j]),outgoing,'t' if outgoing[0]<=outgoing[1] else 'u',h)
+                if outgoing[0]==outgoing[1]:
+                    emit((a[i],b[j]),outgoing,'u',h)
+    return channels
+
+
+def consistent(t,decays):
+    """Strict mass inequalities admit a positive hierarchical solution iff acyclic."""
+    children=defaultdict(set)
+    for high,low in zip(ORDER[1:],ORDER):
+        children[high].add(low)
+    for p,a,b in decays:
+        children[t.base[p]].update([t.base[a],t.base[b]])
+    done,active=set(),set()
+    def visit(x):
+        if x in active:
+            return False
+        if x in done:
+            return True
+        active.add(x)
+        if not all(visit(y) for y in children.get(x,())):
+            return False
+        active.remove(x)
+        done.add(x)
+        return True
+    return all(visit(x) for x in children)
+
+
+def decay_table(t):
+    table=defaultdict(set)
+    for v in t.vertices:
+        if len(v)!=3:
+            continue
+        for i,x in enumerate(v):
+            p=t.anti[x]
+            if p in t.stable or t.base[p] in MASSLESS:
+                continue
+            if p in t.sm and t.base[p] not in ('W+','Z','h','t'):
+                continue
+            a,b=v[:i]+v[i+1:]
+            if p in t.sm and a in t.sm and b in t.sm:
+                if t.base[p] in ('h','Z') and t.base[a] in ('W+','Z'):
+                    continue
+            if consistent(t,[(p,a,b)]):
+                table[p].add((a,b))
+    return {p:sorted(v) for p,v in table.items()}
+
+
+def signature(t,final):
+    visible=[]
+    invisible=[]
+    for p in final:
+        x=t.base[p]
+        if p in t.invisible:
+            invisible.append(p)
+        elif x in ('u','d','s','c'):
+            visible.append('j')
+        elif p=='g':
+            visible.append('j')
+        elif x=='b':
+            visible.append('b')
+        elif p=='a':
+            visible.append('gamma')
+        else:
+            visible.append(p)
+    def pack(items):
+        counts=Counter(items)
+        return ' + '.join([(str(n) if n>1 else '')+x for x,n in sorted(counts.items())]
+                          +(['MET'] if invisible else []))
+    inclusive=['l'+x[-1] if x in ('e+','e-','mu+','mu-') else x for x in visible]
+    return dict(particles=list(final),invisible=invisible,flavour=pack(visible),
+                inclusive=pack(inclusive),invisible_only=not visible)
+
+
+def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000):
+    if not 0<=depth<=5 or not 2<=max_final<=5 or limit<1:
+        raise ValueError('Require depth 0..5, max_final 2..5 and a positive limit')
+    table=decay_table(t)
+    @lru_cache(None)
+    def expand(p,d,budget):
+        out={((p,),())}
+        if d and budget>=2:
+            for a,b in table.get(p,()):
+                for x,dx in expand(a,d-1,budget-1):
+                    for y,dy in expand(b,d-1,budget-len(x)):
+                        history=tuple(sorted(((p,a,b),)+dx+dy))
+                        if consistent(t,history):
+                            out.add((tuple(sorted(x+y)),history))
+                            if len(out)>limit:
+                                raise ValueError('Decay limit exceeded. Reduce depth or max_final')
+        return sorted(out)
+
+    states={}
+    histories={}
+    records=[]
+    channels=production(t,flavours)
+    def mass(x):
+        return '0' if t.base[x] in MASSLESS else 'm('+t.base[x]+')'
+
+    @lru_cache(None)
+    def reaches_bsm(p,d):
+        return p not in t.sm or (d>0 and any(reaches_bsm(x,d-1)
+                                             for pair in table.get(p,()) for x in pair))
+
+    for (incoming,primary),paths in sorted(channels.items()):
+        sm_paths=[x for x in paths if not x[1] or x[1] in t.sm]
+        bsm_primary=any(p not in t.sm for p in primary)
+        modified=len(sm_paths)!=len(paths)
+        if bsm_primary:
+            category='BSM_EXTERNAL'
+        elif modified:
+            category='SM_MODIFIED' if sm_paths else 'BSM_INDUCED'
+        else:
+            category='SM_ONLY'
+        if category=='SM_ONLY' and not include_sm and not any(reaches_bsm(x,depth) for x in primary):
+            continue
+        if primary not in histories:
+            branches=[expand(p,depth,max_final-len(primary)+1) for p in primary]
+            ids=set()
+            for parts in product(*branches):
+                final=tuple(sorted(x for leaves,_ in parts for x in leaves))
+                if len(final)>max_final:
+                    continue
+                decays=tuple(sorted(x for _,history in parts for x in history))
+                if decays and not consistent(t,decays):
+                    continue
+                ids.add((final,decays))
+                if len(ids)>limit:
+                    raise ValueError('History limit exceeded')
+            histories[primary]=sorted(ids)
+        branches=[]
+        for final,decays in histories[primary]:
+            if category=='SM_ONLY' and not include_sm and all(
+                    x in t.sm for decay in decays for x in decay):
+                continue
+            key=(final,decays)
+            if key not in states:
+                states[key]=len(states)
+            branches.append(states[key])
+        if branches:
+            threshold=('sqrt(shat) = '+mass(primary[0]) if len(primary)==1 else
+                       'sqrt(shat) >= '+mass(primary[0])+' + '+mass(primary[1]))
+            records.append(dict(initial=incoming,primary=primary,production_class=category,
+                                threshold=threshold,
+                                paths=sorted(paths),histories=branches))
+        if len(states)>limit:
+            raise ValueError('History limit exceeded')
+    results=[]
+    for final,decays in states:
+        result=signature(t,final)
+        result.update(bsm_decay=any(x not in t.sm for d in decays for x in d),
+                      decays=decays,conditions=sorted(set(
+            f'{mass(p)} > {mass(a)} + {mass(b)}' for p,a,b in decays)))
+        results.append(result)
+    labels=sorted({x['inclusive'] for x in results})
+    return dict(status='tree_candidates',flavours=flavours,depth=depth,max_final=max_final,
+                include_sm=include_sm,signatures=labels,signature_id=digest(labels),
+                production=records,histories=results)

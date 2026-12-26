@@ -42,13 +42,16 @@ def build(model, ordered=False, generators=False, tensor_format="auto"):
 
 
 def main():
+    if sys.argv[1:2] == ["collider"]:
+        from .collider_cli import main as collider_main
+        return collider_main(sys.argv[2:])
     if sys.argv[1:2] == ["amplitude"]:
         from .amplitude_cli import main as amplitude_main
         return amplitude_main(sys.argv[2:])
     if sys.argv[1:2] and sys.argv[1] in ("generate","stats","extract"):
         from .dataset import main as dataset_main
         return dataset_main(sys.argv[1:])
-    parser = argparse.ArgumentParser(description=f"QFTGen v{__version__}. Use amplitude for scalar, fermion and gauge trees, or generate, stats and extract for datasets.")
+    parser = argparse.ArgumentParser(description=f"QFTGen v{__version__}. Use collider for symbolic pp signatures, amplitude for scalar, fermion and gauge trees, or generate, stats and extract for datasets.")
     parser.add_argument("--ufo",type=Path,help="Fresh Python package directory for component UFO")
     parser.add_argument("--color",help="Pack this SU(3) gauge factor using native UFO color tensors")
     parser.add_argument("--diagonal",action="store_true",help="Allow zero tadpoles, off-diagonal masses and kinetic mixing in UFO")

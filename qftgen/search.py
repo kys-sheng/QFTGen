@@ -1,6 +1,6 @@
 """Finite spaces of gauge theories. Indexing uses no materialized search grid."""
-from itertools import product, permutations, groupby
-from math import comb, gcd, prod
+from itertools import product, groupby
+from math import comb, gcd, prod, lcm
 import random
 import sympy as s
 from .cache import digest
@@ -40,7 +40,10 @@ class Pool:
 
 class Space:
     def __init__(self,config,seed):
-        keys(config,'families mode tensor_format color limits anomalies ufo diagonal max_vertices')
+        keys(config,'families mode tensor_format color limits anomalies ufo diagonal max_vertices charge_basis')
+        self.charge_basis=config.get('charge_basis','fixed')
+        if self.charge_basis not in ('fixed','primitive'):
+            raise ValueError('Expected fixed or primitive charge_basis')
         self.config=config
         self.families=[]
         self.size=0
@@ -105,7 +108,21 @@ def normalized(g,value):
     return value or 'singlet'
 
 
-def fingerprint(spec):
+def unique_orders(columns):
+    """Permute tied columns lazily, skipping identical copies."""
+    if not columns:
+        yield ()
+        return
+    seen=set()
+    for i,c in enumerate(columns):
+        if c in seen:
+            continue
+        seen.add(c)
+        for tail in unique_orders(columns[:i]+columns[i+1:]):
+            yield (c,)+tail
+
+
+def fingerprint(spec,charge_basis='fixed'):
     """Canonical representation multiset modulo relabeling of equal factors."""
     factors=sorted(((section,g['group'],g.get('N',0),g)
                     for section in ('gauge_groups','global_symmetries')
@@ -123,12 +140,34 @@ def fingerprint(spec):
                 return values
             rows.append((typ,f.get('chirality','L'),assignments(''),
                          assignments('right_') if typ=='dirac' else None))
-    best=None
-    for perm in product(*(permutations(v) for v in groups)):
-        order=sum(perm,())
-        fields=sorted((typ,ch,tuple(l[i] for i in order),
-                       tuple(r[i] for i in order) if r is not None else ())
-                      for typ,ch,l,r in rows)
-        key=digest(fields)
-        best=key if best is None else min(best,key)
-    return digest([[g[:3] for g in factors],best])
+    if charge_basis not in ('fixed','primitive'):
+        raise ValueError('Expected fixed or primitive charge_basis')
+    # Partition equal factors by their marginal representation inventories.
+    # Only ties require a joint search over column permutations.
+    def options(group):
+        buckets={}
+        for i in group:
+            column=tuple((a[i],b[i] if b else '') for _,_,a,b in rows)
+            choices=[column]
+            if charge_basis=='primitive' and factors[i][1]=='U1':
+                charges=[s.Rational(q) for pair in column for q in pair if q]
+                scale=lcm(*(int(q.q) for q in charges))
+                unit=gcd(*(int(q*scale) for q in charges)) or 1
+                choices=[tuple(tuple(str(sign*int(s.Rational(q)*scale)//unit) if q else ''
+                                     for q in pair) for pair in column) for sign in (1,-1)]
+            def inventory(c):
+                return tuple(sorted((r[0],r[1],x) for r,x in zip(rows,c)))
+            key=min(map(inventory,choices))
+            tied=tuple(sorted({c for c in choices if inventory(c)==key}))
+            buckets.setdefault(key,[]).append(tied)
+        return [buckets[k] for k in sorted(buckets)]
+    blocks=[block for group in groups for block in options(group)]
+    def walk(i,columns):
+        if i==len(blocks):
+            yield sorted((typ,ch,tuple(col[j] for col in columns))
+                         for j,(typ,ch,_,_) in enumerate(rows))
+            return
+        for order in unique_orders(blocks[i]):
+            for selected in product(*order):
+                yield from walk(i+1,columns+selected)
+    return digest([charge_basis,[g[:3] for g in factors],min(walk(0,()))])

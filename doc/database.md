@@ -14,7 +14,7 @@ Python 3.10+ in an activated virtual environment. From the extracted folder:
     qftgen extract my.sqlite 107 my107 --ufo --diagonal
     qftgen generate configs/production.yaml --db my.sqlite --count 200000 --workers 8 --seed 12345 --resume
 
-Use a fresh extraction directory. Start a fresh database for 0.7.9. Resume databases created with earlier versions using the original version of QFTGen.
+Use a fresh extraction directory. Start a fresh database for 0.8.0. Resume databases created with earlier versions using the original version of QFTGen.
 The target is the total accepted count. A fresh database also works with
 --resume. A changed configuration, version or seed is refused for an existing
 dataset. Workers and batch size may change. One writer per database, local
@@ -58,11 +58,21 @@ user-specified spaces have been validated end to end.
   is not independent sampling or a proof of statistical uniformity.
 - The fingerprint removes names, field order, equivalent generation
   expansion, common representation aliases and permutations of identical
-  group factors. The last operation is factorial in the number of repeated
-  identical factors. It retains fermion conventions, declared symmetries
-  and charge normalization. It does not quotient by Abelian basis changes,
-  general conjugations, field redefinitions, or physical dualities. Distinct
-  keys may yield equivalent physics or the same allowed interactions.
+  group factors. It partitions equal factors by representation inventory
+  before permuting ties. Identical columns are skipped. The worst case
+  remains factorial for distinct tied columns.
+- `charge_basis: fixed` (default) retains charge normalization. With
+  `charge_basis: primitive`, the structural key also removes an independent
+  rational scale and overall sign for each U(1) charge column, including
+  both Dirac chiralities. It clears denominators and divides by the gcd.
+  Use this only when compensating gauge-coupling changes are allowed
+  and no fixed charge lattice or hypercharge convention is required.
+  Stored model inputs keep their original charges. This option changes
+  which models survive deduplication. Use a fresh database.
+- Neither setting quotients by general Abelian basis changes, field
+  rotations or physical dualities. Distinct keys may yield equivalent
+  physics. See [symbolic pp signatures](collider.md) for a separate
+  classification by possible final states.
 - anomalies: 'off' is the default. report records perturbative cubic and
   gravitational gauge trace violations, require excludes detected failures.
   The check uses symmetrized traces with anti-Hermitian generators and

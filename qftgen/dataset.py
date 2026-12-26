@@ -133,7 +133,7 @@ def generate(config,path,count,seed=12345,workers=1,resume=False,cache_dir=None,
                 seen=set()
                 for idx in range(cursor,end):
                     spec=space.at(idx)
-                    key=fingerprint(spec)
+                    key=fingerprint(spec,space.charge_basis)
                     if key in seen or db.execute('SELECT 1 FROM models WHERE fingerprint=?',(key,)).fetchone():
                         jobs.append((idx,key,None))
                     else:
@@ -215,7 +215,7 @@ def main(argv):
                 space=Space(config,a.seed)
                 print('Raw candidate count',space.size)
                 if a.unique:
-                    print('Distinct specifications',len({fingerprint(space.at(j)) for j in range(space.size)}))
+                    print('Distinct specifications',len({fingerprint(space.at(j),space.charge_basis) for j in range(space.size)}))
                 return
             if a.count is None and config.get('mode')!='exhaustive':
                 p.error('Specify --count in random mode')
