@@ -1,0 +1,17 @@
+{
+  "qftgen": "0.8.2",
+  "madgraph": "version = 3.8.1",
+  "counts": {
+    "3": {
+      "total": 1980,
+      "positive": 42,
+      "rejected": 1882
+    },
+    "4": {
+      "total": 30756,
+      "positive": 632,
+      "rejected": 29454
+    }
+  },
+  "mismatches": []
+}

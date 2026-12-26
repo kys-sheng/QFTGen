@@ -4,6 +4,7 @@ from functools import lru_cache
 from itertools import combinations, product
 from fractions import Fraction
 from .cache import digest
+from .multibody import direct, incoming_pairs, partons, tags
 
 UP = ('u','c','t')
 DOWN = ('d','s','b')
@@ -88,10 +89,7 @@ def standard_model():
 
 def production(t,flavours):
     """Index cubic currents by their open leg and enumerate both exchange cuts."""
-    if flavours not in (4,5):
-        raise ValueError('Use four or five proton flavours')
-    quarks=('u','d','s','c','b')[:flavours]
-    beam={'g',*quarks,*(x+'~' for x in quarks)}
+    beam=partons(flavours)
     channels=defaultdict(set)
     ends=defaultdict(set)
     def emit(initial,final,topology,mediator=''):
@@ -188,7 +186,11 @@ def signature(t,final):
                 inclusive=pack(inclusive),invisible_only=not visible)
 
 
-def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000):
+def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
+              max_production=2,initial=None,summary=False):
+    if max_production not in (2,3,4) or max_production>max_final:
+        raise ValueError("Require max_production 2..4 and no larger than max_final")
+    pairs=incoming_pairs(flavours,initial)
     if not 0<=depth<=5 or not 2<=max_final<=5 or limit<1:
         raise ValueError('Require depth 0..5, max_final 2..5 and a positive limit')
     table=decay_table(t)
@@ -218,28 +220,39 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000):
         return p not in t.sm or (d>0 and any(reaches_bsm(x,d-1)
                                              for pair in table.get(p,()) for x in pair))
 
-    for (incoming,primary),paths in sorted(channels.items()):
-        sm_paths=[x for x in paths if not x[1] or x[1] in t.sm]
+    def keep_sm(primary):
+        return include_sm or (len(primary)<max_final and any(reaches_bsm(x,depth) for x in primary))
+
+    def processes():
+        for (incoming,primary),paths in sorted(channels.items()):
+            if incoming in pairs:
+                yield incoming,primary,paths,{bool(h and h not in t.sm) for _,h in paths}
+        if max_production>2:
+            yield from direct(t,pairs,max_production,keep_sm)
+
+    def combine(remaining,budget,leaves=(),history=()):
+        if not remaining:
+            yield tuple(sorted(leaves)),tuple(sorted(history))
+            return
+        for final,decays in expand(remaining[0],depth,budget-len(remaining)+1):
+            if decays and not consistent(t,history+decays):
+                continue
+            yield from combine(remaining[1:],budget-len(final),leaves+final,history+decays)
+
+    counts=Counter()
+    for incoming,primary,paths,flags in processes():
         bsm_primary=any(p not in t.sm for p in primary)
-        modified=len(sm_paths)!=len(paths)
         if bsm_primary:
             category='BSM_EXTERNAL'
-        elif modified:
-            category='SM_MODIFIED' if sm_paths else 'BSM_INDUCED'
+        elif True in flags:
+            category='SM_MODIFIED' if False in flags else 'BSM_INDUCED'
         else:
             category='SM_ONLY'
-        if category=='SM_ONLY' and not include_sm and not any(reaches_bsm(x,depth) for x in primary):
+        if category=='SM_ONLY' and not keep_sm(primary):
             continue
         if primary not in histories:
-            branches=[expand(p,depth,max_final-len(primary)+1) for p in primary]
             ids=set()
-            for parts in product(*branches):
-                final=tuple(sorted(x for leaves,_ in parts for x in leaves))
-                if len(final)>max_final:
-                    continue
-                decays=tuple(sorted(x for _,history in parts for x in history))
-                if decays and not consistent(t,decays):
-                    continue
+            for final,decays in combine(primary,max_final):
                 ids.add((final,decays))
                 if len(ids)>limit:
                     raise ValueError('History limit exceeded')
@@ -254,21 +267,35 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000):
                 states[key]=len(states)
             branches.append(states[key])
         if branches:
-            threshold=('sqrt(shat) = '+mass(primary[0]) if len(primary)==1 else
-                       'sqrt(shat) >= '+mass(primary[0])+' + '+mass(primary[1]))
-            records.append(dict(initial=incoming,primary=primary,production_class=category,
-                                threshold=threshold,
-                                paths=sorted(paths),histories=branches))
+            counts[len(primary)]+=1
+            if not summary:
+                threshold=('sqrt(shat) = '+mass(primary[0]) if len(primary)==1 else
+                           'sqrt(shat) >= '+' + '.join(map(mass,primary)))
+                record=dict(initial=incoming,primary=primary,production_class=category,
+                            threshold=threshold,histories=branches)
+                if len(primary)<=2:
+                    record['paths']=sorted(paths)
+                else:
+                    record['trees']=[dict(steps=path,bsm=new,features=tags(t,incoming,primary,path))
+                                     for path,new in sorted(paths)]
+                records.append(record)
         if len(states)>limit:
             raise ValueError('History limit exceeded')
     results=[]
     for final,decays in states:
         result=signature(t,final)
-        result.update(bsm_decay=any(x not in t.sm for d in decays for x in d),
+        result.update(origin='cascade' if decays else 'direct',bsm_decay=any(x not in t.sm for d in decays for x in d),
                       decays=decays,conditions=sorted(set(
             f'{mass(p)} > {mass(a)} + {mass(b)}' for p,a,b in decays)))
         results.append(result)
     labels=sorted({x['inclusive'] for x in results})
-    return dict(status='tree_candidates',components=t.components,flavours=flavours,depth=depth,max_final=max_final,
-                include_sm=include_sm,signatures=labels,signature_id=digest(labels),
-                production=records,histories=results)
+    by_origin={key:sorted({x['inclusive'] for x in results if x['origin']==key})
+               for key in ('direct','cascade')}
+    result=dict(status='tree_candidates',components=t.components,flavours=flavours,depth=depth,max_final=max_final,
+                max_production=max_production,initial=pairs[0] if initial else None,
+                primary_counts=dict(sorted(counts.items())),primary_count=sum(counts.values()),
+                history_count=len(results),by_origin=by_origin,
+                include_sm=include_sm,signatures=labels,signature_id=digest(labels))
+    if not summary:
+        result.update(production=records,histories=results)
+    return result

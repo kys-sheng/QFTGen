@@ -17,13 +17,11 @@ def run(spec,blob,args,row_id,key=None):
     data=json.loads(zlib.decompress(blob)) if blob is not None else None
     theory=project(spec,data,invisible=args.invisible,stable=args.stable)
     result=catalogue(theory,flavours=args.flavours,depth=args.depth,max_final=args.max_final,
-                     include_sm=args.include_sm,limit=args.limit)
+                     include_sm=args.include_sm,limit=args.limit,summary=args.summary,
+                     max_production=args.max_production,initial=args.initial)
     result.update(version=__version__,model=spec.get('model'),model_id=row_id,
                   structural_id=key or fingerprint(spec),invisible=sorted(theory.invisible),
-                  stable=sorted(theory.stable),primary_count=len(result['production']),
-                  history_count=len(result['histories']))
-    if args.summary:
-        del result['production'],result['histories']
+                  stable=sorted(theory.stable))
     return result
 
 
@@ -46,6 +44,9 @@ def main(argv=None):
     mode.add_argument('--model',type=int,help='SQLite model ID')
     mode.add_argument('--all-models',action='store_true',help='Stream SQLite catalogue rows as JSONL')
     parser.add_argument('--flavours',type=int,choices=[4,5],default=5)
+    parser.add_argument('--max-production',type=int,choices=[2,3,4],default=2,
+                        help='Maximum number of primary particles before decay (default 2)')
+    parser.add_argument('--initial',nargs=2,metavar=('A','B'),help='Restrict to a parton pair, e.g. u d')
     parser.add_argument('--depth',type=int,default=2)
     parser.add_argument('--max-final',type=int,default=5)
     parser.add_argument('--limit',type=int,default=200000)

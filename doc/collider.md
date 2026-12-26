@@ -1,6 +1,6 @@
 # Symbolic proton collision signatures
 
-[Documentation](README.md) · QFTGen 0.8.1
+[Documentation](README.md) · QFTGen 0.8.2
 
 The collider command lists **tree-level candidates** for a single hard
 partonic scattering. It follows two-body decays and groups the resulting
@@ -38,13 +38,112 @@ retained. In the [Higgs portal example](../examples/sm_portal.yaml),
 A possible Higgs decay to two such particles carries the symbolic
 condition `m(h) > m(chi) + m(chi)`.
 
+## Direct three- and four-particle production
+
+Set `--max-production 3` or `--max-production 4` to include additional
+hard scattering channels. The default stays at two. Start with a
+summary, since saving every tree can take substantially more space.
+
+```bash
+qftgen collider examples/sm_portal.yaml --invisible chi --max-production 4 --depth 0 --summary
+qftgen collider examples/sm_portal.yaml --invisible chi --max-production 4 --initial u d --depth 0 -o outputs/fusion.json
+qftgen collider examples/sm_leptoquark.yaml --max-production 3 --initial u 'u~' --depth 1 --max-final 5 -o outputs/radiation.json
+```
+
+The optional `--initial` pair selects one unordered partonic initial
+state. Omit it to enumerate every pair. These options work on SQLite
+rows and batches as well. If a batch is large, start with a single
+model. Enumeration is exhaustive within the selected multiplicities,
+model assumptions and vertex content. The higher multiplicities are
+available for symbolic signatures only.
+
+### Reading a signature
+
+With `--invisible chi`, the channel $u\bar u\to g\chi\chi$ yields
+`j + MET`. With decays enabled, $u\bar u\to gh$ followed by
+$h\to\chi\chi$ also yields `j + MET` when $m_h>2m_\chi$.
+
+- `by_origin.direct` lists signatures obtained with no explicit on-shell
+  decay steps. `by_origin.cascade` lists those with at least one such step.
+  Both can contain the same label. The combined `signatures` list
+  counts it once. Each detailed history also records its `origin`.
+- Direct trees allow virtual propagators and include graphs that can
+  become resonant. A cascade is a separate factorized history subject
+  to mass inequalities. The two lists overlap physically. Do not add
+  them as separate rate contributions.
+- `primary_counts` groups retained channels by hard multiplicity.
+  One channel is one unordered initial pair and one unordered primary
+  final state. A primary SM channel may enter only because of a BSM
+  decay, so these counts can change with the decay settings.
+
+### Inspecting production trees
+
+A connected tree has a unique path between the incoming partons. The
+enumerator walks that path, attaching one outgoing branch at a cubic
+vertex or two at a quartic vertex. Each branch can itself split. Equal
+outgoing permutations and equivalent path reversals for identical beams
+are merged. The graph keys track particle species and connections,
+without separating Lorentz or colour tensors or permutations of
+identical external momenta.
+
+For three or four primary particles, `trees` replaces the shorter
+`paths` description. Each step pairs an internal line pointing towards
+the next vertex with a list of emitted branches. An empty line label
+ends the path. A nested branch such as `h(chi,chi)` is a Higgs propagator
+ending in two chi particles. The tree's `bsm` flag includes both virtual
+and external new particles.
+
+| Feature | Graph pattern |
+|---|---|
+| `ISR` | Incoming parton radiates a photon or gluon while retaining its species |
+| `FSR` | An outgoing branch ends in a particle and a radiated photon or gluon of the form p → p + radiation |
+| `VBF` | Two quark lines emit electroweak vectors entering a central interaction, leaving outgoing quarks |
+| `associated` | Both SM and new particles occur in the primary final state |
+
+These descriptive tags may overlap. They do not define gauge-invariant
+subamplitudes, experimental selection criteria or a shower history.
+
+```python
+import json
+from pathlib import Path
+data = json.loads(Path("outputs/fusion.json").read_text())
+for channel in data["production"]:
+    for tree in channel.get("trees", []):
+        if "VBF" in tree["features"]:
+            print(channel["initial"], channel["primary"], tree["steps"])
+```
+
+### Diagram-presence validation
+
+The [independent MadGraph fixture](../validation/multibody.py) uses the
+full SM with the light-quark Yukawas and explicit scalar portal vertices.
+The sample covers all 66 incoming pairs and every three- or four-body
+final state with an even positive number of chi particles. The model's
+parity and tree structure require at least two external chi particles
+for a BSM contribution without an explicit decay.
+
+| Hard multiplicity | Combinations | MadGraph selection-rule exclusions | Allowed | Mismatches |
+|---|---:|---:|---:|---:|
+| 3 | 1,980 | 1,882 | 42 | 0 |
+| 4 | 30,756 | 29,454 | 632 | 0 |
+
+Reproduce the [recorded comparison](../validation/multibody_results.json)
+using the MadGraph installation directory.
+
+```bash
+python -m validation.multibody /path/to/MG5_aMC outputs/multibody-check.json
+```
+
+This checks whether any diagram exists. It does not validate tree
+multiplicities, feature tags, cancellations or collider rates.
+
 ## Selection and output
 
 - The beam contains gluons and u, d, s, c quarks and antiquarks. The
   default `--flavours 5` also includes bottom. Use `--flavours 4` to omit
   bottom from the initial state. Beam order and final permutations
   are deduplicated.
-- Production uses one cubic vertex for a massive resonance, one quartic
+- The default production search uses one cubic vertex for a massive resonance, one quartic
   vertex, or two cubics joined through conjugate legs for a two-particle
   final state. The list stores allowed contact, s, t and u paths with
   mediator labels. These are topology labels, not counts of independent
@@ -52,8 +151,8 @@ condition `m(h) > m(chi) + m(chi)`.
 - `--depth 0` keeps production only. The default `--depth 2` allows two
   decay steps per branch. `--max-final 5` limits the total number of
   particles before classification, including each invisible particle.
-  Allowed ranges are 0 to 5 steps and 2 to 5 particles. Direct hard
-  production with three or more outgoing particles is outside this version.
+  Allowed ranges are 0 to 5 steps and 2 to 5 particles. The primary
+  limit must not exceed the final limit. Five-body final states require decays.
 - By default retain channels with BSM production, a BSM propagator or
   a BSM decay. Add `--include-sm` to retain the remaining SM channels.
   `production_class` refers only to the primary scattering. `SM_ONLY`
