@@ -1,6 +1,6 @@
 # Symbolic proton collision signatures
 
-[Documentation](README.md) · QFTGen 0.8.3
+[Documentation](README.md) · QFTGen 0.8.4
 
 The collider command lists **tree-level candidates** for a single hard
 partonic scattering. It follows two-body and optional multibody decays and groups the resulting
@@ -8,7 +8,67 @@ particles into symbolic signatures. There are no four-vectors, PDFs,
 cross sections, branching ratios, detector cuts or simulation steps.
 It works without MadGraph.
 
-## Virtual mediators in decays
+## Automatic mediator discovery
+
+Run a search without naming parents or internal particles.
+
+```bash
+qftgen collider examples/sm_leptoquark.yaml --auto-mediators --max-decay 3 --summary
+```
+
+The three-particle cap here is intentional. The five-particle setting
+exceeded the default 200,000-history limit on this example.
+
+With `--auto-mediators`, each unstable BSM particle reached in a decay
+search is eligible as a parent. The search joins projected vertices on
+conjugate legs and allows any BSM particle as an internal line. Stable
+particles can appear internally. Use `--include-sm-mediators` to allow
+SM propagators too. This can add many radiation graphs. Specify
+`--virtual-parent` to narrow the parent set or to include an SM parent.
+Use manual `--via` in a separate run if you need an explicit allowlist.
+
+The [virtual portal](../examples/sm_virtual.yaml) contains a Majorana
+singlet B, a coloured scalar S and a charged scalar R. Start with the
+following restricted searches to avoid combining every production
+channel. The optional `--primary` filter checks the exact unordered
+particle list against actual production paths, including multiplicity.
+
+```bash
+qftgen collider examples/sm_virtual.yaml --auto-mediators --primary B B \
+  --max-decay 3 --depth 1 --summary
+qftgen collider examples/sm_virtual.yaml --auto-mediators --primary R 'R~' \
+  --max-decay 4 --depth 1 --summary
+```
+
+The first query includes `6j` through virtual S exchange on both legs.
+The second includes `6j + l+ + l-` through successive B and S exchange.
+The model permits additional interactions and is not an MSSM implementation.
+
+| Option | Scope | Default |
+|---|---|---|
+| `--max-production` | Maximum hard-scattering multiplicity | 2 |
+| `--max-decay` | Maximum final particles descended from one primary, 2 to 5 | 5 |
+| `--max-final` | Maximum combined particles before grouping, 2 to 10 | 10 in automatic mode, otherwise 5 |
+| `--max-virtual` | Maximum internal lines per multibody decay across all its branches, 1 to 3 | 3 |
+| `--depth` | Decay steps on each branch, 0 to 5 | 2 |
+
+In summary output, `via` lists eligible lines and `used_mediators` lists
+those actually present in retained histories. `min_decay_vertices` maps
+each inclusive signature to the smallest total decay vertex count over
+its histories, excluding production. A direct process contributes zero.
+In full output, `virtual_trees[].diagrams` follows the order of the trees
+and records the mediator list, propagator count and all-outgoing vertex
+legs. Each vertex lists the names of compiled interaction parameters
+that can contribute. These names do not resolve complex conjugation,
+relative coefficients or cancellations. Fixed SM and gauge vertices
+without compiler parameter labels have empty lists.
+
+For database scans, start with `--summary`, a small decay budget and the
+existing `--limit`. The limit raises an error or marks a batch row
+unavailable instead of returning a truncated catalogue. A summary still
+requires enumerating the histories.
+
+## Explicit virtual mediators in decays
 
 For example, select Higgs decays through one or two W propagators in
 bottom-antibottom production.
@@ -196,7 +256,7 @@ multiplicities, feature tags, cancellations or collider rates.
 - `--depth 0` keeps production only. The default `--depth 2` allows two
   decay steps per branch. `--max-final 5` limits the total number of
   particles before classification, including each invisible particle.
-  Allowed ranges are 0 to 5 steps and 2 to 5 particles. The primary
+  Allowed ranges are 0 to 5 steps and 2 to 10 total particles. The primary
   limit must not exceed the final limit. Five-body final states require decays.
 - By default retain channels with BSM production, a BSM propagator or
   a BSM decay. Add `--include-sm` to retain the remaining SM channels.

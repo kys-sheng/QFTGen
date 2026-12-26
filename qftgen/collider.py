@@ -4,7 +4,7 @@ from functools import lru_cache
 from itertools import combinations, product
 from fractions import Fraction
 from .cache import digest
-from .virtual import conjugates, decay_trees, internal
+from .virtual import conjugates, decay_trees, internal, describe
 from .multibody import direct, incoming_pairs, partons, tags
 
 UP = ('u','c','t')
@@ -21,6 +21,7 @@ class Theory:
         self.anti,self.base,self.charge = {},{},{}
         self.components,self.mass_key = {},{}
         self.vertices = set()
+        self.parameters = defaultdict(set)
         self.sm = set()
         self.invisible = set()
         self.stable = set()
@@ -33,11 +34,13 @@ class Theory:
         self.mass_key.update({p:p,anti:p})
         self.charge.update({p:Fraction(q),anti:-Fraction(q)})
 
-    def add(self,*legs):
+    def add(self,*legs,parameter=None):
         if len(legs) not in (3,4) or sum(self.charge[x] for x in legs):
             raise ValueError(f'Invalid vertex or electric charge mismatch {legs}')
-        self.vertices.add(tuple(sorted(legs)))
-        self.vertices.add(tuple(sorted(self.anti[x] for x in legs)))
+        for vertex in (tuple(sorted(legs)),tuple(sorted(self.anti[x] for x in legs))):
+            self.vertices.add(vertex)
+            if parameter:
+                self.parameters[vertex].add(parameter)
 
     def configure(self,invisible=(),stable=()):
         for names,target in [(invisible,self.invisible),(stable,self.stable)]:
@@ -186,21 +189,44 @@ def signature(t,final):
                 inclusive=pack(inclusive),invisible_only=not visible)
 
 
-def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
-              max_production=2,initial=None,summary=False,virtual_parents=(),via=()):
+def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=200000,
+              max_production=2,initial=None,summary=False,virtual_parents=(),via=(),
+              auto_mediators=False,include_sm_mediators=False,max_decay=5,max_virtual=3,
+              primary_filter=None):
+    if max_final is None:
+        max_final=10 if auto_mediators else 5
     if max_production not in (2,3,4) or max_production>max_final:
         raise ValueError("Require max_production 2..4 and no larger than max_final")
     pairs=incoming_pairs(flavours,initial)
-    if not 0<=depth<=5 or not 2<=max_final<=5 or limit<1:
-        raise ValueError('Require depth 0..5, max_final 2..5 and a positive limit')
+    if not 0<=depth<=5 or not 2<=max_final<=10 or limit<1:
+        raise ValueError('Require depth 0..5, max_final 2..10 and a positive limit')
+    if not 2<=max_decay<=5 or not 1<=max_virtual<=3:
+        raise ValueError('Require max_decay 2..5 and max_virtual 1..3')
+    if primary_filter is not None:
+        if not 1<=len(primary_filter)<=max_production or not set(primary_filter)<=set(t.anti):
+            raise ValueError('Invalid primary particle selection')
+        primary_filter=tuple(sorted(primary_filter))
     table=decay_table(t)
-    if bool(virtual_parents)!=bool(via):
-        raise ValueError('Specify both --virtual-parent and --via')
+    if auto_mediators:
+        if via:
+            raise ValueError('Choose automatic mediators or explicit --via')
+        virtual_parents=virtual_parents or (set(t.anti)-t.sm-t.stable)
+        via=set(t.anti) if include_sm_mediators else set(t.anti)-t.sm
+    elif include_sm_mediators or bool(virtual_parents)!=bool(via):
+        raise ValueError('Specify both --virtual-parent and --via or use --auto-mediators')
+    parents=conjugates(t,virtual_parents)
+    allowed=conjugates(t,via)
     virtual={}
-    for parent in sorted(conjugates(t,virtual_parents)):
-        for leaves,trees in decay_trees(t,parent,via,max_final=max_final,limit=limit).items():
-            virtual[(parent,*leaves)]=trees
-            table.setdefault(parent,[]).append(leaves)
+    # Expand only parents reached from a selected production channel.
+    @lru_cache(None)
+    def choices(parent):
+        n=min(max_decay,max_final)
+        if parent in parents and allowed and n>=3:
+            trees_by_final=decay_trees(t,parent,allowed,max_final=n,limit=limit,max_virtual=max_virtual)
+            for leaves,trees in trees_by_final.items():
+                virtual[(parent,*leaves)]=trees
+                table.setdefault(parent,[]).append(leaves)
+        return table.get(parent,())
 
     def has_bsm(decay):
         return (any(x not in t.sm for x in decay) or
@@ -220,7 +246,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
     def expand(p,d,budget):
         out={((p,),())}
         if d and budget>=2:
-            for roots in table.get(p,()):
+            for roots in choices(p):
                 for leaves,steps in daughters(roots,d-1,budget):
                     history=tuple(sorted(((p,*roots),)+steps))
                     if consistent(t,history):
@@ -239,7 +265,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
     @lru_cache(None)
     def reaches_bsm(p,d):
         return p not in t.sm or (d>0 and any(has_bsm((p,*roots)) or any(reaches_bsm(x,d-1) for x in roots)
-                                             for roots in table.get(p,())))
+                                             for roots in choices(p)))
 
     def keep_sm(primary):
         return include_sm or (len(primary)<max_final and any(reaches_bsm(x,depth) for x in primary))
@@ -255,13 +281,15 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
         if not remaining:
             yield tuple(sorted(leaves)),tuple(sorted(history))
             return
-        for final,decays in expand(remaining[0],depth,budget-len(remaining)+1):
+        for final,decays in expand(remaining[0],depth,min(max_decay,budget-len(remaining)+1)):
             if decays and not consistent(t,history+decays):
                 continue
             yield from combine(remaining[1:],budget-len(final),leaves+final,history+decays)
 
     counts=Counter()
     for incoming,primary,paths,flags in processes():
+        if primary_filter is not None and primary!=primary_filter:
+            continue
         bsm_primary=any(p not in t.sm for p in primary)
         if bsm_primary:
             category='BSM_EXTERNAL'
@@ -302,25 +330,53 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
         if len(states)>limit:
             raise ValueError('History limit exceeded')
     results=[]
+    used=set()
+    virtual_labels=set()
+    minimum={}
+    origins={'direct':set(),'cascade':set()}
+
+    @lru_cache(None)
+    def vertices(d):
+        return min(1+sum(1 for _ in internal(tree)) for tree in virtual[d]) if d in virtual else 1
+
+    @lru_cache(None)
+    def details(d):
+        return dict(decay=d,trees=virtual[d],diagrams=[describe(t,x) for x in virtual[d]])
+
     for final,decays in states:
         result=signature(t,final)
-        if any(d in virtual for d in decays):
-            result['virtual_trees']=[dict(decay=d,trees=virtual[d]) for d in decays if d in virtual]
-        result.update(origin='cascade' if decays else 'direct',bsm_decay=any(map(has_bsm,decays)),
-                      decays=decays,conditions=sorted(set(
+        label=result['inclusive']
+        origin='cascade' if decays else 'direct'
+        origins[origin].add(label)
+        steps=sum(map(vertices,decays))
+        minimum[label]=min(steps,minimum.get(label,steps))
+        multi=[d for d in decays if d in virtual]
+        if multi:
+            used.update(multi)
+            virtual_labels.add(label)
+        if summary:
+            continue
+        if multi:
+            result['virtual_trees']=[details(d) for d in multi]
+        result.update(origin=origin,bsm_decay=any(map(has_bsm,decays)),
+                      decays=decays,min_decay_vertices=steps,conditions=sorted(set(
             f'{mass(p)} > '+ ' + '.join(map(mass,roots)) for p,*roots in decays)))
         results.append(result)
-    labels=sorted({x['inclusive'] for x in results})
-    by_origin={key:sorted({x['inclusive'] for x in results if x['origin']==key})
-               for key in ('direct','cascade')}
+    labels=sorted(minimum)
+    by_origin={key:sorted(values) for key,values in origins.items()}
     result=dict(status='tree_candidates',components=t.components,flavours=flavours,depth=depth,max_final=max_final,
                 max_production=max_production,initial=pairs[0] if initial else None,
                 primary_counts=dict(sorted(counts.items())),primary_count=sum(counts.values()),
-                history_count=len(results),by_origin=by_origin,
+                history_count=len(states),by_origin=by_origin,
                 include_sm=include_sm,signatures=labels,signature_id=digest(labels))
-    if virtual_parents:
-        result.update(virtual_parents=sorted(conjugates(t,virtual_parents)),via=sorted(conjugates(t,via)),
-                      virtual_signatures=sorted({x['inclusive'] for x in results if 'virtual_trees' in x}))
+    if primary_filter:
+        result['primary_filter']=primary_filter
+    if virtual_parents or auto_mediators:
+        result.update(virtual_parents=sorted(parents),via=sorted(allowed),
+                      auto_mediators=auto_mediators,max_virtual=max_virtual,
+                      used_mediators=sorted({x for d in used for tree in virtual[d] for x in internal(tree)}),
+                      virtual_signatures=sorted(virtual_labels),min_decay_vertices=dict(sorted(minimum.items())))
+    result["max_decay"]=max_decay
     if not summary:
         result.update(production=records,histories=results)
     return result

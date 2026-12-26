@@ -94,11 +94,11 @@ def project(spec,data=None,*,invisible=(),stable=()):
             if len(residual)<2 or (len(residual)==2 and residual[0]!=t.anti[residual[1]]):
                 raise ValueError(f'Unresolved vacuum or mass mixing in {slots}')
             if len(legs)>=3:
-                t.add(*legs)
+                t.add(*legs,parameter=term.get("parameter"))
             if len(legs)==4 and 'h' in legs:
                 triple=list(legs)
                 triple.remove('h')
-                t.add(*triple)
+                t.add(*triple,parameter=term.get("parameter"))
     if sm_yukawas!=27:
         raise ValueError('Require all three SM Yukawa matrices without flavour restrictions')
     return t

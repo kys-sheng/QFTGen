@@ -38,9 +38,13 @@ revision is a target, so check out the pinned commit for reproducibility.
   a four-body decay through a virtual bino and squark. Compare the full
   ABC-RPV UDD right-handed light and tau slepton sets. For example,
   `U D_3 D` yields `bjjl` for e and `bjjT` for tau.
-- The bino and UDD slepton pairs are conditional on the supplied parents.
-  Their signatures are combined outside the pp catalogue. This allows
-  six or eight external particles and does not check production.
+- Automatic BSM mediator discovery supplies the internal lines without
+  mediator names. For UDD slepton pairs require an actual pp production
+  channel and two four-body decays in the integrated catalogue. Compare
+  all eight-particle SM final states for the specified pair. The eight
+  distinct pair keys match the same reference set as the former
+  conditional combination. Bino pairs remain conditional on production
+  because the isolated slepton templates need not couple to partons.
 - Compare charge-blind signatures, merging e and mu into l and u,d,c,s into j.
   Keep b, t and tau (T) undecayed. Any neutrinos give a single X (MET).
   No masses, rates, thresholds, interference or detector modelling enter.

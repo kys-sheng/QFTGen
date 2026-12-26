@@ -14,7 +14,7 @@ from qftgen import Model
 from qftgen.compiler import compile_model
 from qftgen.collider_sm import project
 from qftgen.virtual import decay_trees
-from qftgen.collider import decay_table, production, signature
+from qftgen.collider import catalogue, decay_table, production, signature
 
 REV = '933e3bfb11707c7375d76dc385b1c261c8722d15'
 OPS = ('LLE', 'LQD', 'UDD')
@@ -95,16 +95,24 @@ def predict():
                 if not direct[p]:
                     raise ValueError((cat, slots, p))
                 one.update((cat, label, a) for a in direct[p])
-            for final in decay_trees(t, 'B', labels, max_final=3):
+            for final in decay_trees(t, 'B', max_final=3):
                 if set(final) <= t.sm:
                     modes['B'].add(symbols(t, final))
             if op == 'UDD':
                 for family, name in [(1, 'e'), (3, 'tau')]:
                     coupling = yuk[tuple(sorted(['B', 'R*', f'e[{family}].Rc']))]
                     u = project(spec, dict(data, operators=operators + [coupling]))
-                    for final in decay_trees(u, 'R', ['B', 'S'], max_final=4):
+                    for final in decay_trees(u, 'R', max_final=4):
                         if set(final) <= u.sm:
                             modes[name].add(symbols(u, final))
+                    # Require an actual pp production path and two four-body
+                    # decays. No intermediate-particle names are supplied.
+                    pp = catalogue(u, auto_mediators=True, primary_filter=['R', 'R~'],
+                                   max_decay=4, max_final=8, depth=1)
+                    for h in pp['histories']:
+                        final = h['particles']
+                        if len(final) == 8 and set(final) <= u.sm:
+                            two.add((cat, name, name, symbols(u, final)))
             for (_, final), paths in production(t, 5).items():
                 if len(final) != 2 or not any(kind == 's' and med in ('W+', 'W-', 'Z', 'a', 'g')
                                               for kind, med in paths):
@@ -116,8 +124,9 @@ def predict():
                     two.add((cat, *sorted((labels[p], labels[q])), canonical(a+b)))
         for name, states in modes.items():
             one.update((cat, name, a) for a in states)
-            # Conditional on the specified parent pair.
-            two.update((cat, name, name, canonical(a+b)) for a, b in product(states, repeat=2))
+            if name == 'B':
+                # Bino production remains conditional.
+                two.update((cat, name, name, canonical(a+b)) for a, b in product(states, repeat=2))
     return one, two
 
 
