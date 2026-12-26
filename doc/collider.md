@@ -1,6 +1,6 @@
 # Symbolic proton collision signatures
 
-[Documentation](README.md) · QFTGen 0.8.0
+[Documentation](README.md) · QFTGen 0.8.1
 
 The collider command lists **tree-level candidates** for a single hard
 partonic scattering. It follows two-body decays and groups the resulting
@@ -96,6 +96,74 @@ result. Named stability and invisibility choices apply to every selected
 row. Use single-row mode if these names vary. The default history limit
 is 200,000 per model. Lower the depth or multiplicity for costly models.
 
+## Electroweak multiplets
+
+The [mixed example](../examples/sm_multiplets.yaml) contains a Majorana
+triplet N, a vector-like Dirac doublet D and a real scalar triplet T.
+The discrete charges forbid mixing with SM particles. Use the first
+command to inspect component labels before choosing invisible states.
+
+```bash
+qftgen collider examples/sm_multiplets.yaml --depth 0 --summary
+qftgen collider examples/sm_multiplets.yaml --invisible N:0 --invisible D:0 --summary
+qftgen collider examples/sm_doublet_lq.yaml --depth 1 -o outputs/doublet.json
+```
+
+The `components` mapping gives the parent field, type, electric charge,
+conjugate label, colour representation and symbolic mass label. Singlets
+retain their original names. For a multiplet the suffix is the charge
+of the original component. A trailing tilde conjugates the entire label.
+
+| Label | Electric charge | Conjugate |
+|---|---:|---|
+| `N:0` | 0 | `N:0` |
+| `N:+1` | 1 | `N:-1` |
+| `D:0` | 0 | `D:0~` |
+| `D:-1~` | 1 | `D:-1` |
+| `R:+5/3~` | −5/3 | `R:+5/3` |
+
+For the [doublet leptoquark](../examples/sm_doublet_lq.yaml) the
+hypercharge is 7/6. The upper component can decay to an up quark
+and a positron. The lower component can decay to a down quark and
+a positron or to an up quark and an antineutrino. Mass inequalities
+apply to each channel separately.
+
+QFTGen diagonalizes the third weak generator using the package's
+anti-Hermitian normalization and computes $Q=T_3+Y$. It rotates the
+compiled tensors into that basis and combines terms before collapsing
+colour. Gauge interactions include adjacent weak weights connected by
+a charged current and scalar contact terms with two gauge bosons.
+Charged components of self-conjugate multiplets occur as conjugate
+pairs. Only the neutral component of a Majorana multiplet is itself
+a Majorana particle.
+
+The catalogue uses one mass label per unmixed vector-like, Majorana
+or real scalar multiplet. This prevents a fictitious on-shell W decay
+between degenerate components. Loop splittings and off-shell decays are
+absent. Complex scalar components may have independent symbolic mass
+labels. The inequalities do not enforce a particular scalar potential.
+
+### Independent topology check
+
+From the repository root with MadGraph 3.8.1 installed, pass the
+MadGraph package directory to the validation script.
+
+```bash
+python -m validation.collider /path/to/MG5_aMC outputs/graph-check.json
+```
+
+The [recorded run](../validation/collider_results.json) compares all 66
+unordered parton pairs with all 55 unordered pairs of new particle
+labels in the mixed example. MadGraph discarded 3,378 combinations
+by electric charge or fermion parity. Of the remaining 252, 61 had
+diagrams and 191 did not. QFTGen agreed in all 3,630 cases.
+
+The [fixture](../validation/collider.py) augments MadGraph's full SM
+in memory with independently listed three-point interactions needed
+for these channels, including light-quark Yukawas retained by QFTGen.
+This checks graph existence only. It does not test coupling values,
+matrix elements, a broken-phase UFO export or the decay catalogue.
+
 ## Physics assumptions
 
 The adapter identifies the three-generation SM by representations,
@@ -105,15 +173,22 @@ Yukawas, three massless neutrinos and no new vacuum expectation values.
 Light charged-fermion Yukawas are retained. The physical SM vertex list
 is fixed. BSM matter vertices come from the compiled contractions after
 selecting the neutral Higgs component and including its vacuum insertion.
-Scalar gauge vertices follow from colour and hypercharge. Colour labels
-are collapsed. Indices of each fermion species follow input order.
+Colour labels are collapsed. Indices of each fermion species follow input order.
 
-The supported extensions are weak-singlet real or complex scalars in
-colour singlet, fundamental, antifundamental or adjoint representations.
-Discrete global symmetries can restrict the interactions. Extra gauge
-factors, unresolved scalar mixing, singlet tadpoles and incomplete SM
-Yukawa sectors are rejected. This projection does not change the
-unbroken UFO exporter.
+The adapter accepts multiple real and complex scalars, vector-like
+Dirac fermions and Majorana multiplets in irreducible weak representations
+within the compiler's size limits. Supported colour assignments are
+singlets, fundamentals, antifundamentals and adjoints, subject to the
+reality conditions of each field. Additional discrete symmetries can
+restrict the couplings. The SM Higgs must be the unique doublet with
+its gauge assignments and zero discrete charges. A second such doublet
+needs a distinguishing discrete charge.
+
+Extra gauge factors, non-vector-like Dirac assignments, vacuum tadpoles,
+incomplete SM Yukawa sectors and unresolved bilinears are rejected.
+For instance, a Higgs portal that splits a complex neutral field into
+two real mass eigenstates requires a separate diagonalization. No
+broken-phase UFO or general vacuum solver is introduced by this adapter.
 
 Only t, W, Z and h are expanded among SM parents. The SM reference
 excludes closed on-shell channels such as h to two W bosons and Z to

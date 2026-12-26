@@ -17,6 +17,7 @@ MASSLESS = {'g','a',*NU}
 class Theory:
     def __init__(self):
         self.anti,self.base,self.charge = {},{},{}
+        self.components,self.mass_key = {},{}
         self.vertices = set()
         self.sm = set()
         self.invisible = set()
@@ -27,6 +28,7 @@ class Theory:
             raise ValueError(f'Invalid or repeated physical particle {p}')
         self.anti.update({p:anti,anti:p})
         self.base.update({p:p,anti:p})
+        self.mass_key.update({p:p,anti:p})
         self.charge.update({p:Fraction(q),anti:-Fraction(q)})
 
     def add(self,*legs):
@@ -124,7 +126,7 @@ def consistent(t,decays):
     for high,low in zip(ORDER[1:],ORDER):
         children[high].add(low)
     for p,a,b in decays:
-        children[t.base[p]].update([t.base[a],t.base[b]])
+        children[t.mass_key[p]].update([t.mass_key[a],t.mass_key[b]])
     done,active=set(),set()
     def visit(x):
         if x in active:
@@ -209,7 +211,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000):
     records=[]
     channels=production(t,flavours)
     def mass(x):
-        return '0' if t.base[x] in MASSLESS else 'm('+t.base[x]+')'
+        return '0' if t.base[x] in MASSLESS else 'm('+t.mass_key[x]+')'
 
     @lru_cache(None)
     def reaches_bsm(p,d):
@@ -267,6 +269,6 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000):
             f'{mass(p)} > {mass(a)} + {mass(b)}' for p,a,b in decays)))
         results.append(result)
     labels=sorted({x['inclusive'] for x in results})
-    return dict(status='tree_candidates',flavours=flavours,depth=depth,max_final=max_final,
+    return dict(status='tree_candidates',components=t.components,flavours=flavours,depth=depth,max_final=max_final,
                 include_sm=include_sm,signatures=labels,signature_id=digest(labels),
                 production=records,histories=results)

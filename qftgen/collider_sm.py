@@ -1,9 +1,8 @@
-"""Project compatible QFTGen scalar extensions onto a fixed physical SM."""
+"""Project compatible QFTGen multiplets onto a fixed physical SM."""
 from fractions import Fraction
-from math import prod
+from .electroweak import register, rotated
 from .collider import standard_model, UP, DOWN, LEPTONS, NU
 from .compiler import compile_model
-from .compact import entries
 from .search import normalized
 from .model import Model
 
@@ -29,7 +28,7 @@ def project(spec,data=None,*,invisible=(),stable=()):
     def representation(f,key):
         return normalized(m.groups[key],f.get('representations',{}).get(key))
     roles={k:[] for k in ROLES.values()}
-    scalars={}
+    extra={}
     higgs=[]
     for f in spec['fields']:
         c,w=representation(f,color),representation(f,weak)
@@ -39,14 +38,19 @@ def project(spec,data=None,*,invisible=(),stable=()):
         if f['type']=='weyl' and (c,w,y,f.get('chirality','L')) in ROLES:
             role=ROLES[c,w,y,f.get('chirality','L')]
             roles[role].extend(names)
-        elif (c,w,y,f['type'])==('singlet','fundamental',Fraction(1,2),'complex_scalar'):
+        elif not any(f.get('charges',{}).values()) and (c,w,y,f['type'])==('singlet','fundamental',Fraction(1,2),'complex_scalar'):
             higgs.extend(names)
-        elif w=='singlet' and f['type'] in ('real_scalar','complex_scalar') and c in (
+        elif f['type'] in ('real_scalar','complex_scalar','majorana','dirac') and c in (
                 'singlet','fundamental','anti','adjoint'):
             for x in names:
-                scalars[x]=(c,y,f['type'])
+                if f['type']=='dirac':
+                    l,r=m.slots[x+'.L'],m.slots[x+'.Rc']
+                    if l.blocks!=r.conjugate(x).blocks or any(
+                            (a+b)%n for a,b,n in zip(l.discrete,r.discrete,m.moduli.values())):
+                        raise ValueError(f'{x} must be vector-like')
+                extra[x]=(c,y,f['type'])
         else:
-            raise ValueError(f"Unsupported field {f['name']}. Require SM plus weak-singlet scalars")
+            raise ValueError(f"Unsupported field {f['name']}")
     if len(higgs)!=1 or any(len(v)!=3 for v in roles.values()):
         raise ValueError('Require one SM Higgs and three generations of each SM fermion')
     h=higgs[0]
@@ -60,58 +64,41 @@ def project(spec,data=None,*,invisible=(),stable=()):
                 k+='.Rc'
             components[k]={'Q':(UP[i],DOWN[i]),'L':(NU[i],LEPTONS[i]+'-'),
                            'u':(UP[i]+'~',),'d':(DOWN[i]+'~',),'e':(LEPTONS[i]+'+',)}[role]
-    for x,(c,y,kind) in scalars.items():
-        if x in ('j','MET','gamma','l') or (c!='singlet' and x in invisible):
+    components={k:{i:[(p,1)] for i,p in enumerate(names)} for k,names in components.items()}
+    weak_index=list(m.groups).index(weak)
+    bsm=set()
+    for x,info in extra.items():
+        if x in ('j','MET','gamma','l'):
             raise ValueError(f'Invalid signature assignment for {x}')
-        anti=x+'~' if kind=='complex_scalar' else x
-        t.particle(x,anti,y)
-        components[x]=(x,)
-        if anti!=x:
-            components[x+'*']=(anti,)
-        # From |D S|^2, T3=0. Seagulls include the mixed gauge terms.
-        gauge=(['g'] if c!='singlet' else [])+(['a','Z'] if y else [])
-        for i,v in enumerate(gauge):
-            t.add(v,x,anti)
-            for w in gauge[i:]:
-                t.add(v,w,x,anti)
+        slots=register(t,m,x,info,weak_index)
+        bsm.update(slots)
+        components.update(slots)
     t.configure(invisible,stable)
     for p in t.invisible-t.sm:
-        if scalars[t.base[p]][0]!='singlet':
+        if t.components[p]['color']!='singlet':
             raise ValueError('Colored particles cannot be marked invisible')
     if data is None:
         data=compile_model(m)
-    weak_index=list(m.groups).index(weak)
-    def component(k,i):
-        stride=prod(m.slots[k].dims[weak_index+1:])
-        return (i//stride)%m.slots[k].dims[weak_index]
     sm_yukawas=0
     for term in data['operators']:
         slots=term['slots']
-        new=[k for k in slots if k.rstrip('*') in scalars]
+        new=[k for k in slots if k in bsm]
         if not new:
             sm_yukawas+=term['kind']=='yukawa'
             continue
-        if term['kind']=='tadpole' or (len(new)==1 and term['kind']=='cubic'):
+        if term['kind']=='tadpole':
             raise ValueError('Unresolved singlet vacuum or Higgs mixing')
-        if term['kind']=='mass2':
-            if len(new)!=2 or components[new[0]][0]!=t.anti[components[new[1]][0]]:
-                raise ValueError('Unresolved scalar mass mixing')
-            continue
-        for indices,value in entries(m,data,term):
-            legs=[]
-            for k,i in zip(slots,indices):
-                j=component(k,i)
-                if k in (h,h+'*'):
-                    if j!=1:
-                        break
-                    legs.append('h')
-                else:
-                    legs.append(components[k][j])
-            else:
+        for legs in rotated(m,data,term,weak_index,components,h):
+            # A neutral Higgs insertion can induce a bilinear or a tadpole.
+            residual=[p for p in legs if p!='h']
+            if len(residual)<2 or (len(residual)==2 and residual[0]!=t.anti[residual[1]]):
+                raise ValueError(f'Unresolved vacuum or mass mixing in {slots}')
+            if len(legs)>=3:
                 t.add(*legs)
-                if legs.count('h')==2:
-                    legs.remove('h')
-                    t.add(*legs)
+            if len(legs)==4 and 'h' in legs:
+                triple=list(legs)
+                triple.remove('h')
+                t.add(*triple)
     if sm_yukawas!=27:
         raise ValueError('Require all three SM Yukawa matrices without flavour restrictions')
     return t

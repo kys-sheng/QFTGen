@@ -12,4 +12,4 @@ from .invariants import solve, report
 from .groups import algebra
 
 __all__ = ["VectorTrees", "VectorAmplitude", "FermionTrees", "SpinAmplitude", "ScalarTrees", "Amplitude", "Diagram", "BasisMap", "basis_change", "entries", "expanded", "Model", "solve", "report", "algebra","compile_model","latex","expand_interactions","export_ufo","reduction","reduce_coefficients"]
-__version__ = "0.8.0"
+__version__ = "0.8.1"
