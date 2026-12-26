@@ -1,0 +1,32 @@
+{
+  "abc_revision_target": "933e3bfb11707c7375d76dc385b1c261c8722d15",
+  "excluded_from_physics": [
+    "U D_3 D_3",
+    "U_3 D_3 D_3"
+  ],
+  "single_direct": {
+    "matched": 76,
+    "only_computed": [],
+    "only_table": []
+  },
+  "single_bino": {
+    "matched": 26,
+    "only_computed": [],
+    "only_table": []
+  },
+  "pair_direct": {
+    "matched": 108,
+    "only_computed": [],
+    "only_table": []
+  },
+  "pair_bino": {
+    "matched": 36,
+    "only_computed": [],
+    "only_table": []
+  },
+  "table_composition_only": {
+    "matched": 4970,
+    "only_computed": [],
+    "only_table": []
+  }
+}
