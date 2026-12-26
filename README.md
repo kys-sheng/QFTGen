@@ -1,5 +1,15 @@
 # QFTGen 0.7.9
 
+> [!IMPORTANT]
+> **Please contact me at yongsheng.koay@physics.uu.se before using QFTGen.**
+> Happy to discuss, collaborate and build further together.
+>
+> The code is experimental and has not yet been validated by a human. It was built
+> by a few LLMs via guided prompting, with prompted validation tasks that were also
+> built by LLMs.
+>
+> Shared for viewing only until further notice.
+
 QFTGen turns a YAML specification of symmetries and fields into a symbolic
 four-dimensional renormalizable Lagrangian in the unbroken phase. It includes
 two- and four-component fermion expressions, exact invariant contractions,
