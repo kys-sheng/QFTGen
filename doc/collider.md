@@ -1,12 +1,57 @@
 # Symbolic proton collision signatures
 
-[Documentation](README.md) · QFTGen 0.8.2
+[Documentation](README.md) · QFTGen 0.8.3
 
 The collider command lists **tree-level candidates** for a single hard
-partonic scattering. It follows two-body decays and groups the resulting
+partonic scattering. It follows two-body and optional multibody decays and groups the resulting
 particles into symbolic signatures. There are no four-vectors, PDFs,
 cross sections, branching ratios, detector cuts or simulation steps.
 It works without MadGraph.
+
+## Virtual mediators in decays
+
+For example, select Higgs decays through one or two W propagators in
+bottom-antibottom production.
+
+```bash
+qftgen collider examples/sm_portal.yaml --initial b 'b~' --include-sm \
+  --virtual-parent h --via W+ --depth 1 --max-final 4 --summary
+```
+
+Look at `virtual_signatures` for candidates such as `W+ + l- + MET` and
+`l+ + l- + MET`. Repeat either option to add particles. Both options
+include antiparticles. The mediator list restricts all internal lines
+of an enabled multibody decay. It does not force each listed species to
+appear. Ordinary on-shell decays are retained separately. The default
+catalogue is unchanged when both options are absent.
+
+A virtual decay consumes one depth step regardless of the number of
+propagators. The total pp final-state budget still applies. In full output,
+a history with `virtual_trees` contains one or more multibody decays.
+Each maps a parent and its external daughters to alternative rooted trees.
+A node is `[particle, children]` and an external leg has no children.
+For example, a W line in a three-body Higgs decay is not assigned an
+on-shell threshold. Only the external daughters enter the parent mass
+condition. A graph may also have a resonant interpretation. These sets
+overlap and should never be added as independent rates.
+
+For a single parent independent of production, use the Python API.
+
+```python
+from qftgen.collider import standard_model, decay_trees
+t = standard_model()
+trees = decay_trees(t, 'h', via=['Z'], max_final=4)
+print(trees[tuple(sorted(('e+', 'e-', 'mu+', 'mu-')))])
+```
+
+The function accepts a projected theory and an exact parent name.
+It enumerates trees with three to five external daughters, cubic or
+quartic vertices and at least one internal line. Branches may split
+independently. Identical label trees are merged, so this is not a
+diagram multiplicity counter. Stable external particles may propagate
+internally. The symbolic mass ordering cannot resolve every threshold
+or hadronization effect. The [ABC-RPV comparison](../validation/abc_rpv.md)
+exercises both single and sequential virtual exchanges.
 
 ## Examples
 
@@ -160,8 +205,8 @@ multiplicities, feature tags, cancellations or collider rates.
   `BSM_INDUCED` has SM external states and only BSM paths, and
   `BSM_EXTERNAL` has at least one external new particle.
 - Each production record references zero-based entries in `histories`.
-  Each history stores final particles, a multiset of decay triples
-  (parent, daughter, daughter), mass conditions and two signature
+  Each history stores final particles, a multiset of decay tuples
+  (parent followed by all external daughters), mass conditions and two signature
   resolutions. Histories that differ only by assignment of identical
   particles are merged. Conditions for different histories are alternatives.
 - `j` covers u, d, s, c and gluons. `b` includes b and anti-b.
@@ -238,8 +283,7 @@ a Majorana particle.
 
 The catalogue uses one mass label per unmixed vector-like, Majorana
 or real scalar multiplet. This prevents a fictitious on-shell W decay
-between degenerate components. Loop splittings and off-shell decays are
-absent. Complex scalar components may have independent symbolic mass
+between degenerate components. Loop splittings are absent. Complex scalar components may have independent symbolic mass
 labels. The inequalities do not enforce a particular scalar potential.
 
 ### Independent topology check
@@ -289,7 +333,7 @@ For instance, a Higgs portal that splits a complex neutral field into
 two real mass eigenstates requires a separate diagonalization. No
 broken-phase UFO or general vacuum solver is introduced by this adapter.
 
-Only t, W, Z and h are expanded among SM parents. The SM reference
+By default only t, W, Z and h are expanded among SM parents. The SM reference
 excludes closed on-shell channels such as h to two W bosons and Z to
 two W bosons. Every decay requires a strict mass inequality. The
 consistency check rejects cycles across both branches, with antiparticles

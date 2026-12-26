@@ -18,7 +18,8 @@ def run(spec,blob,args,row_id,key=None):
     theory=project(spec,data,invisible=args.invisible,stable=args.stable)
     result=catalogue(theory,flavours=args.flavours,depth=args.depth,max_final=args.max_final,
                      include_sm=args.include_sm,limit=args.limit,summary=args.summary,
-                     max_production=args.max_production,initial=args.initial)
+                     max_production=args.max_production,initial=args.initial,
+                     virtual_parents=args.virtual_parent,via=args.via)
     result.update(version=__version__,model=spec.get('model'),model_id=row_id,
                   structural_id=key or fingerprint(spec),invisible=sorted(theory.invisible),
                   stable=sorted(theory.stable))
@@ -47,6 +48,8 @@ def main(argv=None):
     parser.add_argument('--max-production',type=int,choices=[2,3,4],default=2,
                         help='Maximum number of primary particles before decay (default 2)')
     parser.add_argument('--initial',nargs=2,metavar=('A','B'),help='Restrict to a parton pair, e.g. u d')
+    parser.add_argument('--virtual-parent',action='append',default=[],help='Enable multibody decays of this parent and conjugate')
+    parser.add_argument('--via',action='append',default=[],help='Allow this virtual mediator and conjugate (repeatable)')
     parser.add_argument('--depth',type=int,default=2)
     parser.add_argument('--max-final',type=int,default=5)
     parser.add_argument('--limit',type=int,default=200000)

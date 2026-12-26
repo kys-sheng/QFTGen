@@ -4,6 +4,7 @@ from functools import lru_cache
 from itertools import combinations, product
 from fractions import Fraction
 from .cache import digest
+from .virtual import conjugates, decay_trees, internal
 from .multibody import direct, incoming_pairs, partons, tags
 
 UP = ('u','c','t')
@@ -123,8 +124,10 @@ def consistent(t,decays):
     children=defaultdict(set)
     for high,low in zip(ORDER[1:],ORDER):
         children[high].add(low)
-    for p,a,b in decays:
-        children[t.mass_key[p]].update([t.mass_key[a],t.mass_key[b]])
+    for p,*daughters in decays:
+        if t.base[p] in ('h','Z') and sum(t.base[x] in ('W+','Z') for x in daughters)>=2:
+            return False
+        children[t.mass_key[p]].update(t.mass_key[x] for x in daughters)
     done,active=set(),set()
     def visit(x):
         if x in active:
@@ -152,9 +155,6 @@ def decay_table(t):
             if p in t.sm and t.base[p] not in ('W+','Z','h','t'):
                 continue
             a,b=v[:i]+v[i+1:]
-            if p in t.sm and a in t.sm and b in t.sm:
-                if t.base[p] in ('h','Z') and t.base[a] in ('W+','Z'):
-                    continue
             if consistent(t,[(p,a,b)]):
                 table[p].add((a,b))
     return {p:sorted(v) for p,v in table.items()}
@@ -187,25 +187,46 @@ def signature(t,final):
 
 
 def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
-              max_production=2,initial=None,summary=False):
+              max_production=2,initial=None,summary=False,virtual_parents=(),via=()):
     if max_production not in (2,3,4) or max_production>max_final:
         raise ValueError("Require max_production 2..4 and no larger than max_final")
     pairs=incoming_pairs(flavours,initial)
     if not 0<=depth<=5 or not 2<=max_final<=5 or limit<1:
         raise ValueError('Require depth 0..5, max_final 2..5 and a positive limit')
     table=decay_table(t)
+    if bool(virtual_parents)!=bool(via):
+        raise ValueError('Specify both --virtual-parent and --via')
+    virtual={}
+    for parent in sorted(conjugates(t,virtual_parents)):
+        for leaves,trees in decay_trees(t,parent,via,max_final=max_final,limit=limit).items():
+            virtual[(parent,*leaves)]=trees
+            table.setdefault(parent,[]).append(leaves)
+
+    def has_bsm(decay):
+        return (any(x not in t.sm for x in decay) or
+                any(x not in t.sm for tree in virtual.get(decay,()) for x in internal(tree)))
+
+    def daughters(roots,d,budget):
+        if not roots:
+            yield (),()
+            return
+        if budget<len(roots):
+            return
+        for x,dx in expand(roots[0],d,budget-len(roots)+1):
+            for y,dy in daughters(roots[1:],d,budget-len(x)):
+                yield x+y,dx+dy
+
     @lru_cache(None)
     def expand(p,d,budget):
         out={((p,),())}
         if d and budget>=2:
-            for a,b in table.get(p,()):
-                for x,dx in expand(a,d-1,budget-1):
-                    for y,dy in expand(b,d-1,budget-len(x)):
-                        history=tuple(sorted(((p,a,b),)+dx+dy))
-                        if consistent(t,history):
-                            out.add((tuple(sorted(x+y)),history))
-                            if len(out)>limit:
-                                raise ValueError('Decay limit exceeded. Reduce depth or max_final')
+            for roots in table.get(p,()):
+                for leaves,steps in daughters(roots,d-1,budget):
+                    history=tuple(sorted(((p,*roots),)+steps))
+                    if consistent(t,history):
+                        out.add((tuple(sorted(leaves)),history))
+                        if len(out)>limit:
+                            raise ValueError('Decay limit exceeded. Reduce depth or max_final')
         return sorted(out)
 
     states={}
@@ -217,8 +238,8 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
 
     @lru_cache(None)
     def reaches_bsm(p,d):
-        return p not in t.sm or (d>0 and any(reaches_bsm(x,d-1)
-                                             for pair in table.get(p,()) for x in pair))
+        return p not in t.sm or (d>0 and any(has_bsm((p,*roots)) or any(reaches_bsm(x,d-1) for x in roots)
+                                             for roots in table.get(p,())))
 
     def keep_sm(primary):
         return include_sm or (len(primary)<max_final and any(reaches_bsm(x,depth) for x in primary))
@@ -259,8 +280,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
             histories[primary]=sorted(ids)
         branches=[]
         for final,decays in histories[primary]:
-            if category=='SM_ONLY' and not include_sm and all(
-                    x in t.sm for decay in decays for x in decay):
+            if category=='SM_ONLY' and not include_sm and not any(map(has_bsm,decays)):
                 continue
             key=(final,decays)
             if key not in states:
@@ -284,9 +304,11 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
     results=[]
     for final,decays in states:
         result=signature(t,final)
-        result.update(origin='cascade' if decays else 'direct',bsm_decay=any(x not in t.sm for d in decays for x in d),
+        if any(d in virtual for d in decays):
+            result['virtual_trees']=[dict(decay=d,trees=virtual[d]) for d in decays if d in virtual]
+        result.update(origin='cascade' if decays else 'direct',bsm_decay=any(map(has_bsm,decays)),
                       decays=decays,conditions=sorted(set(
-            f'{mass(p)} > {mass(a)} + {mass(b)}' for p,a,b in decays)))
+            f'{mass(p)} > '+ ' + '.join(map(mass,roots)) for p,*roots in decays)))
         results.append(result)
     labels=sorted({x['inclusive'] for x in results})
     by_origin={key:sorted({x['inclusive'] for x in results if x['origin']==key})
@@ -296,6 +318,9 @@ def catalogue(t,*,flavours=5,depth=2,max_final=5,include_sm=False,limit=200000,
                 primary_counts=dict(sorted(counts.items())),primary_count=sum(counts.values()),
                 history_count=len(results),by_origin=by_origin,
                 include_sm=include_sm,signatures=labels,signature_id=digest(labels))
+    if virtual_parents:
+        result.update(virtual_parents=sorted(conjugates(t,virtual_parents)),via=sorted(conjugates(t,via)),
+                      virtual_signatures=sorted({x['inclusive'] for x in results if 'virtual_trees' in x}))
     if not summary:
         result.update(production=records,histories=results)
     return result

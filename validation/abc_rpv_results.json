@@ -14,6 +14,11 @@
     "only_computed": [],
     "only_table": []
   },
+  "single_slepton_udd": {
+    "matched": 8,
+    "only_computed": [],
+    "only_table": []
+  },
   "pair_direct": {
     "matched": 108,
     "only_computed": [],
@@ -21,6 +26,11 @@
   },
   "pair_bino": {
     "matched": 36,
+    "only_computed": [],
+    "only_table": []
+  },
+  "pair_slepton_udd": {
+    "matched": 8,
     "only_computed": [],
     "only_table": []
   },

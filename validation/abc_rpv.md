@@ -32,16 +32,22 @@ revision is a target, so check out the pinned commit for reproducibility.
   these decays. Include mixed weak partners. In ABC-RPV require zero cascade
   steps for a single decay, or at least one direct chain on each leg for a
   pair. Extra invisible emissions can give a cascade the same label.
-- For a pure bino proxy join two cubic vertices across a virtual scalar
-  in the script. Combine two such decays conditional on a supplied bino pair.
-  This does not establish a production channel or add virtual decays to the CLI.
+- Use QFTGen's general `decay_trees` for a pure bino proxy with one
+  virtual scalar. For UDD also compile a right-handed charged slepton
+  proxy and its diagonal lepton-bino vertex. Select the all-SM leaves of
+  a four-body decay through a virtual bino and squark. Compare the full
+  ABC-RPV UDD right-handed light and tau slepton sets. For example,
+  `U D_3 D` yields `bjjl` for e and `bjjT` for tau.
+- The bino and UDD slepton pairs are conditional on the supplied parents.
+  Their signatures are combined outside the pp catalogue. This allows
+  six or eight external particles and does not check production.
 - Compare charge-blind signatures, merging e and mu into l and u,d,c,s into j.
   Keep b, t and tau (T) undecayed. Any neutrinos give a single X (MET).
   No masses, rates, thresholds, interference or detector modelling enter.
 - As a separate consistency check, compose all single-table signatures for
   identical parents and ABC's designated weak partners, including cascades
   and both excluded categories. The 4,970 distinct pair keys agree. This
-  checks table composition only. Longer cascades, general electroweakino
+  checks table composition only. Other cascades, general electroweakino
   mixing and relative importance of paths remain unvalidated.
 
 ## Common symbolic signatures
@@ -64,7 +70,7 @@ after constructing the physical channels.
 | `L_3 Q D_3` | `B` → `bjT`, `bjX`<br>`b` → `jT`, `jX`<br>`nu_tau` → `bj`<br>`q` → `bT`, `bX`<br>`tau_L` → `bj` | `B,B` → `bbjjTT`, `bbjjTX`, `bbjjX`<br>`b,b` → `jjTT`, `jjTX`, `jjX`<br>`nu_tau,nu_tau` → `bbjj`<br>`nu_tau,tau_L` → `bbjj`<br>`q,q` → `bbTT`, `bbTX`, `bbX`<br>`tau_L,tau_L` → `bbjj` |
 | `L_3 Q_3 D` | `B` → `bjX`, `tjT`<br>`b_L` → `jX`<br>`d` → `bX`, `tT`<br>`nu_tau` → `bj`<br>`t_L` → `jT`<br>`tau_L` → `tj` | `B,B` → `bbjjX`, `tbjjTX`, `ttjjTT`<br>`b_L,b_L` → `jjX`<br>`b_L,t_L` → `jjTX`<br>`d,d` → `bbX`, `tbTX`, `ttTT`<br>`nu_tau,nu_tau` → `bbjj`<br>`nu_tau,tau_L` → `tbjj`<br>`t_L,t_L` → `jjTT`<br>`tau_L,tau_L` → `ttjj` |
 | `L_3 Q_3 D_3` | `B` → `bbX`, `tbT`<br>`b` → `bX`, `tT`<br>`b_L` → `bX`<br>`nu_tau` → `bb`<br>`t_L` → `bT`<br>`tau_L` → `tb` | `B,B` → `bbbbX`, `tbbbTX`, `ttbbTT`<br>`b,b` → `bbX`, `tbTX`, `ttTT`<br>`b_L,b_L` → `bbX`<br>`b_L,t_L` → `bbTX`<br>`nu_tau,nu_tau` → `bbbb`<br>`nu_tau,tau_L` → `tbbb`<br>`t_L,t_L` → `bbTT`<br>`tau_L,tau_L` → `ttbb` |
-| `U D D` | `B` → `jjj`<br>`d` → `jj`<br>`u` → `jj` | `B,B` → `jjjjjj`<br>`d,d` → `jjjj`<br>`u,u` → `jjjj` |
-| `U D_3 D` | `B` → `bjj`<br>`b` → `jj`<br>`d` → `bj`<br>`u` → `bj` | `B,B` → `bbjjjj`<br>`b,b` → `jjjj`<br>`d,d` → `bbjj`<br>`u,u` → `bbjj` |
-| `U_3 D D` | `B` → `tjj`<br>`d` → `tj`<br>`t` → `jj` | `B,B` → `ttjjjj`<br>`d,d` → `ttjj`<br>`t,t` → `jjjj` |
-| `U_3 D_3 D` | `B` → `tbj`<br>`b` → `tj`<br>`d` → `tb`<br>`t` → `bj` | `B,B` → `ttbbjj`<br>`b,b` → `ttjj`<br>`d,d` → `ttbb`<br>`t,t` → `bbjj` |
+| `U D D` | `B` → `jjj`<br>`d` → `jj`<br>`e` → `jjjl`<br>`tau` → `jjjT`<br>`u` → `jj` | `B,B` → `jjjjjj`<br>`d,d` → `jjjj`<br>`e,e` → `jjjjjjll`<br>`tau,tau` → `jjjjjjTT`<br>`u,u` → `jjjj` |
+| `U D_3 D` | `B` → `bjj`<br>`b` → `jj`<br>`d` → `bj`<br>`e` → `bjjl`<br>`tau` → `bjjT`<br>`u` → `bj` | `B,B` → `bbjjjj`<br>`b,b` → `jjjj`<br>`d,d` → `bbjj`<br>`e,e` → `bbjjjjll`<br>`tau,tau` → `bbjjjjTT`<br>`u,u` → `bbjj` |
+| `U_3 D D` | `B` → `tjj`<br>`d` → `tj`<br>`e` → `tjjl`<br>`t` → `jj`<br>`tau` → `tjjT` | `B,B` → `ttjjjj`<br>`d,d` → `ttjj`<br>`e,e` → `ttjjjjll`<br>`t,t` → `jjjj`<br>`tau,tau` → `ttjjjjTT` |
+| `U_3 D_3 D` | `B` → `tbj`<br>`b` → `tj`<br>`d` → `tb`<br>`e` → `tbjl`<br>`t` → `bj`<br>`tau` → `tbjT` | `B,B` → `ttbbjj`<br>`b,b` → `ttjj`<br>`d,d` → `ttbb`<br>`e,e` → `ttbbjjll`<br>`t,t` → `bbjj`<br>`tau,tau` → `ttbbjjTT` |

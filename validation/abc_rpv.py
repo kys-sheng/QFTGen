@@ -13,6 +13,7 @@ import yaml
 from qftgen import Model
 from qftgen.compiler import compile_model
 from qftgen.collider_sm import project
+from qftgen.virtual import decay_trees
 from qftgen.collider import decay_table, production, signature
 
 REV = '933e3bfb11707c7375d76dc385b1c261c8722d15'
@@ -53,9 +54,11 @@ def template(role):
             rep['color'] = 'anti'
     fields.extend([dict(name='S', type='complex_scalar', representations=rep),
                    dict(name='B', type='majorana')])
+    if role in 'UD':
+        fields.append(dict(name='R', type='complex_scalar', representations={'hyper': '1'}))
     data = compile_model(Model(spec))
     yuk = {tuple(sorted(o['slots'])): o for o in data['operators'] if o['kind'] == 'yukawa'}
-    sm = [o for k, o in yuk.items() if not set(k).intersection({'B', 'S', 'S*'})]
+    sm = [o for k, o in yuk.items() if not set(k).intersection({'B', 'S', 'S*', 'R', 'R*'})]
     return spec, data, yuk, sm
 
 
@@ -76,13 +79,14 @@ def predict():
     one, two = set(), set()
     models = {r: template(r) for r in FIELDS}
     for cat, op, gens, slots in assignments():
-        bino = set()
+        modes = defaultdict(set)
         for index, role in enumerate(op):
             spec, data, yuk, sm = models[role]
             rest = slots[:index] + slots[index+1:]
             rpv = yuk[tuple(sorted(['S', *rest]))]
             rpc = yuk[tuple(sorted(['B', 'S*', slots[index]]))]
-            t = project(spec, dict(data, operators=sm + [rpv, rpc]))
+            operators = sm + [rpv, rpc]
+            t = project(spec, dict(data, operators=operators))
             decays = decay_table(t)
             labels = {p: names[gens[index] == 3] for p, names in LABELS[role].items()}
             direct = {}
@@ -91,12 +95,16 @@ def predict():
                 if not direct[p]:
                     raise ValueError((cat, slots, p))
                 one.update((cat, label, a) for a in direct[p])
-                # Cut a virtual scalar line between two cubic vertices. No
-                # simultaneous on-shell mass ordering for B and S is assumed.
-                for v in t.vertices:
-                    if 'B' in v and p in v and len(v) == 3:
-                        f, = [x for x in v if x not in ('B', p)]
-                        bino.update(canonical(symbols(t, (f,)) + a) for a in direct[p])
+            for final in decay_trees(t, 'B', labels, max_final=3):
+                if set(final) <= t.sm:
+                    modes['B'].add(symbols(t, final))
+            if op == 'UDD':
+                for family, name in [(1, 'e'), (3, 'tau')]:
+                    coupling = yuk[tuple(sorted(['B', 'R*', f'e[{family}].Rc']))]
+                    u = project(spec, dict(data, operators=operators + [coupling]))
+                    for final in decay_trees(u, 'R', ['B', 'S'], max_final=4):
+                        if set(final) <= u.sm:
+                            modes[name].add(symbols(u, final))
             for (_, final), paths in production(t, 5).items():
                 if len(final) != 2 or not any(kind == 's' and med in ('W+', 'W-', 'Z', 'a', 'g')
                                               for kind, med in paths):
@@ -106,9 +114,10 @@ def predict():
                 p, q = map(t.base.get, final)
                 for a, b in product(direct[p], direct[q]):
                     two.add((cat, *sorted((labels[p], labels[q])), canonical(a+b)))
-        one.update((cat, 'B', a) for a in bino)
-        # Conditional on a B pair, independent of how it was produced.
-        two.update((cat, 'B', 'B', canonical(a+b)) for a, b in product(bino, repeat=2))
+        for name, states in modes.items():
+            one.update((cat, name, a) for a in states)
+            # Conditional on the specified parent pair.
+            two.update((cat, name, name, canonical(a+b)) for a, b in product(states, repeat=2))
     return one, two
 
 
@@ -117,6 +126,15 @@ def has_direct(row, leg):
     parent = row['LSP ' + leg]
     return any(path.startswith(parent + ' -- [')
                for group in literal_eval(row['Chain ' + leg]) for path in group)
+
+
+def mode(key):
+    category, parent = key[:2]
+    if parent == 'B':
+        return 'bino'
+    if category.startswith('U') and parent in ('e', 'tau'):
+        return 'slepton_udd'
+    return 'direct'
 
 
 def reference(root):
@@ -130,7 +148,7 @@ def reference(root):
         for r in rows(1):
             c, p, a = r['Category'], r['LSP'], canonical(r['Signatures'])
             singles[c, p].add(a)
-            if c not in EXCLUDED and (r['NV_cascade'] == '0' or p == 'B'):
+            if c not in EXCLUDED and (r['NV_cascade'] == '0' or mode((c, p)) != 'direct'):
                 one.add((c, p, a))
         for r in rows(2):
             c, p, q = r['CAT'], r['LSP A'], r['LSP B']
@@ -138,7 +156,7 @@ def reference(root):
             pairs.add(key)
             if c in EXCLUDED:
                 continue
-            if p == q == 'B' or all(has_direct(r, x) for x in 'AB'):
+            if (p == q and mode(key) != 'direct') or all(has_direct(r, x) for x in 'AB'):
                 two.add(key)
     # Pure table consistency, including cascades. No QFT prediction here.
     mixed = [('l', 'nu'), ('tau_L', 'nu_tau'), ('b_L', 't_L'), ('W^+', 'W^0'), ('H^+', 'H^0')]
@@ -160,8 +178,8 @@ if __name__ == '__main__':
     one, two = predict()
     results = {'abc_revision_target': REV, 'excluded_from_physics': sorted(EXCLUDED)}
     for label, actual, expected in [('single', one, ref1), ('pair', two, ref2)]:
-        for name, is_bino in [('direct', False), ('bino', True)]:
-            results[label+'_'+name] = compare(*({k for k in s if (k[1] == 'B') == is_bino}
+        for name in ('direct', 'bino', 'slepton_udd'):
+            results[label+'_'+name] = compare(*({k for k in s if mode(k) == name}
                                                 for s in (actual, expected)))
     results['table_composition_only'] = compare(combined, pairs)
     print(json.dumps(results, indent=2))
