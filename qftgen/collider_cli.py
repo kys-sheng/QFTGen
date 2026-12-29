@@ -21,7 +21,8 @@ def run(spec,blob,args,row_id,key=None):
                      max_production=args.max_production,initial=args.initial,
                      virtual_parents=args.virtual_parent,via=args.via,
                      auto_mediators=args.auto_mediators,include_sm_mediators=args.include_sm_mediators,
-                     max_decay=args.max_decay,max_virtual=args.max_virtual,primary_filter=args.primary)
+                     max_decay=args.max_decay,max_virtual=args.max_virtual,primary_filter=args.primary,
+                     compressed=args.compressed)
     result.update(version=__version__,model=spec.get('model'),model_id=row_id,
                   structural_id=key or fingerprint(spec),invisible=sorted(theory.invisible),
                   stable=sorted(theory.stable))
@@ -63,6 +64,7 @@ def main(argv=None):
     parser.add_argument('--stable',action='append',default=[])
     parser.add_argument('--invisible',action='append',default=[])
     parser.add_argument('--include-sm',action='store_true')
+    parser.add_argument('--compressed',action='store_true',help='Merge inclusive decay states before pairing (summary only)')
     parser.add_argument('--summary',action='store_true')
     parser.add_argument('-o','--output',type=Path)
     args=parser.parse_args(argv)

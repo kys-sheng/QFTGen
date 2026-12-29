@@ -1,0 +1,40 @@
+[
+  {
+    "model": "sm_leptoquark",
+    "auto_mediators": true,
+    "options": {
+      "max_decay": 3
+    },
+    "signature_count": 1233,
+    "signature_id": "34d077bdf7043b3bfa84055848d2081b6179ae3fc40bea68cf64a1bac3de0d14",
+    "peak_branch_states": 826,
+    "exhaustive_histories": 23080,
+    "compared_to_exhaustive": true
+  },
+  {
+    "model": "sm_virtual",
+    "auto_mediators": true,
+    "options": {
+      "primary_filter": [
+        "R",
+        "R~"
+      ],
+      "depth": 1,
+      "max_decay": 4
+    },
+    "signature_count": 3240,
+    "signature_id": "7b574a82623bd2ea3467e3b9b58a8c9edc88c55ad5aee6e1cb4c4a5d5efdbfe3",
+    "peak_branch_states": 3240,
+    "exhaustive_histories": 76729,
+    "compared_to_exhaustive": true
+  },
+  {
+    "model": "sm_leptoquark",
+    "auto_mediators": true,
+    "options": {},
+    "signature_count": 39873,
+    "signature_id": "5b93843b92fb890c1ac456e190a282336bfbbe4c09d0c40a5a6f96069db7b8ca",
+    "peak_branch_states": 37110,
+    "compared_to_exhaustive": false
+  }
+]

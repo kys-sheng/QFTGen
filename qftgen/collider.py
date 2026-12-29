@@ -192,7 +192,7 @@ def signature(t,final):
 def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=200000,
               max_production=2,initial=None,summary=False,virtual_parents=(),via=(),
               auto_mediators=False,include_sm_mediators=False,max_decay=5,max_virtual=3,
-              primary_filter=None):
+              primary_filter=None,compressed=False):
     if max_final is None:
         max_final=10 if auto_mediators else 5
     if max_production not in (2,3,4) or max_production>max_final:
@@ -286,6 +286,11 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
                 continue
             yield from combine(remaining[1:],budget-len(final),leaves+final,history+decays)
 
+    if compressed:
+        from .compressed import compress
+        summary=True
+        consume,compressed_result=compress(t,ORDER,parents|set(table),choices,virtual,has_bsm,signature,
+                                           depth,max_decay,max_final,limit)
     counts=Counter()
     for incoming,primary,paths,flags in processes():
         if primary_filter is not None and primary!=primary_filter:
@@ -298,6 +303,10 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
         else:
             category='SM_ONLY'
         if category=='SM_ONLY' and not keep_sm(primary):
+            continue
+        if compressed:
+            if consume(primary,category=='SM_ONLY' and not include_sm):
+                counts[len(primary)]+=1
             continue
         if primary not in histories:
             ids=set()
@@ -377,6 +386,9 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
                       used_mediators=sorted({x for d in used for tree in virtual[d] for x in internal(tree)}),
                       virtual_signatures=sorted(virtual_labels),min_decay_vertices=dict(sorted(minimum.items())))
     result["max_decay"]=max_decay
+    if compressed:
+        result.update(compressed_result())
+        result['signature_id']=digest(result['signatures'])
     if not summary:
         result.update(production=records,histories=results)
     return result

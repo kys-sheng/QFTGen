@@ -1,12 +1,67 @@
 # Symbolic proton collision signatures
 
-[Documentation](README.md) · QFTGen 0.8.4
+[Documentation](README.md) · QFTGen 0.8.5
 
 The collider command lists **tree-level candidates** for a single hard
 partonic scattering. It follows two-body and optional multibody decays and groups the resulting
 particles into symbolic signatures. There are no four-vectors, PDFs,
 cross sections, branching ratios, detector cuts or simulation steps.
 It works without MadGraph.
+
+## Compressed symbolic scans
+
+Use `--compressed` to group equivalent branches before combining the
+decays of produced particles. This mode implies summary output. For
+example, run the full five-daughter leptoquark scan with
+
+```bash
+qftgen collider examples/sm_leptoquark.yaml --auto-mediators --compressed -o signatures.json
+```
+
+For a database, choose a new output file. The SQLite input is read-only.
+
+```bash
+qftgen collider models.sqlite --all-models --auto-mediators --compressed -o signatures.jsonl
+```
+
+In Python, pass `compressed=True` to `catalogue`. Ordinary `--summary`
+still enumerates histories and gives their exact count. In compressed
+mode `history_count` is null. Use `signature_count` for the number of
+distinct inclusive labels. Omit both switches to inspect individual
+decays, mass conditions, diagrams and interaction parameters.
+
+Compression keeps charge-sensitive inclusive tokens, the number of
+invisible particles, the direct or cascade origin, BSM involvement and
+the mass ordering relevant to other decay branches. For example, two
+neutrinos still consume two slots before being displayed as one MET
+label. A branch requiring A heavier than B cannot be paired with one
+requiring B heavier than A. The code checks for cycles before discarding
+the ordering at the last production leg.
+
+The minimum decay vertex count and the union of possible mediators
+are separate aggregates. A reported mediator need not occur in a
+shortest chain. Virtual trees are still enumerated per parent. The
+`--limit` guard applies to virtual trees, individual compressed state
+tables and the final signature set. `peak_branch_states` measures the
+largest individual state table, not total memory or the number of
+histories. An exceeded limit fails the scan or marks the database row
+unavailable.
+
+### Reproducible checks
+
+Run `python -m validation.compression` from the repository root.
+The [recorded results](../validation/compression_results.json) compare
+all shared summary fields except history count.
+
+| Model and settings | Exhaustive histories | Inclusive signatures | Largest compressed table |
+|---|---:|---:|---:|
+| Leptoquark, 3 daughters | 23,080 | 1,233 | 826 |
+| Virtual portal, R pair, depth 1, 4 daughters | 76,729 | 3,240 | 3,240 |
+| Leptoquark, 5 daughters | Exceeded default limit | 39,873 | 37,110 |
+
+The last row is a stress test. The exhaustive run did not complete
+under the default limit. These counts describe symbolic tree candidates
+and include partially decayed states.
 
 ## Automatic mediator discovery
 
@@ -65,8 +120,8 @@ without compiler parameter labels have empty lists.
 
 For database scans, start with `--summary`, a small decay budget and the
 existing `--limit`. The limit raises an error or marks a batch row
-unavailable instead of returning a truncated catalogue. A summary still
-requires enumerating the histories.
+unavailable instead of returning a truncated catalogue. Ordinary `--summary` still
+requires enumerating the histories. Use `--compressed` for larger scans.
 
 ## Explicit virtual mediators in decays
 
