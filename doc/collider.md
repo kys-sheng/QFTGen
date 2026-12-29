@@ -1,12 +1,105 @@
-# Symbolic proton collision signatures
+# Symbolic collision signatures
 
-[Documentation](README.md) · QFTGen 0.8.5
+[Documentation](README.md) · QFTGen 0.8.6
 
 The collider command lists **tree-level candidates** for a single hard
-partonic scattering. It follows two-body and optional multibody decays and groups the resulting
+two-particle scattering. It follows two-body and optional multibody decays and groups the resulting
 particles into symbolic signatures. There are no four-vectors, PDFs,
 cross sections, branching ratios, detector cuts or simulation steps.
 It works without MadGraph.
+
+## Initial states
+
+The default is still a pair of protons. For other collisions use physical
+particle names from the projected model. These examples keep decay expansion
+off to isolate the hard scattering.
+
+```bash
+qftgen collider examples/sm_portal.yaml --initial e- e+ --include-sm --depth 0 --summary
+qftgen collider examples/sm_portal.yaml --initial a a --include-sm --depth 0 --summary
+qftgen collider examples/sm_portal.yaml --initial chi chi --depth 0 --summary
+qftgen collider examples/sm_portal.yaml --beam-a e- --beam-b @p --include-sm --depth 0 --summary
+qftgen collider examples/sm_portal.yaml --beam-a e- mu- --beam-b e+ mu+ --include-sm --depth 0 --summary
+```
+
+- `--initial A B` selects exactly two incoming particles. Use `a` for a
+  photon, `ve` for an electron neutrino, `ve~` for its antiparticle,
+  `W+` or `W-` for charged vectors, and explicit component names for
+  multiplets. An initial BSM particle counts as an external BSM leg even
+  if the entire final state is SM.
+- Alternatively, give both `--beam-a` and `--beam-b`. Each takes one or
+  more names. `@p` expands to the selected proton constituents. The
+  Cartesian product of the two pools is deduplicated under exchange of
+  the two incoming particles. A mixed lepton pool also includes mixed
+  flavours. Run separate exact pairs to exclude them.
+- Use `--include-sm` to retain pure SM channels. Use `--primary` to select
+  the outgoing particles before decays. A custom beam does not change
+  the SM projection requirements. There is no beam energy, polarization,
+  direction, parton luminosity, PDF or beam spectrum in the calculation.
+- The Python equivalents are `catalogue(t, initial=['a','a'])` and
+  `catalogue(t, beam_a=['e-'], beam_b=['@p'])`. The output retains the
+  expanded pools and the selected incoming pairs, including pairs with
+  no retained channels. Full production records give separate symbolic
+  input and output thresholds. Single-particle production is checked
+  against the same symbolic mass ordering used for decays.
+
+### Beam validation
+
+The [MadGraph comparison](../validation/beams_results.json) checks for
+tree diagrams in the Higgs portal with a matched interaction fixture.
+It covers all 496 unordered two-body finals for each of nine incoming
+pairs, including same-sign electrons, electron-quark scattering,
+photons, W bosons and BSM annihilation. All 4,464 presence or absence
+checks agreed. This tests graph existence only. Reproduce with
+
+```bash
+python -m validation.beams /path/to/MG5_aMC beams_results.json
+```
+
+## Looking up the fields and parameters behind a signature
+
+Use `--mechanisms` for a full catalogue with a signature index. For
+large models, narrow the incoming state, primary particles and depth
+first. This option needs individual histories and cannot be combined
+with `--summary` or `--compressed`.
+
+```bash
+qftgen collider examples/sm_virtual.yaml --initial d 'd~' --primary B B \
+  --auto-mediators --max-decay 3 --depth 1 --mechanisms -o trace.json
+```
+
+```python
+import json
+from pathlib import Path
+data = json.loads(Path('trace.json').read_text())
+entry = data['signature_index']['6j']
+print(entry['bsm_fields'], entry['parameter_union'])
+i, j = entry['links'][0]
+production = data['production'][i]
+history = data['histories'][j]
+print(production['bsm_produced'], history['bsm_decaying'], history['bsm_final'])
+for path in production['mechanisms']:
+    print(path['topology'], [data['vertex_index'][k] for k in path['vertices']])
+for step in history['mechanisms']:
+    for path in step['alternatives']:
+        print(step['parent'], [data['vertex_index'][k] for k in path['vertices']])
+```
+
+The example has B pair production through S exchange. Links use zero-based
+production and history indices. Each production path and each alternative
+decay diagram carries a list of vertex IDs, including repeated vertices.
+All vertex legs point outwards. Component names retain charge and
+conjugation. `bsm_fields` groups them by the projected field name.
+Unexpanded BSM legs are tracked separately from stable and invisible legs.
+
+`parameter_union` collects possible compiled parameter labels over all
+these paths. Its members need not all be nonzero together. In particular,
+a vertex may have several independent contributions. `unlabelled_vertices`
+lists vertex IDs without compiler labels, including fixed SM and gauge
+interactions. An empty parameter list does not imply a coupling-free
+vertex. This index does not infer a minimal independent parameter set,
+complex conjugation, exact coupling powers, widths or cancellations.
+Mass conditions remain in the production and history records.
 
 ## Compressed symbolic scans
 
@@ -210,8 +303,8 @@ qftgen collider examples/sm_portal.yaml --invisible chi --max-production 4 --ini
 qftgen collider examples/sm_leptoquark.yaml --max-production 3 --initial u 'u~' --depth 1 --max-final 5 -o outputs/radiation.json
 ```
 
-The optional `--initial` pair selects one unordered partonic initial
-state. Omit it to enumerate every pair. These options work on SQLite
+The optional `--initial` pair selects one unordered initial
+state. Omit it to enumerate the selected beam pools. These options work on SQLite
 rows and batches as well. If a batch is large, start with a single
 model. Enumeration is exhaustive within the selected multiplicities,
 model assumptions and vertex content. The higher multiplicities are
@@ -238,7 +331,7 @@ $h\to\chi\chi$ also yields `j + MET` when $m_h>2m_\chi$.
 
 ### Inspecting production trees
 
-A connected tree has a unique path between the incoming partons. The
+A connected tree has a unique path between the incoming particles. The
 enumerator walks that path, attaching one outgoing branch at a cubic
 vertex or two at a quartic vertex. Each branch can itself split. Equal
 outgoing permutations and equivalent path reversals for identical beams
@@ -299,7 +392,7 @@ multiplicities, feature tags, cancellations or collider rates.
 
 ## Selection and output
 
-- The beam contains gluons and u, d, s, c quarks and antiquarks. The
+- The default proton beam contains gluons and u, d, s, c quarks and antiquarks. The
   default `--flavours 5` also includes bottom. Use `--flavours 4` to omit
   bottom from the initial state. Beam order and final permutations
   are deduplicated.

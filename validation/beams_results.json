@@ -1,0 +1,52 @@
+{
+  "qftgen": "0.8.6",
+  "madgraph": "version = 3.8.1",
+  "counts": {
+    "e- e+": {
+      "total": 496,
+      "positive": 20,
+      "rejected": 444
+    },
+    "mu- mu+": {
+      "total": 496,
+      "positive": 20,
+      "rejected": 444
+    },
+    "e- u": {
+      "total": 496,
+      "positive": 4,
+      "rejected": 478
+    },
+    "e- ve~": {
+      "total": 496,
+      "positive": 15,
+      "rejected": 473
+    },
+    "e- e-": {
+      "total": 496,
+      "positive": 1,
+      "rejected": 490
+    },
+    "a a": {
+      "total": 496,
+      "positive": 10,
+      "rejected": 444
+    },
+    "W+ W-": {
+      "total": 496,
+      "positive": 32,
+      "rejected": 444
+    },
+    "chi chi": {
+      "total": 496,
+      "positive": 13,
+      "rejected": 444
+    },
+    "chi e-": {
+      "total": 496,
+      "positive": 1,
+      "rejected": 478
+    }
+  },
+  "mismatches": []
+}

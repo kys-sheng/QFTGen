@@ -1,4 +1,4 @@
-"""Enumerate symbolic pp signatures without phase-space sampling."""
+"""Enumerate symbolic two-beam signatures without phase-space sampling."""
 import argparse
 from contextlib import closing
 import json
@@ -22,7 +22,8 @@ def run(spec,blob,args,row_id,key=None):
                      virtual_parents=args.virtual_parent,via=args.via,
                      auto_mediators=args.auto_mediators,include_sm_mediators=args.include_sm_mediators,
                      max_decay=args.max_decay,max_virtual=args.max_virtual,primary_filter=args.primary,
-                     compressed=args.compressed)
+                     compressed=args.compressed,beam_a=args.beam_a,beam_b=args.beam_b,
+                     mechanisms=args.mechanisms)
     result.update(version=__version__,model=spec.get('model'),model_id=row_id,
                   structural_id=key or fingerprint(spec),invisible=sorted(theory.invisible),
                   stable=sorted(theory.stable))
@@ -50,7 +51,9 @@ def main(argv=None):
     parser.add_argument('--flavours',type=int,choices=[4,5],default=5)
     parser.add_argument('--max-production',type=int,choices=[2,3,4],default=2,
                         help='Maximum number of primary particles before decay (default 2)')
-    parser.add_argument('--initial',nargs=2,metavar=('A','B'),help='Restrict to a parton pair, e.g. u d')
+    parser.add_argument('--initial',nargs=2,metavar=('A','B'),help='Exact physical incoming pair, e.g. e- e+')
+    parser.add_argument('--beam-a',nargs='+',help='First beam particle pool, @p for proton constituents')
+    parser.add_argument('--beam-b',nargs='+',help='Second beam particle pool, @p for proton constituents')
     parser.add_argument('--virtual-parent',action='append',default=[],help='Enable multibody decays of this parent and conjugate')
     parser.add_argument('--via',action='append',default=[],help='Allow this virtual mediator and conjugate (repeatable)')
     parser.add_argument('--auto-mediators',action='store_true',help='Discover virtual BSM lines from vertices')
@@ -64,6 +67,7 @@ def main(argv=None):
     parser.add_argument('--stable',action='append',default=[])
     parser.add_argument('--invisible',action='append',default=[])
     parser.add_argument('--include-sm',action='store_true')
+    parser.add_argument('--mechanisms',action='store_true',help='Index signatures by production and decay vertices (full output)')
     parser.add_argument('--compressed',action='store_true',help='Merge inclusive decay states before pairing (summary only)')
     parser.add_argument('--summary',action='store_true')
     parser.add_argument('-o','--output',type=Path)

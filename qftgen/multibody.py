@@ -12,13 +12,48 @@ def partons(flavours):
     return {'g',*quarks,*(x+'~' for x in quarks)}
 
 
-def incoming_pairs(flavours,initial):
-    beam=partons(flavours)
+def incoming_pairs(flavours, initial):
+    """Legacy proton-only helper."""
+    beam = partons(flavours)
     if initial is None:
-        return list(combinations_with_replacement(sorted(beam),2))
-    if len(initial)!=2 or not set(initial)<=beam:
+        return list(combinations_with_replacement(sorted(beam), 2))
+    if len(initial) != 2 or not set(initial) <= beam:
         raise ValueError('Expected two partons from '+', '.join(sorted(beam)))
     return [tuple(sorted(initial))]
+
+
+def beam_selection(t, flavours, initial=None, beam_a=None, beam_b=None):
+    """Expand two independent physical beam pools into unordered incoming pairs."""
+    proton = partons(flavours)
+    if initial is not None:
+        if beam_a is not None or beam_b is not None:
+            raise ValueError('Choose --initial or two beam pools')
+        if isinstance(initial, str) or len(initial) != 2:
+            raise ValueError('Expected exactly two initial particles')
+        beam_a, beam_b = [initial[0]], [initial[1]]
+    elif beam_a is None and beam_b is None:
+        return sorted(proton), sorted(proton), incoming_pairs(flavours, None)
+    elif beam_a is None or beam_b is None:
+        raise ValueError('Specify both --beam-a and --beam-b')
+
+    def expand(pool):
+        names = set()
+        for x in ([pool] if isinstance(pool, str) else pool):
+            if x == '@p' and initial is None:
+                names.update(proton)
+            elif x not in t.anti:
+                raise ValueError(f'Unknown incoming particle {x}. Use physical component names')
+            elif flavours == 4 and x in ('b', 'b~'):
+                raise ValueError('Use --flavours 5 for incoming bottom')
+            else:
+                names.add(x)
+        if not names:
+            raise ValueError('Empty beam pool')
+        return sorted(names)
+
+    left, right = expand(beam_a), expand(beam_b)
+    pairs = sorted({tuple(sorted(pair)) for pair in product(left, right)})
+    return left, right, pairs
 
 
 def tags(t,initial,primary,path):
@@ -116,7 +151,7 @@ def direct(t,pairs,maximum,keep_sm):
     for n in range(3,maximum+1):
         for a,b in pairs:
             paths=defaultdict(set)
-            for final,path,bsm in walk(a,b,n,(),(),False):
+            for final,path,bsm in walk(a,b,n,(),(),a not in t.sm or b not in t.sm):
                 # Keep SM alternatives for final states with virtual new exchange.
                 if a==b and path>reverse(path):
                     continue

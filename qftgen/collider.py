@@ -1,11 +1,11 @@
-"""Structural pp signatures from physical vertices. All vertex legs point out."""
+"""Structural two-beam signatures from physical vertices. All vertex legs point out."""
 from collections import defaultdict, Counter
 from functools import lru_cache
 from itertools import combinations, product
 from fractions import Fraction
 from .cache import digest
 from .virtual import conjugates, decay_trees, internal, describe
-from .multibody import direct, incoming_pairs, partons, tags
+from .multibody import direct, beam_selection, partons, tags
 
 UP = ('u','c','t')
 DOWN = ('d','s','b')
@@ -91,15 +91,22 @@ def standard_model():
     return t
 
 
-def production(t,flavours):
+def production(t,flavours=5,*,pairs=None):
     """Index cubic currents by their open leg and enumerate both exchange cuts."""
-    beam=partons(flavours)
+    beam=partons(flavours) if pairs is None else None
+    selected=None if pairs is None else {tuple(sorted(pair)) for pair in pairs}
     channels=defaultdict(set)
     ends=defaultdict(set)
     def emit(initial,final,topology,mediator=''):
-        if all(x in beam for x in initial):
-            key=(tuple(sorted(t.anti[x] for x in initial)),tuple(sorted(final)))
-            channels[key].add((topology,mediator))
+        incoming=tuple(sorted(t.anti[x] for x in initial))
+        if selected is None:
+            if not set(incoming)<=beam:
+                return
+        elif incoming not in selected:
+            return
+        if len(final)==1 and not consistent(t,[(final[0],*incoming)]):
+            return
+        channels[incoming,tuple(sorted(final))].add((topology,mediator))
     for vertex in t.vertices:
         for i,j in combinations(range(len(vertex)),2):
             rest=tuple(x for k,x in enumerate(vertex) if k not in (i,j))
@@ -192,12 +199,14 @@ def signature(t,final):
 def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=200000,
               max_production=2,initial=None,summary=False,virtual_parents=(),via=(),
               auto_mediators=False,include_sm_mediators=False,max_decay=5,max_virtual=3,
-              primary_filter=None,compressed=False):
+              primary_filter=None,compressed=False,beam_a=None,beam_b=None,mechanisms=False):
+    if mechanisms and (summary or compressed):
+        raise ValueError('--mechanisms requires full output. Omit --summary and --compressed')
     if max_final is None:
         max_final=10 if auto_mediators else 5
     if max_production not in (2,3,4) or max_production>max_final:
         raise ValueError("Require max_production 2..4 and no larger than max_final")
-    pairs=incoming_pairs(flavours,initial)
+    left,right,pairs=beam_selection(t,flavours,initial,beam_a,beam_b)
     if not 0<=depth<=5 or not 2<=max_final<=10 or limit<1:
         raise ValueError('Require depth 0..5, max_final 2..10 and a positive limit')
     if not 2<=max_decay<=5 or not 1<=max_virtual<=3:
@@ -258,7 +267,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
     states={}
     histories={}
     records=[]
-    channels=production(t,flavours)
+    channels=production(t,flavours,pairs=pairs)
     def mass(x):
         return '0' if t.base[x] in MASSLESS else 'm('+t.mass_key[x]+')'
 
@@ -272,8 +281,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
 
     def processes():
         for (incoming,primary),paths in sorted(channels.items()):
-            if incoming in pairs:
-                yield incoming,primary,paths,{bool(h and h not in t.sm) for _,h in paths}
+            yield incoming,primary,paths,{bool(h and h not in t.sm) for _,h in paths}
         if max_production>2:
             yield from direct(t,pairs,max_production,keep_sm)
 
@@ -295,7 +303,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
     for incoming,primary,paths,flags in processes():
         if primary_filter is not None and primary!=primary_filter:
             continue
-        bsm_primary=any(p not in t.sm for p in primary)
+        bsm_primary=any(p not in t.sm for p in incoming+primary)
         if bsm_primary:
             category='BSM_EXTERNAL'
         elif True in flags:
@@ -329,6 +337,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
                 threshold=('sqrt(shat) = '+mass(primary[0]) if len(primary)==1 else
                            'sqrt(shat) >= '+' + '.join(map(mass,primary)))
                 record=dict(initial=incoming,primary=primary,production_class=category,
+                            incoming_threshold='sqrt(shat) >= '+' + '.join(map(mass,incoming)),
                             threshold=threshold,histories=branches)
                 if len(primary)<=2:
                     record['paths']=sorted(paths)
@@ -378,6 +387,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
                 primary_counts=dict(sorted(counts.items())),primary_count=sum(counts.values()),
                 history_count=len(states),by_origin=by_origin,
                 include_sm=include_sm,signatures=labels,signature_id=digest(labels))
+    result.update(beam_a=left,beam_b=right,incoming_pairs=pairs)
     if primary_filter:
         result['primary_filter']=primary_filter
     if virtual_parents or auto_mediators:
@@ -391,4 +401,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
         result['signature_id']=digest(result['signatures'])
     if not summary:
         result.update(production=records,histories=results)
+        if mechanisms:
+            from .mechanisms import index
+            result.update(index(t,result))
     return result
