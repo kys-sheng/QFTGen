@@ -23,7 +23,7 @@ def run(spec,blob,args,row_id,key=None):
                      auto_mediators=args.auto_mediators,include_sm_mediators=args.include_sm_mediators,
                      max_decay=args.max_decay,max_virtual=args.max_virtual,primary_filter=args.primary,
                      compressed=args.compressed,beam_a=args.beam_a,beam_b=args.beam_b,
-                     mechanisms=args.mechanisms)
+                     mechanisms=args.mechanisms,dependencies=args.dependencies)
     result.update(version=__version__,model=spec.get('model'),model_id=row_id,
                   structural_id=key or fingerprint(spec),invisible=sorted(theory.invisible),
                   stable=sorted(theory.stable))
@@ -67,6 +67,7 @@ def main(argv=None):
     parser.add_argument('--stable',action='append',default=[])
     parser.add_argument('--invisible',action='append',default=[])
     parser.add_argument('--include-sm',action='store_true')
+    parser.add_argument('--dependencies',action='store_true',help='Track structural coupling products and mass labels per signature')
     parser.add_argument('--mechanisms',action='store_true',help='Index signatures by production and decay vertices (full output)')
     parser.add_argument('--compressed',action='store_true',help='Merge inclusive decay states before pairing (summary only)')
     parser.add_argument('--summary',action='store_true')

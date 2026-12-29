@@ -3,6 +3,7 @@ from collections import Counter
 from functools import lru_cache
 
 from .virtual import internal
+from .dependencies import UNIT
 
 
 def mass_relations(t, order, active):
@@ -42,7 +43,7 @@ def mass_relations(t, order, active):
     return base, join, edges
 
 
-def compress(t, order, parents, choices, virtual, has_bsm, signature, depth, max_decay, max_final, limit):
+def compress(t, order, parents, choices, virtual, has_bsm, signature, depth, max_decay, max_final, limit, deps=None):
     """Return a consumer for one production state and the accumulated summary.
 
     A key keeps one inclusive token per external particle, including one
@@ -55,11 +56,14 @@ def compress(t, order, parents, choices, virtual, has_bsm, signature, depth, max
     minimum, used, virtual_labels = {}, set(), set()
     peaks = [0]
 
-    def put(out, key, cost, via):
+    def put(out, key, cost, via, terms):
         old = out.get(key)
         if old is not None:
             cost, via = min(cost, old[0]), via | old[1]
-        out[key] = cost, via
+            if deps:
+                terms = terms | old[2]
+                deps.check(len(terms))
+        out[key] = cost, via, terms
         if len(out) > limit:
             raise ValueError('Compressed branch limit exceeded')
         peaks[0] = max(peaks[0], len(out))
@@ -69,11 +73,11 @@ def compress(t, order, parents, choices, virtual, has_bsm, signature, depth, max
         for index, p in enumerate(roots):
             following = {}
             available = budget - (len(roots)-index-1)
-            for (tokens, constraints, bsm, decayed), (cost, via) in states.items():
+            for (tokens, constraints, bsm, decayed), (cost, via, before) in states.items():
                 room = min(cap, available-len(tokens))
                 if room < 1:
                     continue
-                for (other, graph, new, split), (extra, mediators) in expand(p, d, room).items():
+                for (other, graph, new, split), (extra, mediators, after) in expand(p, d, room).items():
                     merged = join(constraints, graph)
                     if merged is None:
                         continue
@@ -82,14 +86,15 @@ def compress(t, order, parents, choices, virtual, has_bsm, signature, depth, max
                         # can depend on their particular mass ordering.
                         merged = base
                     key = (tuple(sorted(tokens+other)), merged, bsm or new, decayed or split)
-                    put(following, key, cost+extra, via | mediators)
+                    put(following, key, cost+extra, via | mediators,
+                        deps.multiply(before, after) if deps else UNIT)
             states = following
         return states
 
     @lru_cache(None)
     def expand(p, d, budget):
         token = '' if p in t.invisible else signature(t, (p,))['inclusive']
-        out = {((token,), base, False, False): (0, empty)}
+        out = {((token,), base, False, False): (0, empty, UNIT)}
         if d and budget >= 2:
             for roots in choices(p):
                 if len(roots) > budget:
@@ -102,16 +107,17 @@ def compress(t, order, parents, choices, virtual, has_bsm, signature, depth, max
                 graph = edges(p, roots)
                 if graph is None:
                     continue
-                seed = {((), graph, has_bsm(decay), True): (cost, via)}
-                for key, (steps, used_here) in combine(roots, d-1, budget, seed, budget).items():
-                    put(out, key, steps, used_here)
+                seed = {((), graph, has_bsm(decay), True): (cost, via, deps.decay(decay, trees) if deps else UNIT)}
+                for key, (steps, used_here, terms) in combine(roots, d-1, budget, seed, budget).items():
+                    put(out, key, steps, used_here, terms)
         return out
 
     @lru_cache(None)
     def consume(primary, require_bsm):
-        seed = {((), base, False, False): (0, empty)}
+        seed = {((), base, False, False): (0, empty, UNIT)}
         retained = False
-        for (tokens, _, bsm, decayed), (cost, via) in combine(
+        groups = {}
+        for (tokens, _, bsm, decayed), (cost, via, terms) in combine(
                 primary, depth, max_final, seed, max_decay, production=True).items():
             if require_bsm and not bsm:
                 continue
@@ -120,6 +126,9 @@ def compress(t, order, parents, choices, virtual, has_bsm, signature, depth, max
             met = counts.pop('', 0)
             parts = [(str(n) if n > 1 else '') + x for x, n in sorted(counts.items())]
             label = ' + '.join(parts + (['MET'] if met else []))
+            if deps:
+                groups.setdefault(label, set()).update(terms)
+                deps.check(len(groups[label]))
             origins['cascade' if decayed else 'direct'].add(label)
             minimum[label] = min(cost, minimum.get(label, cost))
             if via:
@@ -127,7 +136,7 @@ def compress(t, order, parents, choices, virtual, has_bsm, signature, depth, max
                 virtual_labels.add(label)
             if len(minimum) > limit:
                 raise ValueError('Compressed signature limit exceeded')
-        return retained
+        return retained, groups
 
     def summary():
         return dict(compressed=True, history_count=None, signature_count=len(minimum),

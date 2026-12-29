@@ -22,6 +22,7 @@ class Theory:
         self.components,self.mass_key = {},{}
         self.vertices = set()
         self.parameters = defaultdict(set)
+        self.factors = defaultdict(set)
         self.sm = set()
         self.invisible = set()
         self.stable = set()
@@ -34,13 +35,21 @@ class Theory:
         self.mass_key.update({p:p,anti:p})
         self.charge.update({p:Fraction(q),anti:-Fraction(q)})
 
-    def add(self,*legs,parameter=None):
+    def add(self,*legs,parameter=None,factors=(),complex_parameter=False):
         if len(legs) not in (3,4) or sum(self.charge[x] for x in legs):
             raise ValueError(f'Invalid vertex or electric charge mismatch {legs}')
-        for vertex in (tuple(sorted(legs)),tuple(sorted(self.anti[x] for x in legs))):
+        # Compiled slots are fields, whereas physical labels are outgoing
+        # particles. A field creates its antiparticle on an outgoing leg.
+        direct = tuple(sorted(legs))
+        dual = tuple(sorted(self.anti[x] for x in legs))
+        for vertex, conjugate in ((direct, True), (dual, False)):
             self.vertices.add(vertex)
+            terms = list(factors)
             if parameter:
                 self.parameters[vertex].add(parameter)
+                terms.append(parameter + ('*' if complex_parameter and conjugate else ''))
+            if terms:
+                self.factors[vertex].add(tuple(sorted(terms)))
 
     def configure(self,invisible=(),stable=()):
         for names,target in [(invisible,self.invisible),(stable,self.stable)]:
@@ -67,26 +76,28 @@ def standard_model():
         t.particle(l+'-',l+'+',-1)
         t.particle(n,n+'~',0)
         t.invisible.update([n,n+'~'])
-        t.add('W+',l+'-',n+'~')
-        t.add('Z',n,n+'~')
+        t.add('W+',l+'-',n+'~',factors=('g_2',))
+        t.add('Z',n,n+'~',factors=('g_Z',))
     for x in UP+DOWN+tuple(l+'-' for l in LEPTONS):
         for v in ('a','Z','h'):
-            t.add(v,x,t.anti[x])
+            t.add(v,x,t.anti[x],factors=({'a':'e','Z':'g_Z','h':'y_'+x.rstrip('-')}[v],))
         if x in UP+DOWN:
-            t.add('g',x,x+'~')
+            t.add('g',x,x+'~',factors=('g_s',))
     for u,d in product(UP,DOWN):
-        t.add('W+',u+'~',d)
+        t.add('W+',u+'~',d,parameter=f'V_{u}{d}',complex_parameter=True,factors=('g_2',))
     for x in ('g','h'):
-        t.add(x,x,x)
-        t.add(x,x,x,x)
+        t.add(x,x,x,factors=('g_s',) if x=='g' else ('lambda_H','vev'))
+        t.add(x,x,x,x,factors=('g_s','g_s') if x=='g' else ('lambda_H',))
     for x,y in [('W+','W-'),('Z','Z')]:
-        t.add(x,y,'h')
-        t.add(x,y,'h','h')
+        factors=('g_2' if x=='W+' else 'g_Z',)*2
+        t.add(x,y,'h',factors=factors+('vev',))
+        t.add(x,y,'h','h',factors=factors)
+    neutral={'a':'e','Z':'g_WWZ'}
     for v in ('a','Z'):
-        t.add('W+','W-',v)
+        t.add('W+','W-',v,factors=(neutral[v],))
         for w in ('a','Z'):
-            t.add('W+','W-',v,w)
-    t.add('W+','W-','W+','W-')
+            t.add('W+','W-',v,w,factors=(neutral[v],neutral[w]))
+    t.add('W+','W-','W+','W-',factors=('g_2','g_2'))
     t.sm=set(t.anti)
     return t
 
@@ -199,7 +210,15 @@ def signature(t,final):
 def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=200000,
               max_production=2,initial=None,summary=False,virtual_parents=(),via=(),
               auto_mediators=False,include_sm_mediators=False,max_decay=5,max_virtual=3,
-              primary_filter=None,compressed=False,beam_a=None,beam_b=None,mechanisms=False):
+              primary_filter=None,compressed=False,beam_a=None,beam_b=None,mechanisms=False,
+              dependencies=False):
+    deps=None
+    if dependencies:
+        from .dependencies import Dependencies
+        deps=Dependencies(t,limit)
+    strip_details=dependencies and summary and not compressed and not mechanisms
+    if strip_details:
+        summary=False
     if mechanisms and (summary or compressed):
         raise ValueError('--mechanisms requires full output. Omit --summary and --compressed')
     if max_final is None:
@@ -298,7 +317,7 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
         from .compressed import compress
         summary=True
         consume,compressed_result=compress(t,ORDER,parents|set(table),choices,virtual,has_bsm,signature,
-                                           depth,max_decay,max_final,limit)
+                                           depth,max_decay,max_final,limit,deps)
     counts=Counter()
     for incoming,primary,paths,flags in processes():
         if primary_filter is not None and primary!=primary_filter:
@@ -313,8 +332,13 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
         if category=='SM_ONLY' and not keep_sm(primary):
             continue
         if compressed:
-            if consume(primary,category=='SM_ONLY' and not include_sm):
+            retained,groups=consume(primary,category=='SM_ONLY' and not include_sm)
+            if retained:
                 counts[len(primary)]+=1
+                if deps:
+                    prod=deps.production(incoming,primary,paths)
+                    for label,terms in groups.items():
+                        deps.collect(label,prod,terms)
             continue
         if primary not in histories:
             ids=set()
@@ -401,7 +425,15 @@ def catalogue(t,*,flavours=5,depth=2,max_final=None,include_sm=False,limit=20000
         result['signature_id']=digest(result['signatures'])
     if not summary:
         result.update(production=records,histories=results)
-        if mechanisms:
+        if mechanisms or deps:
             from .mechanisms import index
             result.update(index(t,result))
+            if deps:
+                deps.full(result)
+    if deps:
+        result['signature_dependencies']=deps.summary()
+        result['factor_sources']=deps.sources()
+        if strip_details:
+            for key in ('production','histories','signature_index','vertex_index'):
+                del result[key]
     return result

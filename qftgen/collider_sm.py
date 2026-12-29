@@ -79,6 +79,12 @@ def project(spec,data=None,*,invisible=(),stable=()):
             raise ValueError('Colored particles cannot be marked invisible')
     if data is None:
         data=compile_model(m)
+    t.factor_sources={
+        'g_s': dict(kind='gauge', input_parameter='g_'+color),
+        'g_2': dict(kind='gauge', input_parameter='g_'+weak),
+        **{key: dict(kind='electroweak', gauge_inputs=['g_'+weak,'g_'+hyper])
+           for key in ('e','g_Z','g_WWZ')},
+    }
     sm_yukawas=0
     for term in data['operators']:
         slots=term['slots']
@@ -86,6 +92,9 @@ def project(spec,data=None,*,invisible=(),stable=()):
         if not new:
             sm_yukawas+=term['kind']=='yukawa'
             continue
+        if term.get('parameter'):
+            t.factor_sources[term['parameter']]=dict(kind='operator',slots=slots,
+                tensor_id=term.get('tensor_id'),complex=bool(term.get('add_hc')))
         if term['kind']=='tadpole':
             raise ValueError('Unresolved singlet vacuum or Higgs mixing')
         for legs in rotated(m,data,term,weak_index,components,h):
@@ -94,11 +103,12 @@ def project(spec,data=None,*,invisible=(),stable=()):
             if len(residual)<2 or (len(residual)==2 and residual[0]!=t.anti[residual[1]]):
                 raise ValueError(f'Unresolved vacuum or mass mixing in {slots}')
             if len(legs)>=3:
-                t.add(*legs,parameter=term.get("parameter"))
+                t.add(*legs,parameter=term.get("parameter"),complex_parameter=term.get("add_hc",False))
             if len(legs)==4 and 'h' in legs:
                 triple=list(legs)
                 triple.remove('h')
-                t.add(*triple,parameter=term.get("parameter"))
+                t.add(*triple,parameter=term.get("parameter"),complex_parameter=term.get("add_hc",False),
+                      factors=("vev",))
     if sm_yukawas!=27:
         raise ValueError('Require all three SM Yukawa matrices without flavour restrictions')
     return t

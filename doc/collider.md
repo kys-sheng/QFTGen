@@ -1,6 +1,6 @@
 # Symbolic collision signatures
 
-[Documentation](README.md) · QFTGen 0.8.6
+[Documentation](README.md) · QFTGen 0.8.7
 
 The collider command lists **tree-level candidates** for a single hard
 two-particle scattering. It follows two-body and optional multibody decays and groups the resulting
@@ -100,6 +100,104 @@ interactions. An empty parameter list does not imply a coupling-free
 vertex. This index does not infer a minimal independent parameter set,
 complex conjugation, exact coupling powers, widths or cancellations.
 Mass conditions remain in the production and history records.
+
+## Coupling products and mass labels
+
+Add `--dependencies` to keep distinct products of vertex factors behind
+each inclusive signature. It works in full, summary and compressed mode,
+including read-only SQLite scans. In Python use `dependencies=True`.
+
+```bash
+qftgen collider examples/sm_virtual.yaml --initial d 'd~' --primary B B \
+  --auto-mediators --max-decay 3 --depth 1 --compressed --dependencies -o deps.json
+```
+
+```python
+import json
+from pathlib import Path
+data = json.loads(Path('deps.json').read_text())
+six = data['signature_dependencies']['6j']
+print(six['minimal_coupling_sets'])
+print(six['alternatives'][0])
+print(data['factor_sources']['yukawa_1'])
+```
+
+In this example every minimal set contains `yukawa_1`, which multiplies
+the operator with slots `d[1].Rc`, `B`, `S*`. There are seven choices for
+the second coupling. One production path contributes a factor of
+`yukawa_1` and a factor of its complex conjugate. The two three-body
+decays each contribute two more vertex factors. After combining the
+paths, the six-jet example has 468 distinct products with mass labels.
+These are structural candidates. Their count is neither a diagram
+multiplicity nor a prediction for a rate.
+
+### Reading a result
+
+- `powers` counts unconjugated factors, including real factors.
+  `conjugate_powers` counts complex conjugates. For instance, a power of
+  one in each dictionary for the same coupling means its modulus squared.
+- `masses` lists the distinct symbolic mass labels on external and internal
+  legs of that alternative. Massless legs are omitted. These are names
+  from the collider projection. They do not determine the eigenvalues
+  of an input mass matrix or the power of a propagator.
+- `minimal_coupling_sets` removes repeated factors, identifies a coupling
+  with its conjugate, omits the fixed Higgs vacuum insertion `vev`, and
+  discards strict supersets. The minimum refers to set inclusion among
+  the candidate paths. It does not impose parameter relations, solve
+  mass inequalities or prove a nonzero amplitude.
+- `factor_sources` maps compiled operator names back to their slots,
+  tensor IDs and reality flags. Match these against the symbolic model
+  compiled with the same field order. Other entries identify gauge
+  inputs or fixed physical labels used by the SM adapter.
+- Full output automatically includes the mechanism index. Each
+  `vertex_index` entry has `factors`. Each production path and each
+  decay alternative has `dependencies`. Use the signature links above
+  to inspect the individual stages. Compressed mode retains the distinct
+  signature products, without the individual history links.
+
+### Conventions and scope
+
+The compiler uses field slots. A field creates its antiparticle on an
+outgoing leg. In the all-outgoing particle convention, the vertex with
+the conjugated slot labels carries the original complex coefficient.
+The opposite orientation carries its conjugate. If both orientations
+collapse to the same particle labels, both are retained as possibilities.
+
+The fixed SM projection uses physical vertex factors. `g_s` and `g_2`
+label the colour and weak gauge couplings. `e`, `g_Z` and `g_WWZ` denote
+the electromagnetic, neutral-current and WWZ gauge factors. These are
+related by electroweak mixing. Charges, weak-angle weights, Clebsch
+coefficients and numerical normalizations are stripped. A contact vertex
+can supply multiple factors, for example two powers of `g_s` for two
+gluons and a coloured scalar pair. Physical SM Yukawas use `y_f`, quark
+mixing uses `V_ud` and analogous labels, and `lambda_H` denotes the Higgs
+self-coupling. Physical labels need not be independent UV parameters.
+The products do not include propagator numerators, widths, interference,
+helicity constraints or cancellations.
+
+For a quick SM check run
+
+```bash
+qftgen collider examples/sm_portal.yaml --include-sm --initial e- e+ \
+  --primary mu- mu+ --depth 0 --dependencies --compressed
+```
+
+The three alternatives carry `e` squared, `g_Z` squared and the product
+of `y_e` and `y_mu`. The latter appears because light Yukawas are retained.
+
+### Batch scans
+
+```bash
+qftgen collider models.sqlite --all-models --compressed --dependencies \
+  --initial g g --depth 1 --max-final 4 -o coupling_scan.jsonl
+```
+
+Distinct coupling products can grow much faster than inclusive labels.
+Start with a narrow selection. The existing `--limit` guard applies to
+intermediate products and the total number of distinct signature-product
+entries. A failed batch row is marked unavailable. An unlabelled custom
+vertex fails dependency analysis rather than being treated as a unit
+coupling.
 
 ## Compressed symbolic scans
 

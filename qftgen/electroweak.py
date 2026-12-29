@@ -32,28 +32,33 @@ def label(x,q):
 def gauge_vertices(t,states,y,colored,boson):
     # Weak ladder matrix elements within an irrep never vanish between
     # adjacent weights. Include anticommutators for scalar seagulls.
+    charges={'W+':'g_2','W-':'g_2','a':'e','g':'g_s','Z':'g_Z'}
+
+    def add(*legs):
+        t.add(*legs,factors=tuple(charges[x] for x in legs[:-2]))
+
     for q,p in states.items():
         a=t.anti[p]
         gauge=(['g'] if colored else [])+(['a'] if q else [])+(['Z'] if q or y else [])
         for i,v in enumerate(gauge):
-            t.add(v,p,a)
+            add(v,p,a)
             if boson:
                 for w in gauge[i:]:
-                    t.add(v,w,p,a)
+                    add(v,w,p,a)
         if boson and len(states)>1:
-            t.add('W+','W-',p,a)
+            add('W+','W-',p,a)
         if q+1 in states:
             b=t.anti[states[q+1]]
-            t.add('W+',p,b)
+            add('W+',p,b)
             if boson:
                 if colored:
-                    t.add('W+','g',p,b)
+                    add('W+','g',p,b)
                 if 2*q+1:
-                    t.add('W+','a',p,b)
+                    add('W+','a',p,b)
                 if 2*q+1 or y:
-                    t.add('W+','Z',p,b)
+                    add('W+','Z',p,b)
         if boson and q+2 in states:
-            t.add('W+','W+',p,t.anti[states[q+2]])
+            add('W+','W+',p,t.anti[states[q+2]])
 
 
 def register(t,m,x,info,index):
